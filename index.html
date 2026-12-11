@@ -938,9 +938,9 @@ html.d-dna-snap{scroll-snap-type:y mandatory;scroll-padding-top:64px}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 
 /* scroll rail (left) */
-.dna .d-rail{position:fixed;left:14px;top:50%;transform:translateY(-50%);z-index:38;display:flex;flex-direction:column;align-items:center;gap:14px;pointer-events:none}.dna .d-rtrack{pointer-events:auto;cursor:grab;touch-action:none}.dna .d-rtrack.d-drag{cursor:grabbing}.dna .d-rtrack::before{content:"";position:absolute;inset:-8px -16px}.dna .d-rtrack>em{position:absolute;left:50%;top:0;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--blue);border:2px solid #fff;box-shadow:0 0 0 2px var(--ink);z-index:2;pointer-events:none;transition:top .08s linear}.dna .d-rail button.d-rdot{padding:0;font-family:inherit;color:var(--ink);cursor:pointer;pointer-events:auto}.dna .d-rail button.d-rdot.d-done{color:#fff}
+.dna .d-rail{position:fixed;left:14px;top:50%;transform:translateY(-50%);z-index:38;display:flex;flex-direction:column;align-items:center;gap:14px;pointer-events:none}.dna .d-rtrack{pointer-events:auto;cursor:grab;touch-action:none}.dna .d-rtrack.d-drag{cursor:grabbing}.dna .d-rtrack::before{content:"";position:absolute;inset:-8px -16px}.dna .d-rtrack>em{position:absolute;left:50%;top:0;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--blue);border:2px solid #fff;box-shadow:0 0 0 2px var(--ink);z-index:2;pointer-events:none;will-change:transform}.dna .d-rail button.d-rdot{padding:0;font-family:inherit;color:var(--ink);cursor:pointer;pointer-events:auto}.dna .d-rail button.d-rdot.d-done{color:#fff}
 .dna .d-rtrack{position:relative;width:8px;height:46vh;border-radius:8px;background:var(--paper2);border:2px solid var(--ink);display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:6px 0}
-.dna .d-rtrack>i{position:absolute;left:0;right:0;top:0;height:0;border-radius:6px;background:linear-gradient(var(--sky),var(--blue));transition:height .08s linear}
+.dna .d-rtrack>i{position:absolute;left:0;right:0;top:0;height:100%;border-radius:6px;background:linear-gradient(var(--sky),var(--blue));transform:scaleY(0);transform-origin:top;will-change:transform}
 .dna .d-rail .d-rdot{position:relative;z-index:1;width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid var(--ink);font-size:11px;font-weight:800;display:grid;place-items:center;opacity:1;transition:background .3s,transform .3s}
 .dna .d-rail .d-rdot.d-done{background:var(--blue);color:#fff}
 .dna .d-rail .d-rdot.d-now{background:#FFC53D;transform:scale(1.25)}
@@ -1010,6 +1010,11 @@ html.d-dna-snap{scroll-snap-type:y mandatory;scroll-padding-top:64px}
   .dna .d-bento{gap:16px}
 }
 @media (prefers-reduced-motion:reduce){.dna *{animation:none!important;transition:none!important}.dna .d-tile{opacity:1;transform:none}.dna .d-rpoly{transform:none;opacity:1}.dna .d-rdot{opacity:1}}
+
+/* scroll performance: skip rendering cards that are off screen (also pauses their animations) */
+.dna .d-card{content-visibility:auto;contain-intrinsic-size:auto 780px}
+html.d-dna-snap{scroll-behavior:auto}
+.dna .d-stars,.dna .d-orbit{will-change:opacity,transform}
 
 /* ===== Registration + Study Material (TastED paper UI, bento) ===== */
 .nav a.stl{color:var(--leaf)}
@@ -3886,9 +3891,9 @@ function startFeed() {
   st = load() || fresh();
   if (feed) feed.remove();
   feed = document.createElement("div"); feed.className = "d-feed"; root.appendChild(feed);
-  if (viewIO) viewIO.disconnect(); if (nearIO) nearIO.disconnect();
+  if (viewIO) viewIO.disconnect();
   viewIO = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; const i = +e.target.dataset.i; cur = i; paint(i); ui(); }), { threshold: 0.55 });
-  nearIO = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting && !steps[+e.target.dataset.i].apt) paint(+e.target.dataset.i); }), { rootMargin: "120% 0px" });
+  nearIO = null;
   shells();
   wireRail();
   ui();
@@ -3901,8 +3906,15 @@ function shells() {
     c.innerHTML = '<div class="d-wrap"><div class="d-panel"></div></div>';
     const after = [...feed.children].find((x) => +x.dataset.i > i);
     feed.insertBefore(c, after || null);
-    viewIO.observe(c); nearIO.observe(c);
+    viewIO.observe(c);
   });
+  prepaint();
+}
+function prepaint() {
+  const todo = steps.map((s, i) => i).filter((i) => cardEl(i) && !steps[i].apt && !cardEl(i).dataset.p);
+  const idle = window.requestIdleCallback || ((f) => setTimeout(f, 16));
+  const step = () => { const n = todo.splice(0, 4); n.forEach((i) => { const c = cardEl(i); if (c && !c.dataset.p) { paint(i); c.classList.remove("d-enter"); } }); if (todo.length) idle(step); };
+  step();
 }
 function paint(i) {
   const c = cardEl(i); if (!c) return;
@@ -3956,16 +3968,20 @@ function ui() {
   $$(".d-rdot", root).forEach((x) => { const n = +x.dataset.s; x.classList.toggle("d-done", secDone(n)); x.classList.toggle("d-now", n === s); });
   railPos();
 }
+let railMax = 0;
 function railPos() {
-  const max = document.documentElement.scrollHeight - innerHeight, f = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
-  const rf = $("#rfill"); if (rf) rf.style.height = f * 100 + "%";
-  const th = $("#rthumb"); if (th) th.style.top = f * 100 + "%";
+  if (!railMax) railMax = document.documentElement.scrollHeight - innerHeight;
+  const f = railMax > 0 ? Math.min(1, Math.max(0, scrollY / railMax)) : 0;
+  const rf = $("#rfill"); if (rf) rf.style.transform = `scaleY(${f})`;
+  const th = $("#rthumb"), tr = th && th.parentNode; if (th) th.style.transform = `translateY(${f * tr.clientHeight}px)`;
 }
 function wireRail() {
   const tr = $(".d-rtrack", root); if (!tr || tr.dataset.w) return; tr.dataset.w = 1;
   let raf = 0; const onScroll = () => { if (!document.body.contains(tr)) { removeEventListener("scroll", onScroll); return; } if (!raf) raf = requestAnimationFrame(() => { raf = 0; railPos(); }); };
   addEventListener("scroll", onScroll, { passive: true });
-  const seek = (y) => { const r = tr.getBoundingClientRect(), f = Math.min(1, Math.max(0, (y - r.top) / r.height)); scrollTo({ top: f * (document.documentElement.scrollHeight - innerHeight), behavior: "instant" }); railPos(); };
+  if (window.ResizeObserver) new ResizeObserver(() => { railMax = 0; }).observe(feed);
+  addEventListener("resize", () => { railMax = 0; }, { passive: true });
+  const seek = (y) => { const r = tr.getBoundingClientRect(), f = Math.min(1, Math.max(0, (y - r.top) / r.height)); railMax = 0; scrollTo({ top: f * (document.documentElement.scrollHeight - innerHeight), behavior: "instant" }); railPos(); };
   tr.addEventListener("pointerdown", (e) => {
     const dot = e.target.closest(".d-rdot");
     if (dot) { e.preventDefault(); const h = steps.findIndex((s) => s.head && s.sec === +dot.dataset.s); if (h >= 0 && cardEl(h)) scrollToCard(h); else toast("Fill in “About you” first"); return; }
