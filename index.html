@@ -340,6 +340,58 @@ footer a{font-weight:600}
 .ic.c1 svg,.ic.c2 svg,.ic.c4 svg{color:#fff}
 .empty{padding:40px;text-align:center;border:2px dashed var(--ink);border-radius:20px}
 
+/* hot in the market */
+.hot{position:relative;isolation:isolate;overflow:hidden;margin:6px 0 34px;padding:28px 28px 30px;border:var(--b);border-radius:28px;color:var(--paper);background:radial-gradient(120% 120% at 0% 0%,#2B2620 0%,#1C1B1D 46%,#151517 100%);box-shadow:6px 6px 0 var(--gold)}
+.hot::before{content:"";position:absolute;z-index:-1;width:520px;height:520px;right:-180px;top:-260px;border-radius:50%;background:radial-gradient(circle,rgba(255,197,61,.20),rgba(255,197,61,0) 65%)}
+.hot::after{content:"";position:absolute;z-index:-1;inset:0;border-radius:26px;pointer-events:none;box-shadow:inset 0 1px 0 rgba(255,226,154,.16);background:radial-gradient(rgba(255,255,255,.045) 1px,transparent 1.2px) 0 0/18px 18px;-webkit-mask:linear-gradient(180deg,#000,transparent 70%);mask:linear-gradient(180deg,#000,transparent 70%)}
+.hot-hd{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:24px}
+.hot-hd h2{display:flex;align-items:center;gap:12px;font-size:clamp(25px,3.6vw,38px);letter-spacing:.06em;line-height:1;margin:0;background:linear-gradient(92deg,#FFE7A8 0%,#FFC53D 48%,#F3A41B 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hot-flame{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(150deg,#FFD66B,#F5A623);box-shadow:0 0 0 1px rgba(255,231,168,.5) inset,0 8px 24px -6px rgba(255,180,40,.6)}
+.hot-flame svg{width:24px;height:24px;color:var(--ink)}
+.hot-hd p{margin:10px 0 0;font-size:clamp(15px,1.6vw,17px);color:rgba(250,247,240,.72);font-weight:500;letter-spacing:.005em}
+.hot-count{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,197,61,.38);background:rgba(255,197,61,.08);font-size:13px;font-weight:700;color:#FFE7A8;letter-spacing:.02em;white-space:nowrap}
+.hot-count svg{width:15px;height:15px}
+.hot-track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.hot-card{--gl:rgba(255,197,61,0);position:relative;display:flex;flex-direction:column;gap:12px;min-height:226px;padding:18px 18px 16px;border-radius:22px;background:linear-gradient(180deg,#FFFDF8 0%,#FAF4E6 100%);color:var(--ink);text-decoration:none;border:1.5px solid rgba(255,214,107,.0);box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 10px 28px -14px rgba(0,0,0,.7);transition:transform .28s cubic-bezier(.2,.9,.3,1.25),box-shadow .28s,border-color .28s;animation:hotIn .55s cubic-bezier(.2,.8,.3,1) both;animation-delay:var(--d,0ms)}
+.hot-card:hover,.hot-card:focus-visible{transform:translateY(-5px);border-color:rgba(255,197,61,.95);box-shadow:0 0 0 3px rgba(255,197,61,.22),0 22px 44px -16px rgba(255,170,30,.55)}
+.hot-card:focus-visible{outline:none}
+.hot-card:active{transform:translateY(-1px) scale(.985);transition-duration:.1s}
+@keyframes hotIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hot-top{display:flex;justify-content:space-between;align-items:flex-start}
+.hot-ic{position:relative;width:58px;height:58px;border:var(--b);border-radius:17px;display:grid;place-items:center;box-shadow:var(--sh-sm)}
+.hot-ic svg{width:30px;height:30px}
+.hot-ic.c1 svg,.hot-ic.c2 svg,.hot-ic.c4 svg{color:#fff}
+.hot-ic.c0{background:var(--mango)}.hot-ic.c1{background:var(--chalk)}.hot-ic.c2{background:var(--leaf)}.hot-ic.c3{background:var(--gold)}.hot-ic.c4{background:var(--tomato)}
+.hot-star{position:absolute;top:-10px;right:-11px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#FFF0BF,#FFC53D 55%,#E9A215);border:2px solid var(--ink)}
+.hot-star svg{width:13px!important;height:13px!important;color:var(--ink)!important}
+.hot-badge{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px 0 8px;border-radius:999px;background:var(--ink);color:#FFD66B;font-size:11px;font-weight:800;letter-spacing:.16em;line-height:1}
+.hot-badge i{width:6px;height:6px;border-radius:50%;background:#FFC53D;box-shadow:0 0 0 3px rgba(255,197,61,.25);animation:hotPulse 2.4s ease-in-out infinite}
+@keyframes hotPulse{50%{box-shadow:0 0 0 5px rgba(255,197,61,0)}}
+.hot-card h4{font-size:21px;line-height:1.08;letter-spacing:-.025em;margin-top:4px}
+.hot-why{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:#1F7A50;line-height:1.3}
+.hot-why svg{flex:none;width:16px;height:16px}
+.hot-ft{margin-top:auto;padding-top:12px;border-top:1px dashed rgba(24,24,27,.18);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.hot-ft small{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.hot-ft b{font-family:var(--fh);font-size:19px;letter-spacing:-.03em}
+.hot-go{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700}
+.hot-go span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#FFD66B;transition:transform .28s cubic-bezier(.2,.9,.3,1.25),background .28s,color .28s}
+.hot-go svg{width:15px;height:15px}
+.hot-card:hover .hot-go span,.hot-card:focus-visible .hot-go span{transform:translateX(3px);background:#FFC53D;color:var(--ink)}
+.hot-hint{display:none}
+@media(max-width:900px){.hot-track{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){
+.hot{margin:4px -6px 30px;padding:22px 0 18px;border-radius:24px;box-shadow:4px 4px 0 var(--gold)}
+.hot-hd{padding:0 20px;margin-bottom:18px}
+.hot-hd h2{gap:10px}
+.hot-flame{width:38px;height:38px;border-radius:12px}.hot-flame svg{width:21px;height:21px}
+.hot-count{display:none}
+.hot-track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px;padding:4px 20px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.hot-track::-webkit-scrollbar{display:none}
+.hot-card{flex:none;width:min(76vw,270px);scroll-snap-align:start;min-height:220px}
+.hot-card:hover{transform:none}
+.hot-hint{display:flex;align-items:center;gap:10px;padding:0 20px;font-size:12.5px;font-weight:600;color:rgba(250,247,240,.6)}
+.hot-dots{display:flex;gap:5px}.hot-dots i{width:6px;height:6px;border-radius:999px;background:rgba(250,247,240,.25);transition:width .25s,background .25s}.hot-dots i.on{width:18px;background:#FFC53D}
+}
 /* career detail */
 .chero{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;padding:20px 0 30px}
 .chero h1{font-size:clamp(40px,8vw,78px)}
@@ -2655,11 +2707,59 @@ function shareSheet(a, r) {
   });
 }
 
+// ---------- hot in the market ----------
+const HOT_ICONS = {
+  data: P('<path d="M5 27h22M5 27V5"/><circle cx="10" cy="20" r="1.6"/><circle cx="14" cy="14" r="1.6"/><circle cx="19" cy="17" r="1.6"/><circle cx="24" cy="9" r="1.6"/><path d="M8.5 22.5l18-15"/>'),
+  fintech: P('<rect x="9" y="3" width="14" height="26" rx="3"/><path d="M14 25h4M13 9h6M13 12.5h6M16 12.5c2.5 0 2.5 4-1 4l4 4.5"/>'),
+  star: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg>',
+  flame: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.6 2.2c.3 3-1.3 4.6-2.8 6.1C8.3 9.8 6.5 11.5 6.5 14.6A5.5 5.5 0 0 0 12 20.5a5.5 5.5 0 0 0 5.5-5.6c0-2.3-1-3.9-2-5.1-.2 1.5-.9 2.6-2 3 .7-3.6-.2-7.6-.9-10.6zM12 21.8c-2.1 0-3.6-1.5-3.6-3.4 0-1.6 1-2.6 1.9-3.4.2 1 .8 1.6 1.6 1.8-.3-1.6.4-3 1.3-3.9.2 1.6 2.4 2.6 2.4 5.3 0 2-1.5 3.6-3.6 3.6z" opacity=".95"/></svg>',
+  up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>',
+  arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
+};
+// Featured careers point at the existing records by exact name; no new career entries.
+const HOT_CAREERS = [
+  { name: "Data Science", label: "Data Science", icon: "data", c: 1, why: "AI & ML boom" },
+  { name: "Aviation (Commercial Pilot)", label: "Aviation", icon: "plane", c: 0, why: "Big airline aircraft orders" },
+  { name: "Quantum Computing Researcher", label: "Quantum Computing Researcher", icon: "atom", c: 2, why: "₹6,003 cr National Quantum Mission" },
+  { name: "Cyber Security Expert", label: "Cyber Security Expert", icon: "lock", c: 4, why: "Demand outstrips supply" },
+  { name: "FinTech Specialist", label: "FinTech Specialist", icon: "fintech", c: 3, why: "UPI & digital payments" },
+  { name: "Risk Manager / FRM", label: "Risk Manager", icon: "shield", c: 1, why: "Volatile markets need it" },
+  { name: "CA (Chartered Accountant)", label: "Chartered Accountant (CA)", icon: "calc", c: 2, why: "More jobs than CAs" },
+  { name: "Investment Banking", label: "Investment Banking", icon: "brief", c: 0, why: "Among the top-paying starts" },
+  { name: "Robotics Engineer", label: "Robotics Engineer", icon: "robot", c: 4, why: "Automation, defence & drones" }
+];
+function hotSectionHTML() {
+  const list = HOT_CAREERS.map(h => ({ ...h, rec: careerByName(h.name) })).filter(h => h.rec);
+  if (!list.length) return "";
+  const cards = list.map((h, i) => `<a class="hot-card" href="#career-${h.rec.slug}" style="--d:${i * 55}ms" aria-label="${esc(h.label)}. Hot career: ${esc(h.why)}. Starts at ${lpa(h.rec.salary)}.">
+      <div class="hot-top"><span class="hot-ic c${h.c}">${HOT_ICONS[h.icon] || ICONS[h.icon] || ICONS.spark}<span class="hot-star">${HOT_ICONS.star}</span></span><span class="hot-badge"><i></i>HOT</span></div>
+      <h4>${esc(h.label)}</h4>
+      <p class="hot-why">${HOT_ICONS.up}${esc(h.why)}</p>
+      <div class="hot-ft"><span><small>Starts at</small><b>${lpa(h.rec.salary)}</b></span><span class="hot-go">Explore<span>${HOT_ICONS.arrow}</span></span></div></a>`).join("");
+  return `<section class="hot" aria-labelledby="hot-h">
+    <div class="hot-hd"><div><h2 id="hot-h"><span class="hot-flame">${HOT_ICONS.flame}</span>HOT IN THE MARKET</h2>
+      <p>Careers shaping tomorrow. Skills the world needs today.</p></div>
+      <span class="hot-count">${HOT_ICONS.star}${list.length} careers in high demand</span></div>
+    <div class="hot-track" id="hotTrack">${cards}</div>
+    <p class="hot-hint"><span class="hot-dots" id="hotDots">${list.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</span>Swipe to see all ${list.length}</p></section>`;
+}
+function wireHot() {
+  const t = $("#hotTrack"), dots = $$("#hotDots i");
+  if (!t || !dots.length) return;
+  t.addEventListener("scroll", () => {
+    const cards = t.children; if (!cards.length) return;
+    const w = cards[0].getBoundingClientRect().width + 14;
+    const k = Math.min(dots.length - 1, Math.round(t.scrollLeft / w));
+    dots.forEach((d, i) => d.classList.toggle("on", i === k));
+  }, { passive: true });
+}
+
 // ---------- careers ----------
 let cf = { stream: "All", q: "", sort: "az" };
 function renderCareers() {
   page("careers", `<div class="wrap"><div class="ph"><span class="kicker">the career library</span><h1>${CAREERS.length} careers.<br>Science, Commerce & Arts.</h1>
     <p class="lead" style="margin-top:14px">Tap any career for a day in the life, the salary, the route from Class 12 and the skills you'll need.</p></div>
+    ${hotSectionHTML()}
     ${careerFit().ready ? `<div class="panel" style="margin-bottom:24px">${fitPanelHTML(false)}</div>` : ""}
     <div class="cbar"><div class="tabs" style="margin:0" role="tablist">${["All", "Science", "Commerce", "Arts"].map(s => `<button class="${cf.stream === s ? "on" : ""}" data-s="${s}" style="font-size:17px;padding:0 18px">${s}</button>`).join("")}</div>
       <input class="search" id="cq" type="search" placeholder="Search careers or skills…" value="${esc(cf.q)}" aria-label="Search careers">
@@ -2677,6 +2777,7 @@ function renderCareers() {
   $$("[data-s]").forEach(b => b.onclick = () => { cf.stream = b.dataset.s; $$("[data-s]").forEach(z => z.classList.toggle("on", z === b)); draw(); });
   $("#cq").oninput = e => { cf.q = e.target.value; draw(); };
   wireFit(false);
+  wireHot();
   $("#csort").onclick = () => { cf.sort = { az: "hi", hi: "lo", lo: "az" }[cf.sort]; draw(); };
   draw();
 }
