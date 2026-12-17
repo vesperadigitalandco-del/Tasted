@@ -3113,7 +3113,7 @@ function cmpDraw() {
   const payCap = payGap > 0 ? `<b>${sn(paySorted[0])}</b> starts ${lpa(Math.round(payGap * 100) / 100)} higher${n === 2 ? "" : " than the next"}.` : `Both start at the same pay.`;
   const dls = P.map(c => diffLevel(c.difficulty)), minD = Math.min(...dls), maxD = Math.max(...dls);
   const easiest = P.filter((c, i) => dls[i] === minD);
-  const hardCap = minD === maxD ? `All about as hard to get into.`.replace("All", n === 2 ? "Both" : "All") : `<b>${easiest.map(sn).join(" and ")}</b> ${easiest.length > 1 ? "are" : "is"} the easier way in.`;
+  const hardCap = minD === maxD ? `All about as hard to get into.`.replace("All", n === 2 ? "Both" : "All") : `<b>${easiest.map(sn).join(" and ")}</b> ${easiest.length > 1 ? "are" : "is"} the ${n === 2 ? "easier" : "easiest"} way in.`;
   // skills overlap
   const sk = P.map(cmpSkills), tok = sk.map(list => list.map(cmpTokens));
   const sharedSk = sk.map((list, i) => list.map((s, k) => tok.some((other, j) => j !== i && other.some(ts => [...tok[i][k]].some(t => ts.has(t))))));
