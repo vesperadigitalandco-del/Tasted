@@ -1385,7 +1385,7 @@ const EXAM_CAREERS = {
   "JEE Main": ["Data Science", "Robotics Engineer", "Aerospace Engineer"],
   "JEE Advanced": ["Quantum Computing Researcher", "Nuclear Engineer", "Data Science"],
   "MHT-CET": ["Architecture", "Cyber Security Expert", "Biomedical Engineer"],
-  "NEET": ["Geneticist", "Pharmacy", "Biochemist"],
+  "NEET": ["Geneticist", "Pharmacy", "Biochemist", "Doctor (MBBS / Physician)", "Registered Nurse"],
   "CA": ["CA (Chartered Accountant)", "Taxation Expert", "Auditor"],
   "ACCA": ["Auditor", "M&A Advisory (Mergers & Acquisitions)", "Financial Analyst"],
   "CFA": ["Portfolio Manager", "Equity Research", "Investment Banking"],
@@ -1621,6 +1621,60 @@ const ARTS_TRAITS = {
 // Add Arts to the shared career library (used by Careers, career pages and Career DNA)
 CAREERS_RAW.push(...ARTS_CAREERS_RAW.filter((c) => !CAREERS_RAW.some((x) => x.name === c.name)));
 Object.assign(CAREER_EXTRAS, ARTS_CAREER_EXTRAS);
+
+// ===== 5 more careers (added Dec 2026): Doctor, Nurse, Performance Marketing, Social Media, SEO =====
+// salary: TastED early-career benchmark in ₹ LPA (0-3 yrs), set by TastED Dec 2026.
+const NEW_CAREERS_RAW = [
+  { name: "Doctor (MBBS / Physician)", salary: 15.5, route: "Class 12 PCB → NEET → MBBS, 5.5 yrs including internship → MD/MS, about 3 more yrs", demand: "Strong long-term demand driven by healthcare access, hospital expansion, chronic diseases and specialist care.", difficulty: "Very High. Requires extensive medical knowledge, clinical judgement, emotional resilience and the ability to make decisions under pressure.", skills: "Clinical reasoning, anatomy, diagnosis, communication, decision-making, patient management and medical ethics.", us: null, stream: "Science" },
+  { name: "Registered Nurse", salary: 4.5, route: "Class 12 → nursing qualification, 3-4 yrs (B.Sc Nursing is 4 yrs) → registered nurse", demand: "Strong. Hospitals, elderly care, home healthcare, intensive care and international nursing opportunities support demand.", difficulty: "High. Requires physical stamina, emotional strength, precision and the ability to handle emergencies.", skills: "Patient monitoring, medication administration, communication, wound care, emergency response, empathy and clinical documentation.", us: null, stream: "Science" },
+  { name: "Performance Marketing Specialist", salary: 8.25, route: "Class 12 → relevant bachelor's degree, 3-4 yrs → digital marketing certifications and practical campaign experience", demand: "High. Businesses increasingly depend on measurable digital advertising, customer acquisition and return on ad spend.", difficulty: "Moderate to High. Requires analytical thinking, experimentation, budget management and understanding consumer behaviour.", skills: "Google Ads, Meta Ads, Google Analytics, conversion tracking, SEO fundamentals, Excel, campaign optimisation, CAC, ROAS, CTR and A/B testing.", us: null, stream: "Commerce" },
+  { name: "Social Media Manager", salary: 3.5, route: "Class 12 → relevant bachelor's degree, 3-4 yrs → practical experience, a content portfolio and marketing certifications", demand: "Strong. Brands increasingly use social platforms for customer acquisition, community building, brand awareness and sales.", difficulty: "Moderate. Requires creativity, communication, consistency and an understanding of digital audiences.", skills: "Instagram marketing, content strategy, copywriting, Canva, video editing, influencer marketing, analytics, storytelling and audience research.", us: null, stream: "Commerce" },
+  { name: "SEO Specialist (Search Engine Optimisation)", salary: 3.25, route: "Class 12 → relevant bachelor's degree, 3-4 yrs, or specialist certifications → practical SEO experience", demand: "Steady to strong. Companies need organic search visibility, technical website optimisation and content discovery across search platforms.", difficulty: "Moderate to High. Requires analytical ability, technical understanding, patience and continuous adaptation to search engine changes.", skills: "Keyword research, Google Search Console, Google Analytics, technical SEO, backlink analysis, content optimisation, website audits and competitor research.", us: null, stream: "Commerce" },
+];
+const NEW_CAREER_EXTRAS = {
+  "Doctor (MBBS / Physician)": { icon: "pulse", line: "Diagnoses illnesses and treats patients.", day: [
+    ["9:00", "Examine patients and review their medical histories."],
+    ["11:00", "Diagnose illnesses and prescribe treatment."],
+    ["14:00", "Conduct ward rounds and interpret test reports."],
+    ["17:00", "Coordinate with nurses and specialists on patient care."]]},
+  "Registered Nurse": { icon: "pill", line: "Cares for patients and keeps their recovery on track.", day: [
+    ["8:00", "Check vital signs for every patient on the ward."],
+    ["10:00", "Administer prescribed medication and assist doctors."],
+    ["14:00", "Monitor patient recovery and update medical records."],
+    ["17:00", "Respond to an emergency on the ward."]]},
+  "Performance Marketing Specialist": { icon: "chart", line: "Turns ad spend into measurable sales and leads.", day: [
+    ["10:00", "Analyse yesterday's campaign performance."],
+    ["12:00", "Allocate advertising budgets and test new creatives."],
+    ["15:00", "Monitor cost per lead and optimise conversion rates."],
+    ["17:00", "Prepare a report on revenue generated from advertising."]]},
+  "Social Media Manager": { icon: "spark", line: "Runs a brand's online presence and community.", day: [
+    ["10:00", "Plan the content calendar for the week."],
+    ["12:00", "Coordinate a photoshoot and write captions."],
+    ["15:00", "Review reels and communicate with influencers."],
+    ["17:00", "Analyse engagement and manage the brand's online presence."]]},
+  "SEO Specialist (Search Engine Optimisation)": { icon: "globe", line: "Helps websites get found on search engines.", day: [
+    ["10:00", "Research keywords for new pages."],
+    ["12:00", "Audit a website and fix technical SEO issues."],
+    ["15:00", "Optimise content to improve page rankings."],
+    ["17:00", "Analyse organic traffic and track search performance."]]},
+};
+// Career DNA profiles: [RIASEC code, Words, Numbers, Visual, Logic demand (1-5), top-3 values, workspace]
+const NEW_PROFILES = {
+  "Doctor (MBBS / Physician)": ["ISR", 4, 3, 3, 5, ["helping", "mastery", "recognition"], "lab"],
+  "Registered Nurse": ["SRC", 3, 3, 2, 3, ["helping", "security", "balance"], "field"],
+  "Performance Marketing Specialist": ["EIC", 3, 5, 3, 4, ["wealth", "mastery", "independence"], "remote"],
+  "Social Media Manager": ["AES", 4, 2, 4, 3, ["creativity", "recognition", "independence"], "remote"],
+  "SEO Specialist (Search Engine Optimisation)": ["ICE", 3, 4, 2, 4, ["mastery", "independence", "wealth"], "remote"],
+};
+const NEW_TRAITS = {
+  "Doctor (MBBS / Physician)": { bio: 3, chem: 1, people: 2 }, "Registered Nurse": { bio: 2, people: 3 },
+  "Performance Marketing Specialist": { business: 3, maths: 2, tech: 1 }, "Social Media Manager": { creative: 3, people: 2, business: 1 },
+  "SEO Specialist (Search Engine Optimisation)": { tech: 2, business: 2, maths: 1 },
+};
+CAREERS_RAW.push(...NEW_CAREERS_RAW.filter((c) => !CAREERS_RAW.some((x) => x.name === c.name)));
+Object.assign(CAREER_EXTRAS, NEW_CAREER_EXTRAS);
+Object.assign(ARTS_PROFILES, NEW_PROFILES);
+Object.assign(ARTS_TRAITS, NEW_TRAITS);
 
 // ===== Study Material: chapter names only (no content) =====
 // Sources checked Nov 2026: NCERT 2026-27 textbooks (new "Curiosity" Cl.8, "Ganita Prakash" Cl.8, "Exploration" &
