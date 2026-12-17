@@ -409,7 +409,7 @@ footer a{font-weight:600}
 .cmp-slot::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--cc)}
 .cmp-slot:hover,.cmp-slot:focus-visible{transform:translateY(-3px);box-shadow:0 0 0 3px rgba(255,197,61,.35),0 20px 40px -16px rgba(255,170,30,.5)}
 .cmp-slot:focus-visible{outline:none}
-.cmp-slot .top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.cmp-slot .cmp-stop{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
 .cmp-slot .ic{width:52px;height:52px;border:var(--b);border-radius:15px;display:grid;place-items:center;box-shadow:var(--sh-sm);flex:none}
 .cmp-slot .ic svg{width:28px;height:28px}
 .cmp-slot .st{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
@@ -421,7 +421,7 @@ footer a{font-weight:600}
 .cmp-x{position:absolute;top:12px;right:12px;z-index:2;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(24,24,27,.08);font-size:18px;font-weight:700;color:var(--ink)}
 .cmp-x:hover{background:var(--ink);color:var(--paper)}
 .cmp-vs{align-self:center;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-family:var(--fh);font-weight:800;font-size:17px;letter-spacing:.02em;color:var(--ink);background:radial-gradient(circle at 35% 30%,#FFF0BF,#FFC53D 55%,#E9A215);border:2px solid var(--ink);box-shadow:0 0 0 6px rgba(255,197,61,.12),0 10px 24px -8px rgba(255,180,40,.6)}
-.cmp-add{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:178px;border-radius:22px;border:2px dashed rgba(255,197,61,.55);color:#FFE7A8;font-weight:700;font-size:15px;background:rgba(255,197,61,.04);transition:background .2s,border-color .2s}
+.cmp-add{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 12px;min-height:0;padding:14px;border-radius:22px;border:2px dashed rgba(255,197,61,.55);color:#FFE7A8;font-weight:700;font-size:15px;background:rgba(255,197,61,.04);transition:background .2s,border-color .2s}
 .cmp-add:hover{background:rgba(255,197,61,.1);border-color:#FFC53D}
 .cmp-add i{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#FFC53D;color:var(--ink);font-style:normal;font-size:24px;line-height:1}
 .cmp-add small{font-weight:500;font-size:12.5px;color:rgba(250,247,240,.6)}
@@ -3099,7 +3099,7 @@ function cmpDraw() {
 
   // slots
   const slot = (c, i) => `<button class="cmp-slot" data-slot="${i}" style="${col(i)}" aria-label="Career ${i + 1}: ${esc(c.name)}. Tap to change.">
-      <div class="top"><span class="ic c${ci(c)}">${ICONS[c.icon] || ICONS.spark}</span><span class="st">${c.stream}</span></div>
+      <div class="cmp-stop"><span class="ic c${ci(c)}">${ICONS[c.icon] || ICONS.spark}</span><span class="st">${c.stream}</span></div>
       <h3>${sn(c)}</h3><p class="pay"><b>${lpa(c.salary)}</b> to start</p>
       <span class="chg">Change ${CMP_I.down}</span></button>`;
   const slots = P.map((c, i) => `<div style="position:relative;min-width:0;display:flex;flex-direction:column">${n === 3 ? `<button class="cmp-x" data-rm="${i}" aria-label="Remove ${esc(c.name)}">×</button>` : ""}${slot(c, i)}</div>`)
@@ -3157,7 +3157,7 @@ function cmpDraw() {
 
   // 04 route
   const route = `<section class="cmp-sec"><div class="cmp-sh"><h2><span class="n">04</span>The route in India</h2><p>From Class 12 to your first job.</p></div>
-    <div class="cmp-cols tx" style="--n:${n}">${P.map((c, i) => { const steps = c.route.split("→").map(s => s.trim()).filter(Boolean);
+    <div class="cmp-cols tx" style="--n:${n}">${P.map((c, i) => { const steps = c.route.split("→").map(s => s.trim()).filter(Boolean).map(s => s.charAt(0).toUpperCase() + s.slice(1));
       const ex = (typeof EXAMS !== "undefined" ? EXAMS.filter(e => (EXAM_CAREERS[e] || []).includes(c.name)) : []);
       return `<div class="cmp-col" style="${col(i)}">${head(c, i)}<div class="cmp-route">${steps.map((s, k) => `<div class="cmp-step ${steps.length === 1 ? "only" : ""}"><b>${k + 1}</b><span>${esc(s)}</span></div>`).join("")}</div>
         ${ex.length ? `<div class="cmp-exams">${ex.map(e => `<a href="#exam-${REAL_EXAM_INFO[e].slug}">Taste ${esc(e)} →</a>`).join("")}</div>` : ""}</div>`; }).join("")}</div></section>`;
