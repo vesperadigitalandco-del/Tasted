@@ -445,8 +445,8 @@ footer a{font-weight:600}
 .cmp-dots{display:flex;gap:4px}
 .cmp-dots i{width:100%;height:9px;border-radius:3px;background:rgba(255,255,255,.1)}
 .cmp-dots i.on{background:var(--cc)}
-.cmp-mb.dots{grid-template-columns:auto minmax(0,1fr) auto}
-.cmp-mb.dots em{font-family:var(--fb);font-size:12px;font-weight:700;color:rgba(250,247,240,.75);min-width:0}
+.cmp-mb.cmp-mbd{grid-template-columns:auto minmax(0,1fr) auto}
+.cmp-mb.cmp-mbd em{font-family:var(--fb);font-size:12px;font-weight:700;color:rgba(250,247,240,.75);min-width:0}
 .cmp-fit{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:13px;font-weight:700}
 .cmp-fit b{font-family:var(--fh);font-size:24px;letter-spacing:-.03em;color:var(--cc)}
 .cmp-fit span{display:flex;align-items:center;gap:7px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -3127,7 +3127,7 @@ function cmpDraw() {
   const both = n === 2 ? "Both" : "All three";
   const tiles = `<div class="cmp-board">
     <div class="cmp-tile"><h4>${CMP_I.rupee}Starting pay</h4>${P.map((c, i) => `<div class="cmp-mb" style="${col(i)}"><span class="dt"></span><span class="tr"><i style="--w:${(c.salary / maxS) * 100}%"></i></span><em>₹${Number(c.salary)}L</em></div>`).join("")}<p class="cap">${payCap}</p></div>
-    <div class="cmp-tile"><h4>${CMP_I.mount}How hard to get in</h4>${P.map((c, i) => `<div class="cmp-mb dots" style="${col(i)}"><span class="dt"></span><span class="cmp-dots">${[1, 2, 3, 4, 5].map(k => `<i class="${k <= dls[i] ? "on" : ""}"></i>`).join("")}</span><em>${dls[i]}/5</em></div>`).join("")}<p class="cap">${hardCap}</p></div>
+    <div class="cmp-tile"><h4>${CMP_I.mount}How hard to get in</h4>${P.map((c, i) => `<div class="cmp-mb cmp-mbd" style="${col(i)}"><span class="dt"></span><span class="cmp-dots">${[1, 2, 3, 4, 5].map(k => `<i class="${k <= dls[i] ? "on" : ""}"></i>`).join("")}</span><em>${dls[i]}/5</em></div>`).join("")}<p class="cap">${hardCap}</p></div>
     <div class="cmp-tile"><h4>${CMP_I.link}Common ground</h4><p class="cmp-common">${sharedSkCount}<small>shared skill${sharedSkCount === 1 ? "" : "s"}</small></p><p class="cap">${commonBits.length ? (sharedTr.length ? `${both} lean on <b>${esc(cmpList(sharedTr.slice(0, 3).map(k => TRAIT_LABEL[k])).toLowerCase())}</b>. ` : "") + (sharedVals.length ? `${both} give you <b>${esc(cmpList(sharedVals.map(v => cmpValName(v))).toLowerCase())}</b>.` : "") : sharedSkCount ? "Different worlds, with a little overlap." : "Very different jobs. Little overlap."}</p></div>
     <div class="cmp-tile"><h4>${CMP_I.dna}Your fit</h4>${fit ? P.map((c, i) => { const v = fit.get(c.name); return `<div class="cmp-fit" style="${col(i)}"><span><i></i>${sn(c)}</span><b>${v == null ? "–" : v + "%"}</b></div>`; }).join("") + `<p class="cap">${fit.src === "dna" ? "From your Career DNA on this device." : "Career Fit beta, from your taste tests on this device."}</p>`
       : `<p class="cap" style="margin-top:0">See which one matches <b>you</b>: your interests, strengths and values.</p><a class="gbtn" href="#dna">Take Career DNA ${HOT_ICONS.arrow}</a>`}</div>
