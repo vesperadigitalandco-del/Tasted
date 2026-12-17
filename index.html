@@ -3240,7 +3240,7 @@ function cmpDraw() {
 }
 
 function cmpRadar(ps) {
-  const W = 340, H = 300, cx = 170, cy = 150, R = 98;
+  const W = 420, H = 300, cx = 210, cy = 150, R = 98;
   const ang = k => (Math.PI / 180) * (k * 60 - 90);
   const pt = (k, r) => [cx + Math.cos(ang(k)) * r, cy + Math.sin(ang(k)) * r];
   const poly = rs => rs.map((r, k) => pt(k, r).map(v => v.toFixed(1)).join(",")).join(" ");
