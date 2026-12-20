@@ -1,0 +1,21 @@
+{
+  "name": "tasted-career-dna",
+  "private": true,
+  "description": "Career DNA scoring engine for TastED. The site itself is static (index.html); this package only builds and tests the engine.",
+  "type": "module",
+  "scripts": {
+    "engine:build": "node tools/build-engine.mjs",
+    "engine:calibrate": "npx tsx tools/calibrate.ts",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@vitest/coverage-v8": "^3.2.4",
+    "esbuild": "^0.25.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0",
+    "vitest": "^3.2.4"
+  }
+}

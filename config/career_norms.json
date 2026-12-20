@@ -1,0 +1,438 @@
+{
+ "note": "PRIOR norms: each career's average layer fit (0-1) over 1,000 simulated students (tools/calibrate.ts). Replace with real averages once n >= 300 per class band.",
+ "n": 1000,
+ "careers": {
+  "CA (Chartered Accountant)": {
+   "interest": 0.448,
+   "aptitude": 0.721,
+   "values": 0.507,
+   "personality": 0.506
+  },
+  "CS (Company Secretary)": {
+   "interest": 0.439,
+   "aptitude": 0.723,
+   "values": 0.507,
+   "personality": 0.506
+  },
+  "Investment Banking": {
+   "interest": 0.456,
+   "aptitude": 0.736,
+   "values": 0.501,
+   "personality": 0.504
+  },
+  "Financial Analyst": {
+   "interest": 0.457,
+   "aptitude": 0.659,
+   "values": 0.506,
+   "personality": 0.502
+  },
+  "Marketing": {
+   "interest": 0.448,
+   "aptitude": 0.85,
+   "values": 0.494,
+   "personality": 0.502
+  },
+  "Business Management": {
+   "interest": 0.447,
+   "aptitude": 0.861,
+   "values": 0.499,
+   "personality": 0.503
+  },
+  "Economics": {
+   "interest": 0.444,
+   "aptitude": 0.615,
+   "values": 0.505,
+   "personality": 0.5
+  },
+  "Taxation Expert": {
+   "interest": 0.448,
+   "aptitude": 0.716,
+   "values": 0.508,
+   "personality": 0.506
+  },
+  "M&A Advisory (Mergers & Acquisitions)": {
+   "interest": 0.456,
+   "aptitude": 0.689,
+   "values": 0.5,
+   "personality": 0.503
+  },
+  "Certified Management Accountant (CMA)": {
+   "interest": 0.448,
+   "aptitude": 0.639,
+   "values": 0.508,
+   "personality": 0.505
+  },
+  "Portfolio Manager": {
+   "interest": 0.445,
+   "aptitude": 0.659,
+   "values": 0.505,
+   "personality": 0.503
+  },
+  "Equity Research": {
+   "interest": 0.457,
+   "aptitude": 0.615,
+   "values": 0.506,
+   "personality": 0.502
+  },
+  "E-commerce Manager": {
+   "interest": 0.431,
+   "aptitude": 0.865,
+   "values": 0.499,
+   "personality": 0.504
+  },
+  "Corporate Lawyer": {
+   "interest": 0.439,
+   "aptitude": 0.635,
+   "values": 0.503,
+   "personality": 0.503
+  },
+  "Digital Commerce Specialist": {
+   "interest": 0.431,
+   "aptitude": 0.898,
+   "values": 0.498,
+   "personality": 0.503
+  },
+  "Auditor": {
+   "interest": 0.448,
+   "aptitude": 0.816,
+   "values": 0.508,
+   "personality": 0.505
+  },
+  "Risk Manager / FRM": {
+   "interest": 0.448,
+   "aptitude": 0.721,
+   "values": 0.507,
+   "personality": 0.502
+  },
+  "Actuary": {
+   "interest": 0.45,
+   "aptitude": 0.632,
+   "values": 0.508,
+   "personality": 0.501
+  },
+  "Market Researcher": {
+   "interest": 0.452,
+   "aptitude": 0.774,
+   "values": 0.507,
+   "personality": 0.502
+  },
+  "Asset Management": {
+   "interest": 0.445,
+   "aptitude": 0.721,
+   "values": 0.504,
+   "personality": 0.504
+  },
+  "Banking (Corporate/Commercial)": {
+   "interest": 0.454,
+   "aptitude": 0.859,
+   "values": 0.506,
+   "personality": 0.505
+  },
+  "FinTech Specialist": {
+   "interest": 0.447,
+   "aptitude": 0.654,
+   "values": 0.5,
+   "personality": 0.502
+  },
+  "Policy Analyst": {
+   "interest": 0.438,
+   "aptitude": 0.723,
+   "values": 0.5,
+   "personality": 0.5
+  },
+  "Scientific Research": {
+   "interest": 0.46,
+   "aptitude": 0.73,
+   "values": 0.506,
+   "personality": 0.498
+  },
+  "Data Science": {
+   "interest": 0.438,
+   "aptitude": 0.654,
+   "values": 0.506,
+   "personality": 0.501
+  },
+  "Biotech (Biotechnology)": {
+   "interest": 0.433,
+   "aptitude": 0.812,
+   "values": 0.501,
+   "personality": 0.498
+  },
+  "Architecture": {
+   "interest": 0.458,
+   "aptitude": 0.739,
+   "values": 0.496,
+   "personality": 0.498
+  },
+  "Aviation (Commercial Pilot)": {
+   "interest": 0.455,
+   "aptitude": 0.684,
+   "values": 0.495,
+   "personality": 0.5
+  },
+  "Pharmacy": {
+   "interest": 0.426,
+   "aptitude": 0.824,
+   "values": 0.502,
+   "personality": 0.5
+  },
+  "Zoologist & Wildlife Biologist": {
+   "interest": 0.433,
+   "aptitude": 0.855,
+   "values": 0.494,
+   "personality": 0.498
+  },
+  "Astronaut": {
+   "interest": 0.455,
+   "aptitude": 0.562,
+   "values": 0.495,
+   "personality": 0.5
+  },
+  "Robotics Engineer": {
+   "interest": 0.455,
+   "aptitude": 0.552,
+   "values": 0.499,
+   "personality": 0.5
+  },
+  "Biomedical Engineer": {
+   "interest": 0.46,
+   "aptitude": 0.765,
+   "values": 0.499,
+   "personality": 0.498
+  },
+  "Nuclear Engineer": {
+   "interest": 0.452,
+   "aptitude": 0.619,
+   "values": 0.507,
+   "personality": 0.499
+  },
+  "Geneticist": {
+   "interest": 0.434,
+   "aptitude": 0.73,
+   "values": 0.504,
+   "personality": 0.499
+  },
+  "Ecologist": {
+   "interest": 0.435,
+   "aptitude": 0.898,
+   "values": 0.494,
+   "personality": 0.498
+  },
+  "Astronomer": {
+   "interest": 0.452,
+   "aptitude": 0.626,
+   "values": 0.505,
+   "personality": 0.498
+  },
+  "Biochemist": {
+   "interest": 0.435,
+   "aptitude": 0.736,
+   "values": 0.508,
+   "personality": 0.499
+  },
+  "Environmental Scientist": {
+   "interest": 0.434,
+   "aptitude": 0.777,
+   "values": 0.495,
+   "personality": 0.499
+  },
+  "Aerospace Engineer": {
+   "interest": 0.454,
+   "aptitude": 0.612,
+   "values": 0.501,
+   "personality": 0.5
+  },
+  "Quantum Computing Researcher": {
+   "interest": 0.452,
+   "aptitude": 0.688,
+   "values": 0.505,
+   "personality": 0.499
+  },
+  "Meteorologist": {
+   "interest": 0.452,
+   "aptitude": 0.73,
+   "values": 0.508,
+   "personality": 0.499
+  },
+  "Volcanologist": {
+   "interest": 0.438,
+   "aptitude": 0.8,
+   "values": 0.498,
+   "personality": 0.498
+  },
+  "Cyber Security Expert": {
+   "interest": 0.439,
+   "aptitude": 0.73,
+   "values": 0.509,
+   "personality": 0.504
+  },
+  "Oceanographer": {
+   "interest": 0.446,
+   "aptitude": 0.796,
+   "values": 0.496,
+   "personality": 0.498
+  },
+  "Graphic Designer": {
+   "interest": 0.427,
+   "aptitude": 0.712,
+   "values": 0.497,
+   "personality": 0.501
+  },
+  "UI/UX Designer": {
+   "interest": 0.424,
+   "aptitude": 0.712,
+   "values": 0.494,
+   "personality": 0.499
+  },
+  "Fashion Designer": {
+   "interest": 0.423,
+   "aptitude": 0.732,
+   "values": 0.493,
+   "personality": 0.501
+  },
+  "Interior Designer": {
+   "interest": 0.445,
+   "aptitude": 0.739,
+   "values": 0.498,
+   "personality": 0.5
+  },
+  "Animator / VFX Artist": {
+   "interest": 0.43,
+   "aptitude": 0.741,
+   "values": 0.499,
+   "personality": 0.498
+  },
+  "Filmmaker / Director": {
+   "interest": 0.431,
+   "aptitude": 0.79,
+   "values": 0.494,
+   "personality": 0.501
+  },
+  "Journalist": {
+   "interest": 0.438,
+   "aptitude": 0.739,
+   "values": 0.493,
+   "personality": 0.499
+  },
+  "Content Writer / Copywriter": {
+   "interest": 0.438,
+   "aptitude": 0.755,
+   "values": 0.498,
+   "personality": 0.502
+  },
+  "Psychologist": {
+   "interest": 0.435,
+   "aptitude": 0.826,
+   "values": 0.501,
+   "personality": 0.5
+  },
+  "Civil Services (IAS/IPS/IFS)": {
+   "interest": 0.436,
+   "aptitude": 0.661,
+   "values": 0.497,
+   "personality": 0.502
+  },
+  "Litigation Lawyer": {
+   "interest": 0.424,
+   "aptitude": 0.608,
+   "values": 0.501,
+   "personality": 0.502
+  },
+  "Teacher / Professor": {
+   "interest": 0.433,
+   "aptitude": 0.768,
+   "values": 0.501,
+   "personality": 0.5
+  },
+  "Social Worker": {
+   "interest": 0.421,
+   "aptitude": 0.869,
+   "values": 0.497,
+   "personality": 0.502
+  },
+  "Historian / Archaeologist": {
+   "interest": 0.43,
+   "aptitude": 0.732,
+   "values": 0.502,
+   "personality": 0.498
+  },
+  "Translator / Linguist": {
+   "interest": 0.438,
+   "aptitude": 0.738,
+   "values": 0.507,
+   "personality": 0.501
+  },
+  "Public Relations Specialist": {
+   "interest": 0.434,
+   "aptitude": 0.772,
+   "values": 0.499,
+   "personality": 0.502
+  },
+  "Event Manager": {
+   "interest": 0.436,
+   "aptitude": 0.898,
+   "values": 0.493,
+   "personality": 0.503
+  },
+  "Hotel Management / Hospitality": {
+   "interest": 0.435,
+   "aptitude": 0.883,
+   "values": 0.499,
+   "personality": 0.503
+  },
+  "Musician / Music Producer": {
+   "interest": 0.421,
+   "aptitude": 0.885,
+   "values": 0.496,
+   "personality": 0.5
+  },
+  "Photographer": {
+   "interest": 0.425,
+   "aptitude": 0.683,
+   "values": 0.493,
+   "personality": 0.5
+  },
+  "Game Designer": {
+   "interest": 0.426,
+   "aptitude": 0.72,
+   "values": 0.499,
+   "personality": 0.498
+  },
+  "Urban Planner": {
+   "interest": 0.438,
+   "aptitude": 0.767,
+   "values": 0.502,
+   "personality": 0.498
+  },
+  "Doctor (MBBS / Physician)": {
+   "interest": 0.428,
+   "aptitude": 0.732,
+   "values": 0.5,
+   "personality": 0.499
+  },
+  "Registered Nurse": {
+   "interest": 0.426,
+   "aptitude": 0.92,
+   "values": 0.501,
+   "personality": 0.503
+  },
+  "Performance Marketing Specialist": {
+   "interest": 0.446,
+   "aptitude": 0.73,
+   "values": 0.506,
+   "personality": 0.503
+  },
+  "Social Media Manager": {
+   "interest": 0.432,
+   "aptitude": 0.803,
+   "values": 0.496,
+   "personality": 0.501
+  },
+  "SEO Specialist (Search Engine Optimisation)": {
+   "interest": 0.44,
+   "aptitude": 0.824,
+   "values": 0.507,
+   "personality": 0.502
+  }
+ }
+}

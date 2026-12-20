@@ -1,0 +1,1498 @@
+{
+ "version": "live-4e5cfca",
+ "note": "Every Career DNA item exactly as it appears on the live site. Scoring keys are what the engine uses. No item was added, removed or reworded.",
+ "ageBand": "Class 8 to 12-pass",
+ "items": [
+  {
+   "id": "top2",
+   "section": 1,
+   "layer": "interest",
+   "subtrait": "all RIASEC types",
+   "answerType": "pick 2 of 6",
+   "direction": "normal",
+   "text": "Which TWO sound most like you?",
+   "options": [
+    {
+     "text": "Building & fixing things",
+     "key": "R"
+    },
+    {
+     "text": "Figuring out how things work",
+     "key": "I"
+    },
+    {
+     "text": "Creating & designing",
+     "key": "A"
+    },
+    {
+     "text": "Helping & teaching people",
+     "key": "S"
+    },
+    {
+     "text": "Leading & persuading",
+     "key": "E"
+    },
+    {
+     "text": "Organising & planning",
+     "key": "C"
+    }
+   ],
+   "scoring": "each type picked = 2 points out of 2 possible"
+  },
+  {
+   "id": "tt1",
+   "section": 1,
+   "layer": "interest",
+   "subtrait": "Realistic vs Artistic",
+   "answerType": "forced choice",
+   "direction": "normal",
+   "text": "A free weekend. Your project?",
+   "options": [
+    {
+     "text": "Build a gadget that actually works",
+     "key": "R",
+     "side": "left"
+    },
+    {
+     "text": "Design a poster or shoot a short film",
+     "key": "A",
+     "side": "right"
+    }
+   ],
+   "scoring": "chosen type = 2 points; both types get one chance"
+  },
+  {
+   "id": "tt2",
+   "section": 1,
+   "layer": "interest",
+   "subtrait": "Realistic vs Social",
+   "answerType": "forced choice",
+   "direction": "normal",
+   "text": "Which job sounds better?",
+   "options": [
+    {
+     "text": "Build and launch satellites",
+     "key": "R",
+     "side": "left"
+    },
+    {
+     "text": "Help people with their mental health",
+     "key": "S",
+     "side": "right"
+    }
+   ],
+   "scoring": "chosen type = 2 points; both types get one chance"
+  },
+  {
+   "id": "tt3",
+   "section": 1,
+   "layer": "interest",
+   "subtrait": "Conventional vs Realistic",
+   "answerType": "forced choice",
+   "direction": "normal",
+   "text": "School fest. Your role?",
+   "options": [
+    {
+     "text": "Manage the budget and sponsors",
+     "key": "C",
+     "side": "left"
+    },
+    {
+     "text": "Run the stage tech and sound",
+     "key": "R",
+     "side": "right"
+    }
+   ],
+   "scoring": "chosen type = 2 points; both types get one chance"
+  },
+  {
+   "id": "tt4",
+   "section": 1,
+   "layer": "interest",
+   "subtrait": "Investigative vs Social",
+   "answerType": "forced choice",
+   "direction": "normal",
+   "text": "A free afternoon. You'd rather…",
+   "options": [
+    {
+     "text": "Run an experiment to test an idea",
+     "key": "I",
+     "side": "left"
+    },
+    {
+     "text": "Teach a younger kid what they're stuck on",
+     "key": "S",
+     "side": "right"
+    }
+   ],
+   "scoring": "chosen type = 2 points; both types get one chance"
+  },
+  {
+   "id": "tt5",
+   "section": 1,
+   "layer": "interest",
+   "subtrait": "Enterprising vs Investigative",
+   "answerType": "forced choice",
+   "direction": "normal",
+   "text": "Science fair or business fair?",
+   "options": [
+    {
+     "text": "Start a small online store",
+     "key": "E",
+     "side": "left"
+    },
+    {
+     "text": "Science fair project",
+     "key": "I",
+     "side": "right"
+    }
+   ],
+   "scoring": "chosen type = 2 points; both types get one chance"
+  },
+  {
+   "id": "tt6",
+   "section": 1,
+   "layer": "interest",
+   "subtrait": "Investigative vs Conventional",
+   "answerType": "forced choice",
+   "direction": "normal",
+   "text": "Which puzzle is more fun?",
+   "options": [
+    {
+     "text": "Figuring out WHY something happens",
+     "key": "I",
+     "side": "left"
+    },
+    {
+     "text": "Turning messy data into a neat table",
+     "key": "C",
+     "side": "right"
+    }
+   ],
+   "scoring": "chosen type = 2 points; both types get one chance"
+  },
+  {
+   "id": "tt7",
+   "section": 1,
+   "layer": "interest",
+   "subtrait": "Artistic vs Enterprising",
+   "answerType": "forced choice",
+   "direction": "normal",
+   "text": "Your YouTube channel would be about…",
+   "options": [
+    {
+     "text": "Art, design or film",
+     "key": "A",
+     "side": "left"
+    },
+    {
+     "text": "Business ideas and pitching",
+     "key": "E",
+     "side": "right"
+    }
+   ],
+   "scoring": "chosen type = 2 points; both types get one chance"
+  },
+  {
+   "id": "tt8",
+   "section": 1,
+   "layer": "interest",
+   "subtrait": "Conventional vs Artistic",
+   "answerType": "forced choice",
+   "direction": "normal",
+   "text": "Pick a task for today",
+   "options": [
+    {
+     "text": "Plan an event with a perfect checklist",
+     "key": "C",
+     "side": "left"
+    },
+    {
+     "text": "Write a story, poem or song",
+     "key": "A",
+     "side": "right"
+    }
+   ],
+   "scoring": "chosen type = 2 points; both types get one chance"
+  },
+  {
+   "id": "tt9",
+   "section": 1,
+   "layer": "interest",
+   "subtrait": "Social vs Enterprising",
+   "answerType": "forced choice",
+   "direction": "normal",
+   "text": "Group project. You'd rather…",
+   "options": [
+    {
+     "text": "Make sure everyone is included",
+     "key": "S",
+     "side": "left"
+    },
+    {
+     "text": "Lead it and present it",
+     "key": "E",
+     "side": "right"
+    }
+   ],
+   "scoring": "chosen type = 2 points; both types get one chance"
+  },
+  {
+   "id": "v1",
+   "section": 2,
+   "layer": "aptitude",
+   "subtrait": "Verbal",
+   "answerType": "timed MCQ (45 s), right/wrong",
+   "direction": "normal",
+   "text": "What is the opposite of 'ancient'?",
+   "options": [
+    "Modern",
+    "Old",
+    "Huge",
+    "Broken"
+   ],
+   "answer": 0,
+   "difficulty_b": -1.5,
+   "difficultySource": "expert estimate (Rasch logits), recalibrated from real answers once each item has 200+ responses",
+   "scoring": "Rasch EAP ability per skill; skipped or timed-out = not counted"
+  },
+  {
+   "id": "v2",
+   "section": 2,
+   "layer": "aptitude",
+   "subtrait": "Verbal",
+   "answerType": "timed MCQ (45 s), right/wrong",
+   "direction": "normal",
+   "text": "Doctor is to hospital as teacher is to…",
+   "options": [
+    "Student",
+    "Book",
+    "School",
+    "Lesson"
+   ],
+   "answer": 2,
+   "difficulty_b": -0.8,
+   "difficultySource": "expert estimate (Rasch logits), recalibrated from real answers once each item has 200+ responses",
+   "scoring": "Rasch EAP ability per skill; skipped or timed-out = not counted"
+  },
+  {
+   "id": "v3",
+   "section": 2,
+   "layer": "aptitude",
+   "subtrait": "Verbal",
+   "answerType": "timed MCQ (45 s), right/wrong",
+   "direction": "normal",
+   "text": "Which word does NOT belong?",
+   "options": [
+    "Delighted",
+    "Joyful",
+    "Cheerful",
+    "Gloomy"
+   ],
+   "answer": 3,
+   "difficulty_b": -0.2,
+   "difficultySource": "expert estimate (Rasch logits), recalibrated from real answers once each item has 200+ responses",
+   "scoring": "Rasch EAP ability per skill; skipped or timed-out = not counted"
+  },
+  {
+   "id": "v4",
+   "section": 2,
+   "layer": "aptitude",
+   "subtrait": "Verbal",
+   "answerType": "timed MCQ (45 s), right/wrong",
+   "direction": "normal",
+   "text": "\"She was adamant about joining.\" Adamant means…",
+   "options": [
+    "Unsure",
+    "Firm and unwilling to change",
+    "Excited",
+    "Afraid"
+   ],
+   "answer": 1,
+   "difficulty_b": 0.4,
+   "difficultySource": "expert estimate (Rasch logits), recalibrated from real answers once each item has 200+ responses",
+   "scoring": "Rasch EAP ability per skill; skipped or timed-out = not counted"
+  },
+  {
+   "id": "v5",
+   "section": 2,
+   "layer": "aptitude",
+   "subtrait": "Verbal",
+   "answerType": "timed MCQ (45 s), right/wrong",
+   "direction": "normal",
+   "text": "Which sentence is grammatically correct?",
+   "options": [
+    "Neither of the boys have finished.",
+    "Neither of the boys has finished.",
+    "Neither of the boy has finished.",
+    "Neither of the boys were finished."
+   ],
+   "answer": 1,
+   "difficulty_b": 1,
+   "difficultySource": "expert estimate (Rasch logits), recalibrated from real answers once each item has 200+ responses",
+   "scoring": "Rasch EAP ability per skill; skipped or timed-out = not counted"
+  },
+  {
+   "id": "v6",
+   "section": 2,
+   "layer": "aptitude",
+   "subtrait": "Verbal",
+   "answerType": "timed MCQ (45 s), right/wrong",
+   "direction": "normal",
+   "text": "Temporary is to permanent as ____ is to wordy.",
+   "options": [
+    "Talkative",
+    "Concise",
+    "Lengthy",
+    "Loud"
+   ],
+   "answer": 1,
+   "difficulty_b": 1.6,
+   "difficultySource": "expert estimate (Rasch logits), recalibrated from real answers once each item has 200+ responses",
+   "scoring": "Rasch EAP ability per skill; skipped or timed-out = not counted"
+  },
+  {
+   "id": "v7",
+   "section": 2,
+   "layer": "aptitude",
+   "subtrait": "Verbal",
+   "answerType": "timed MCQ (45 s), right/wrong",
+   "direction": "normal",
+   "text": "Which word is closest in meaning to 'ubiquitous'?",
+   "options": [
+    "Rare",
+    "Found everywhere",
+    "Very old",
+    "Noisy"
+   ],
+   "answer": 1,
+   "difficulty_b": 2,
+   "difficultySource": "expert estimate (Rasch logits), recalibrated from real answers once each item has 200+ responses",
+   "scoring": "Rasch EAP ability per skill; skipped or timed-out = not counted"
+  },
+  {
+   "id": "v8",
+   "section": 2,
+   "layer": "aptitude",
+   "subtrait": "Verbal",
+   "answerType": "timed MCQ (45 s), right/wrong",
+   "direction": "normal",
+   "text": "Which sentence uses 'affect' and 'effect' correctly?",
+   "options": [
+    "The affect of the rain will effect the match.",
+    "The effect of the rain will effect the match.",
+    "The effect of the rain will affect the match.",
+    "The affect of the rain will affect the match."
+   ],
+   "answer": 2,
+   "difficulty_b": 2.4,
+   "difficultySource": "expert estimate (Rasch logits), recalibrated from real answers once each item has 200+ responses",
+   "scoring": "Rasch EAP ability per skill; skipped or timed-out = not counted"
+  },
+  {
+   "id": "n1",
+   "section": 2,
+   "layer": "aptitude",
+   "subtrait": "Numerical",
+   "answerType": "timed MCQ (45 s), right/wrong",
+   "direction": "normal",
+   "text": "One pen costs ₹50. How much do 6 pens cost?",
+   "options": [
+    "₹250",
+    "₹300",
+    "₹350",
+    "₹56"
+   ],
+   "answer": 1,
+   "difficulty_b": -1.5,
+   "difficultySource": "expert estimate (Rasch logits), recalibrated from real answers once each item has 200+ responses",
+   "scoring": "Rasch EAP ability per skill; skipped or timed-out = not counted"
+  },
+  {
+   "id": "n2",
+   "section": 2,
+   "layer": "aptitude",
+   "subtrait": "Numerical",
+   "answerType": "timed MCQ (45 s), right/wrong",
+   "direction": "normal",
+   "text": "A ₹800 jacket is on 25% off. What do you pay?",
+   "options": [
+    "₹200",
+    "₹600",
+    "₹640",
+    "₹575"
+   ],
+   "answer": 1,
+   "difficulty_b": -0.8,
+   "difficultySource": "expert estimate (Rasch logits), recalibrated from real answers once each item has 200+ responses",
+   "scoring": "Rasch EAP ability per skill; skipped or timed-out = not counted"
+  },
+  {
+   "id": "n3",
+   "section": 2,
+   "layer": "aptitude",
+   "subtrait": "Numerical",
+   "answerType": "timed MCQ (45 s), right/wrong",
+   "direction": "normal",
+   "text": "A train covers 180 km in 3 hours. How far does it go in 5 hours at the same speed?",
+   "options": [
+    "250 km",
+    "300 km",
+    "360 km",
+    "270 km"
+   ],
+   "answer": 1,
+   "difficulty_b": -0.2,
+   "difficultySource": "expert estimate (Rasch logits), recalibrated from real answers once each item has 200+ responses",
+   "scoring": "Rasch EAP ability per skill; skipped or timed-out = not counted"
+  },
+  {
+   "id": "n4",
+   "section": 2,
+   "layer": "aptitude",
+   "subtrait": "Numerical",
+   "answerType": "timed MCQ (45 s), right/wrong",
+   "direction": "normal",
+   "text": "Riya ate 3/8 of a pizza and Aman ate 1/4. How much is left?",
+   "options": [
+    "3/8",
+    "1/2",
+    "5/8",
+    "1/4"
+   ],
+   "answer": 0,
+   "difficulty_b": 0.4,
+   "difficultySource": "expert estimate (Rasch logits), recalibrated from real answers once each item has 200+ responses",
+   "scoring": "Rasch EAP ability per skill; skipped or timed-out = not counted"
+  },
+  {
+   "id": "n5",
+   "section": 2,
+   "layer": "aptitude",
+   "subtrait": "Numerical",
+   "answerType": "timed MCQ (45 s), right/wrong",
+   "direction": "normal",
+   "text": "A price goes up 20%, then down 20%. Overall, the price is…",
+   "options": [
+    "The same as before",
+    "4% lower",
+    "4% higher",
+    "2% lower"
+   ],
+   "answer": 1,
+   "difficulty_b": 1,
+   "difficultySource": "expert estimate (Rasch logits), recalibrated from real answers once each item has 200+ responses",
+   "scoring": "Rasch EAP ability per skill; skipped or timed-out = not counted"
+  },
+  {
+   "id": "n6",
+   "section": 2,
+   "layer": "aptitude",
+   "subtrait": "Numerical",
+   "answerType": "timed MCQ (45 s), right/wrong",
+   "direction": "normal",
+   "text": "The average of 5 numbers is 18. One is removed and the average of the rest is 16. Which number was removed?",
+   "options": [
+    "26",
+    "20",
+    "18",
+    "24"
+   ],
+   "answer": 0,
+   "difficulty_b": 1.6,
+   "difficultySource": "expert estimate (Rasch logits), recalibrated from real answers once each item has 200+ responses",
+   "scoring": "Rasch EAP ability per skill; skipped or timed-out = not counted"
+  },
+  {
+   "id": "n7",
+   "section": 2,
+   "layer": "aptitude",
+   "subtrait": "Numerical",
+   "answerType": "timed MCQ (45 s), right/wrong",
+   "direction": "normal",
+   "text": "Money doubles in 5 years at simple interest. What is the yearly interest rate?",
+   "options": [
+    "10%",
+    "20%",
+    "15%",
+    "25%"
+   ],
+   "answer": 1,
+   "difficulty_b": 2,
+   "difficultySource": "expert estimate (Rasch logits), recalibrated from real answers once each item has 200+ responses",
+   "scoring": "Rasch EAP ability per skill; skipped or timed-out = not counted"
+  },
+  {
+   "id": "n8",
+   "section": 2,
+   "layer": "aptitude",
+   "subtrait": "Numerical",
+   "answerType": "timed MCQ (45 s), right/wrong",
+   "direction": "normal",
+   "text": "One pipe fills a tank in 6 hours and another in 3 hours. Working together, how long do they take?",
+   "options": [
+    "4.5 hours",
+    "2 hours",
+    "3 hours",
+    "1.5 hours"
+   ],
+   "answer": 1,
+   "difficulty_b": 2.4,
+   "difficultySource": "expert estimate (Rasch logits), recalibrated from real answers once each item has 200+ responses",
+   "scoring": "Rasch EAP ability per skill; skipped or timed-out = not counted"
+  },
+  {
+   "id": "s1",
+   "section": 2,
+   "layer": "aptitude",
+   "subtrait": "Spatial",
+   "answerType": "timed MCQ (45 s), right/wrong",
+   "direction": "normal",
+   "text": "What comes next in the pattern?",
+   "options": [
+    "◐",
+    "◓",
+    "◑",
+    "◒"
+   ],
+   "answer": 3,
+   "difficulty_b": -1.5,
+   "difficultySource": "expert estimate (Rasch logits), recalibrated from real answers once each item has 200+ responses",
+   "scoring": "Rasch EAP ability per skill; skipped or timed-out = not counted"
+  },
+  {
+   "id": "s2",
+   "section": 2,
+   "layer": "aptitude",
+   "subtrait": "Spatial",
+   "answerType": "timed MCQ (45 s), right/wrong",
+   "direction": "normal",
+   "text": "How many squares can you find in this figure?",
+   "options": [
+    "4",
+    "5",
+    "8",
+    "9"
+   ],
+   "answer": 1,
+   "difficulty_b": -0.8,
+   "difficultySource": "expert estimate (Rasch logits), recalibrated from real answers once each item has 200+ responses",
+   "scoring": "Rasch EAP ability per skill; skipped or timed-out = not counted"
+  },
+  {
+   "id": "s3",
+   "section": 2,
+   "layer": "aptitude",
+   "subtrait": "Spatial",
+   "answerType": "timed MCQ (45 s), right/wrong",
+   "direction": "normal",
+   "text": "Which one is the letter R turned a quarter-turn clockwise?",
+   "options": [
+    "rot0",
+    "rot90",
+    "rot180",
+    "mirror"
+   ],
+   "answer": 1,
+   "difficulty_b": -0.2,
+   "difficultySource": "expert estimate (Rasch logits), recalibrated from real answers once each item has 200+ responses",
+   "scoring": "Rasch EAP ability per skill; skipped or timed-out = not counted"
+  },
+  {
+   "id": "s4",
+   "section": 2,
+   "layer": "aptitude",
+   "subtrait": "Spatial",
+   "answerType": "timed MCQ (45 s), right/wrong",
+   "direction": "normal",
+   "text": "Three of these are the same shape, just turned. Which one is different?",
+   "options": [
+    "o0",
+    "o1",
+    "o2",
+    "o3"
+   ],
+   "answer": 3,
+   "difficulty_b": 0.4,
+   "difficultySource": "expert estimate (Rasch logits), recalibrated from real answers once each item has 200+ responses",
+   "scoring": "Rasch EAP ability per skill; skipped or timed-out = not counted"
+  },
+  {
+   "id": "s5",
+   "section": 2,
+   "layer": "aptitude",
+   "subtrait": "Spatial",
+   "answerType": "timed MCQ (45 s), right/wrong",
+   "direction": "normal",
+   "text": "Which is the mirror image of the word (mirror on the right)?",
+   "options": [
+    "m0",
+    "m1",
+    "m2",
+    "m3"
+   ],
+   "answer": 2,
+   "difficulty_b": 1,
+   "difficultySource": "expert estimate (Rasch logits), recalibrated from real answers once each item has 200+ responses",
+   "scoring": "Rasch EAP ability per skill; skipped or timed-out = not counted"
+  },
+  {
+   "id": "s6",
+   "section": 2,
+   "layer": "aptitude",
+   "subtrait": "Spatial",
+   "answerType": "timed MCQ (45 s), right/wrong",
+   "direction": "normal",
+   "text": "How many squares of any size are in this 3×3 grid?",
+   "options": [
+    "9",
+    "10",
+    "13",
+    "14"
+   ],
+   "answer": 3,
+   "difficulty_b": 1.6,
+   "difficultySource": "expert estimate (Rasch logits), recalibrated from real answers once each item has 200+ responses",
+   "scoring": "Rasch EAP ability per skill; skipped or timed-out = not counted"
+  },
+  {
+   "id": "s7",
+   "section": 2,
+   "layer": "aptitude",
+   "subtrait": "Spatial",
+   "answerType": "timed MCQ (45 s), right/wrong",
+   "direction": "normal",
+   "text": "A clock shows 3:15. What is the smaller angle between the hour hand and the minute hand?",
+   "options": [
+    "0°",
+    "7.5°",
+    "15°",
+    "22.5°"
+   ],
+   "answer": 1,
+   "difficulty_b": 2,
+   "difficultySource": "expert estimate (Rasch logits), recalibrated from real answers once each item has 200+ responses",
+   "scoring": "Rasch EAP ability per skill; skipped or timed-out = not counted"
+  },
+  {
+   "id": "s8",
+   "section": 2,
+   "layer": "aptitude",
+   "subtrait": "Spatial",
+   "answerType": "timed MCQ (45 s), right/wrong",
+   "direction": "normal",
+   "text": "A cube painted on every side is cut into 27 equal small cubes. How many small cubes have no paint at all?",
+   "options": [
+    "0",
+    "1",
+    "6",
+    "8"
+   ],
+   "answer": 1,
+   "difficulty_b": 2.4,
+   "difficultySource": "expert estimate (Rasch logits), recalibrated from real answers once each item has 200+ responses",
+   "scoring": "Rasch EAP ability per skill; skipped or timed-out = not counted"
+  },
+  {
+   "id": "l1",
+   "section": 2,
+   "layer": "aptitude",
+   "subtrait": "Logical",
+   "answerType": "timed MCQ (45 s), right/wrong",
+   "direction": "normal",
+   "text": "What comes next? 3, 6, 9, 12, …",
+   "options": [
+    "13",
+    "15",
+    "14",
+    "16"
+   ],
+   "answer": 1,
+   "difficulty_b": -1.5,
+   "difficultySource": "expert estimate (Rasch logits), recalibrated from real answers once each item has 200+ responses",
+   "scoring": "Rasch EAP ability per skill; skipped or timed-out = not counted"
+  },
+  {
+   "id": "l2",
+   "section": 2,
+   "layer": "aptitude",
+   "subtrait": "Logical",
+   "answerType": "timed MCQ (45 s), right/wrong",
+   "direction": "normal",
+   "text": "What comes next? 2, 6, 12, 20, 30, …",
+   "options": [
+    "40",
+    "42",
+    "36",
+    "44"
+   ],
+   "answer": 1,
+   "difficulty_b": -0.8,
+   "difficultySource": "expert estimate (Rasch logits), recalibrated from real answers once each item has 200+ responses",
+   "scoring": "Rasch EAP ability per skill; skipped or timed-out = not counted"
+  },
+  {
+   "id": "l3",
+   "section": 2,
+   "layer": "aptitude",
+   "subtrait": "Logical",
+   "answerType": "timed MCQ (45 s), right/wrong",
+   "direction": "normal",
+   "text": "If CAT is written as 3-1-20, how is DOG written?",
+   "options": [
+    "4-15-7",
+    "4-14-7",
+    "3-15-7",
+    "4-15-8"
+   ],
+   "answer": 0,
+   "difficulty_b": -0.2,
+   "difficultySource": "expert estimate (Rasch logits), recalibrated from real answers once each item has 200+ responses",
+   "scoring": "Rasch EAP ability per skill; skipped or timed-out = not counted"
+  },
+  {
+   "id": "l4",
+   "section": 2,
+   "layer": "aptitude",
+   "subtrait": "Logical",
+   "answerType": "timed MCQ (45 s), right/wrong",
+   "direction": "normal",
+   "text": "All Bloops are Razzies. All Razzies are Lazzies. So all Bloops are Lazzies. This is…",
+   "options": [
+    "Definitely true",
+    "Definitely false",
+    "Can't tell",
+    "Only sometimes true"
+   ],
+   "answer": 0,
+   "difficulty_b": 0.4,
+   "difficultySource": "expert estimate (Rasch logits), recalibrated from real answers once each item has 200+ responses",
+   "scoring": "Rasch EAP ability per skill; skipped or timed-out = not counted"
+  },
+  {
+   "id": "l5",
+   "section": 2,
+   "layer": "aptitude",
+   "subtrait": "Logical",
+   "answerType": "timed MCQ (45 s), right/wrong",
+   "direction": "normal",
+   "text": "Asha is Bilal's sister. Chitra is Bilal's mother. Dev is Chitra's father. How is Asha related to Dev?",
+   "options": [
+    "Daughter",
+    "Granddaughter",
+    "Niece",
+    "Sister"
+   ],
+   "answer": 1,
+   "difficulty_b": 1,
+   "difficultySource": "expert estimate (Rasch logits), recalibrated from real answers once each item has 200+ responses",
+   "scoring": "Rasch EAP ability per skill; skipped or timed-out = not counted"
+  },
+  {
+   "id": "l6",
+   "section": 2,
+   "layer": "aptitude",
+   "subtrait": "Logical",
+   "answerType": "timed MCQ (45 s), right/wrong",
+   "direction": "normal",
+   "text": "All roses are flowers. Some flowers fade quickly. Which MUST be true?",
+   "options": [
+    "All roses fade quickly",
+    "Some roses fade quickly",
+    "No rose fades quickly",
+    "None of these must be true"
+   ],
+   "answer": 3,
+   "difficulty_b": 1.6,
+   "difficultySource": "expert estimate (Rasch logits), recalibrated from real answers once each item has 200+ responses",
+   "scoring": "Rasch EAP ability per skill; skipped or timed-out = not counted"
+  },
+  {
+   "id": "l7",
+   "section": 2,
+   "layer": "aptitude",
+   "subtrait": "Logical",
+   "answerType": "timed MCQ (45 s), right/wrong",
+   "direction": "normal",
+   "text": "What comes next? 2, 3, 5, 9, 17, …",
+   "options": [
+    "25",
+    "31",
+    "33",
+    "34"
+   ],
+   "answer": 2,
+   "difficulty_b": 2,
+   "difficultySource": "expert estimate (Rasch logits), recalibrated from real answers once each item has 200+ responses",
+   "scoring": "Rasch EAP ability per skill; skipped or timed-out = not counted"
+  },
+  {
+   "id": "l8",
+   "section": 2,
+   "layer": "aptitude",
+   "subtrait": "Logical",
+   "answerType": "timed MCQ (45 s), right/wrong",
+   "direction": "normal",
+   "text": "No apples are bananas. Some fruits in the basket are apples. Which MUST be true?",
+   "options": [
+    "Some fruits in the basket are not bananas",
+    "No fruit in the basket is a banana",
+    "All fruits in the basket are bananas",
+    "Some bananas are apples"
+   ],
+   "answer": 0,
+   "difficulty_b": 2.4,
+   "difficultySource": "expert estimate (Rasch logits), recalibrated from real answers once each item has 200+ responses",
+   "scoring": "Rasch EAP ability per skill; skipped or timed-out = not counted"
+  },
+  {
+   "id": "memory",
+   "section": 2,
+   "layer": "aptitude",
+   "subtrait": "Working memory (30% of Spatial)",
+   "answerType": "sequence-span game",
+   "direction": "normal",
+   "scoring": "best span 3..7 → 0..100"
+  },
+  {
+   "id": "tower",
+   "section": 2,
+   "layer": "aptitude",
+   "subtrait": "Planning (30% of Logical)",
+   "answerType": "tower puzzle",
+   "direction": "normal",
+   "scoring": "7 / moves × 0.85 + planning-time bonus"
+  },
+  {
+   "id": "p1",
+   "section": 3,
+   "layer": "personality",
+   "subtrait": "Openness",
+   "answerType": "3-option scenario",
+   "direction": "normal",
+   "consistencyPair": "O",
+   "text": "Your school launches a brand-new elective nobody has tried yet.",
+   "options": [
+    {
+     "text": "Sign up first. New is exciting!",
+     "value": 1
+    },
+    {
+     "text": "Wait to hear what others say",
+     "value": 0
+    },
+    {
+     "text": "Stick to a subject I already know",
+     "value": -1
+    }
+   ],
+   "scoring": "+1 / 0 / −1 per option; trait % = (mean + 1) / 2 × 100"
+  },
+  {
+   "id": "p2",
+   "section": 3,
+   "layer": "personality",
+   "subtrait": "Conscientiousness",
+   "answerType": "3-option scenario",
+   "direction": "normal",
+   "consistencyPair": "C",
+   "text": "A big project is due in two weeks.",
+   "options": [
+    {
+     "text": "Make a plan and start today",
+     "value": 1
+    },
+    {
+     "text": "Start the weekend before",
+     "value": 0
+    },
+    {
+     "text": "The night before. Pressure helps!",
+     "value": -1
+    }
+   ],
+   "scoring": "+1 / 0 / −1 per option; trait % = (mean + 1) / 2 × 100"
+  },
+  {
+   "id": "p3",
+   "section": 3,
+   "layer": "personality",
+   "subtrait": "Extraversion",
+   "answerType": "3-option scenario",
+   "direction": "normal",
+   "consistencyPair": "E",
+   "text": "It's Friday night and you're free.",
+   "options": [
+    {
+     "text": "Big party with lots of people",
+     "value": 1
+    },
+    {
+     "text": "Movie with one or two close friends",
+     "value": 0
+    },
+    {
+     "text": "A quiet night alone to recharge",
+     "value": -1
+    }
+   ],
+   "scoring": "+1 / 0 / −1 per option; trait % = (mean + 1) / 2 × 100"
+  },
+  {
+   "id": "p4",
+   "section": 3,
+   "layer": "personality",
+   "subtrait": "Agreeableness",
+   "answerType": "3-option scenario",
+   "direction": "normal",
+   "consistencyPair": null,
+   "text": "A teammate's mistake just cost your team the match.",
+   "options": [
+    {
+     "text": "Tell them it's okay and help them improve",
+     "value": 1
+    },
+    {
+     "text": "Point it out firmly so it doesn't happen again",
+     "value": 0
+    },
+    {
+     "text": "Complain about it to the others",
+     "value": -1
+    }
+   ],
+   "scoring": "+1 / 0 / −1 per option; trait % = (mean + 1) / 2 × 100"
+  },
+  {
+   "id": "p5",
+   "section": 3,
+   "layer": "personality",
+   "subtrait": "Emotional stability",
+   "answerType": "3-option scenario",
+   "direction": "normal",
+   "consistencyPair": null,
+   "text": "Your marks are lower than you expected.",
+   "options": [
+    {
+     "text": "Figure out what to fix and make a plan",
+     "value": 1
+    },
+    {
+     "text": "Feel low for a day, then move on",
+     "value": 0
+    },
+    {
+     "text": "Keep worrying about it for weeks",
+     "value": -1
+    }
+   ],
+   "scoring": "+1 / 0 / −1 per option; trait % = (mean + 1) / 2 × 100"
+  },
+  {
+   "id": "p6",
+   "section": 3,
+   "layer": "personality",
+   "subtrait": "Openness",
+   "answerType": "3-option scenario",
+   "direction": "reverse (low pole listed first)",
+   "consistencyPair": "O",
+   "text": "Your teacher says: no textbook this week, learn the topic any way you like.",
+   "options": [
+    {
+     "text": "I'd rather have clear notes to follow",
+     "value": -1
+    },
+    {
+     "text": "Fine either way",
+     "value": 0
+    },
+    {
+     "text": "Love it, I'll explore my own way",
+     "value": 1
+    }
+   ],
+   "scoring": "+1 / 0 / −1 per option; trait % = (mean + 1) / 2 × 100"
+  },
+  {
+   "id": "p7",
+   "section": 3,
+   "layer": "personality",
+   "subtrait": "Conscientiousness",
+   "answerType": "3-option scenario",
+   "direction": "reverse (low pole listed first)",
+   "consistencyPair": "C",
+   "text": "Be honest. Your study desk right now looks like…",
+   "options": [
+    {
+     "text": "A storm just went through it",
+     "value": -1
+    },
+    {
+     "text": "A bit messy, but I know where things are",
+     "value": 0
+    },
+    {
+     "text": "Everything in its place",
+     "value": 1
+    }
+   ],
+   "scoring": "+1 / 0 / −1 per option; trait % = (mean + 1) / 2 × 100"
+  },
+  {
+   "id": "p8",
+   "section": 3,
+   "layer": "personality",
+   "subtrait": "Extraversion",
+   "answerType": "3-option scenario",
+   "direction": "reverse (low pole listed first)",
+   "consistencyPair": "E",
+   "text": "First day at a brand-new school.",
+   "options": [
+    {
+     "text": "Wait for others to talk to me first",
+     "value": -1
+    },
+    {
+     "text": "Say hi to a couple of people",
+     "value": 0
+    },
+    {
+     "text": "Introduce myself to everyone",
+     "value": 1
+    }
+   ],
+   "scoring": "+1 / 0 / −1 per option; trait % = (mean + 1) / 2 × 100"
+  },
+  {
+   "id": "p9",
+   "section": 3,
+   "layer": "personality",
+   "subtrait": "Agreeableness",
+   "answerType": "3-option scenario",
+   "direction": "reverse (low pole listed first)",
+   "consistencyPair": null,
+   "text": "A friend asks for your notes the night before an exam you also need them for.",
+   "options": [
+    {
+     "text": "Say no. I need them tonight",
+     "value": -1
+    },
+    {
+     "text": "Share once I'm done revising",
+     "value": 0
+    },
+    {
+     "text": "Share right away, we'll manage",
+     "value": 1
+    }
+   ],
+   "scoring": "+1 / 0 / −1 per option; trait % = (mean + 1) / 2 × 100"
+  },
+  {
+   "id": "p10",
+   "section": 3,
+   "layer": "personality",
+   "subtrait": "Emotional stability",
+   "answerType": "3-option scenario",
+   "direction": "reverse (low pole listed first)",
+   "consistencyPair": null,
+   "text": "It's the night before a big exam.",
+   "options": [
+    {
+     "text": "Can't sleep, my mind keeps racing",
+     "value": -1
+    },
+    {
+     "text": "A bit nervous, but okay",
+     "value": 0
+    },
+    {
+     "text": "Calm. I've done what I can",
+     "value": 1
+    }
+   ],
+   "scoring": "+1 / 0 / −1 per option; trait % = (mean + 1) / 2 × 100"
+  },
+  {
+   "id": "p11",
+   "section": 3,
+   "layer": "personality",
+   "subtrait": "Openness",
+   "answerType": "3-option scenario",
+   "direction": "normal",
+   "consistencyPair": null,
+   "text": "A classmate shares an unusual new idea about how the world works.",
+   "options": [
+    {
+     "text": "Ask questions to understand it",
+     "value": 1
+    },
+    {
+     "text": "Listen, but not think much about it",
+     "value": 0
+    },
+    {
+     "text": "Brush it off. Sounds silly",
+     "value": -1
+    }
+   ],
+   "scoring": "+1 / 0 / −1 per option; trait % = (mean + 1) / 2 × 100"
+  },
+  {
+   "id": "p12",
+   "section": 3,
+   "layer": "personality",
+   "subtrait": "Conscientiousness",
+   "answerType": "3-option scenario",
+   "direction": "normal",
+   "consistencyPair": null,
+   "text": "Group project: someone has to make the to-do list and track it.",
+   "options": [
+    {
+     "text": "I'll do it",
+     "value": 1
+    },
+    {
+     "text": "I'll handle my part only",
+     "value": 0
+    },
+    {
+     "text": "Someone else will",
+     "value": -1
+    }
+   ],
+   "scoring": "+1 / 0 / −1 per option; trait % = (mean + 1) / 2 × 100"
+  },
+  {
+   "id": "p13",
+   "section": 3,
+   "layer": "personality",
+   "subtrait": "Extraversion",
+   "answerType": "3-option scenario",
+   "direction": "normal",
+   "consistencyPair": null,
+   "text": "The teacher asks for a volunteer to present to the whole school.",
+   "options": [
+    {
+     "text": "Hand up immediately",
+     "value": 1
+    },
+    {
+     "text": "Only if nobody else does",
+     "value": 0
+    },
+    {
+     "text": "Please don't pick me",
+     "value": -1
+    }
+   ],
+   "scoring": "+1 / 0 / −1 per option; trait % = (mean + 1) / 2 × 100"
+  },
+  {
+   "id": "p14",
+   "section": 3,
+   "layer": "personality",
+   "subtrait": "Agreeableness",
+   "answerType": "3-option scenario",
+   "direction": "normal",
+   "consistencyPair": null,
+   "text": "Two of your friends are arguing loudly.",
+   "options": [
+    {
+     "text": "Help both of them calm down",
+     "value": 1
+    },
+    {
+     "text": "Stay out of it",
+     "value": 0
+    },
+    {
+     "text": "Take a side and say it loudly",
+     "value": -1
+    }
+   ],
+   "scoring": "+1 / 0 / −1 per option; trait % = (mean + 1) / 2 × 100"
+  },
+  {
+   "id": "p15",
+   "section": 3,
+   "layer": "personality",
+   "subtrait": "Emotional stability",
+   "answerType": "3-option scenario",
+   "direction": "normal",
+   "consistencyPair": null,
+   "text": "Your plans suddenly change at the last minute.",
+   "options": [
+    {
+     "text": "Go with the flow",
+     "value": 1
+    },
+    {
+     "text": "Annoyed, but I cope",
+     "value": 0
+    },
+    {
+     "text": "Get really stressed",
+     "value": -1
+    }
+   ],
+   "scoring": "+1 / 0 / −1 per option; trait % = (mean + 1) / 2 × 100"
+  },
+  {
+   "id": "learn_l1",
+   "siteId": "l1",
+   "section": 4,
+   "layer": "learning style (report only, not in career match)",
+   "subtrait": "theory ↔ hands-on",
+   "answerType": "2-option",
+   "direction": "normal",
+   "text": "You want to learn how bicycle gears work. You'd rather…",
+   "options": [
+    {
+     "text": "Read or watch how they work",
+     "value": -1
+    },
+    {
+     "text": "Take one apart and see",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "id": "learn_l2",
+   "siteId": "l2",
+   "section": 4,
+   "layer": "learning style (report only, not in career match)",
+   "subtrait": "solo ↔ group",
+   "answerType": "2-option",
+   "direction": "normal",
+   "text": "Studying for a tough test, you'd rather…",
+   "options": [
+    {
+     "text": "Study with a group",
+     "value": 1
+    },
+    {
+     "text": "Study alone with my notes",
+     "value": -1
+    }
+   ]
+  },
+  {
+   "id": "learn_l3",
+   "siteId": "l3",
+   "section": 4,
+   "layer": "learning style (report only, not in career match)",
+   "subtrait": "theory ↔ hands-on",
+   "answerType": "2-option",
+   "direction": "normal",
+   "text": "You get a brand-new app. First you…",
+   "options": [
+    {
+     "text": "Read how it works first",
+     "value": -1
+    },
+    {
+     "text": "Tap around and figure it out",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "id": "learn_l4",
+   "siteId": "l4",
+   "section": 4,
+   "layer": "learning style (report only, not in career match)",
+   "subtrait": "solo ↔ group",
+   "answerType": "2-option",
+   "direction": "normal",
+   "text": "For a science project, you'd pick…",
+   "options": [
+    {
+     "text": "A team project with roles",
+     "value": 1
+    },
+    {
+     "text": "A solo project done my way",
+     "value": -1
+    }
+   ]
+  },
+  {
+   "id": "learn_l5",
+   "siteId": "l5",
+   "section": 4,
+   "layer": "learning style (report only, not in career match)",
+   "subtrait": "theory ↔ hands-on",
+   "answerType": "2-option",
+   "direction": "normal",
+   "text": "You understand a maths topic best when…",
+   "options": [
+    {
+     "text": "I know WHY the formula works",
+     "value": -1
+    },
+    {
+     "text": "I've solved lots of problems",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "id": "learn_l6",
+   "siteId": "l6",
+   "section": 4,
+   "layer": "learning style (report only, not in career match)",
+   "subtrait": "solo ↔ group",
+   "answerType": "2-option",
+   "direction": "normal",
+   "text": "Stuck on homework at 10pm, you…",
+   "options": [
+    {
+     "text": "Call a friend or ask someone",
+     "value": 1
+    },
+    {
+     "text": "Keep trying on my own",
+     "value": -1
+    }
+   ]
+  },
+  {
+   "id": "value_wealth",
+   "section": 5,
+   "layer": "values",
+   "subtrait": "wealth",
+   "answerType": "3-bucket sort + top-3 rank",
+   "direction": "normal",
+   "text": "Earning a lot of money",
+   "scoring": "bucket 0/1/2 + rank bonus 1.5/1/0.5, divided by 3.5"
+  },
+  {
+   "id": "value_security",
+   "section": 5,
+   "layer": "values",
+   "subtrait": "security",
+   "answerType": "3-bucket sort + top-3 rank",
+   "direction": "normal",
+   "text": "A safe, stable job",
+   "scoring": "bucket 0/1/2 + rank bonus 1.5/1/0.5, divided by 3.5"
+  },
+  {
+   "id": "value_creativity",
+   "section": 5,
+   "layer": "values",
+   "subtrait": "creativity",
+   "answerType": "3-bucket sort + top-3 rank",
+   "direction": "normal",
+   "text": "Creating new things",
+   "scoring": "bucket 0/1/2 + rank bonus 1.5/1/0.5, divided by 3.5"
+  },
+  {
+   "id": "value_helping",
+   "section": 5,
+   "layer": "values",
+   "subtrait": "helping",
+   "answerType": "3-bucket sort + top-3 rank",
+   "direction": "normal",
+   "text": "Helping people",
+   "scoring": "bucket 0/1/2 + rank bonus 1.5/1/0.5, divided by 3.5"
+  },
+  {
+   "id": "value_leadership",
+   "section": 5,
+   "layer": "values",
+   "subtrait": "leadership",
+   "answerType": "3-bucket sort + top-3 rank",
+   "direction": "normal",
+   "text": "Leading people",
+   "scoring": "bucket 0/1/2 + rank bonus 1.5/1/0.5, divided by 3.5"
+  },
+  {
+   "id": "value_independence",
+   "section": 5,
+   "layer": "values",
+   "subtrait": "independence",
+   "answerType": "3-bucket sort + top-3 rank",
+   "direction": "normal",
+   "text": "Being my own boss",
+   "scoring": "bucket 0/1/2 + rank bonus 1.5/1/0.5, divided by 3.5"
+  },
+  {
+   "id": "value_recognition",
+   "section": 5,
+   "layer": "values",
+   "subtrait": "recognition",
+   "answerType": "3-bucket sort + top-3 rank",
+   "direction": "normal",
+   "text": "Being known and respected",
+   "scoring": "bucket 0/1/2 + rank bonus 1.5/1/0.5, divided by 3.5"
+  },
+  {
+   "id": "value_balance",
+   "section": 5,
+   "layer": "values",
+   "subtrait": "balance",
+   "answerType": "3-bucket sort + top-3 rank",
+   "direction": "normal",
+   "text": "Time for family and fun",
+   "scoring": "bucket 0/1/2 + rank bonus 1.5/1/0.5, divided by 3.5"
+  },
+  {
+   "id": "value_adventure",
+   "section": 5,
+   "layer": "values",
+   "subtrait": "adventure",
+   "answerType": "3-bucket sort + top-3 rank",
+   "direction": "normal",
+   "text": "Travel and adventure",
+   "scoring": "bucket 0/1/2 + rank bonus 1.5/1/0.5, divided by 3.5"
+  },
+  {
+   "id": "value_mastery",
+   "section": 5,
+   "layer": "values",
+   "subtrait": "mastery",
+   "answerType": "3-bucket sort + top-3 rank",
+   "direction": "normal",
+   "text": "Becoming an expert in something",
+   "scoring": "bucket 0/1/2 + rank bonus 1.5/1/0.5, divided by 3.5"
+  },
+  {
+   "id": "ready_concern",
+   "section": 5,
+   "layer": "career readiness (report only)",
+   "subtrait": "concern",
+   "answerType": "Yes / Sometimes / Not yet",
+   "direction": "normal",
+   "text": "I think about what my future work could look like"
+  },
+  {
+   "id": "ready_control",
+   "section": 5,
+   "layer": "career readiness (report only)",
+   "subtrait": "control",
+   "answerType": "Yes / Sometimes / Not yet",
+   "direction": "normal",
+   "text": "I feel the decision about my career is mine to make"
+  },
+  {
+   "id": "ready_curiosity",
+   "section": 5,
+   "layer": "career readiness (report only)",
+   "subtrait": "curiosity",
+   "answerType": "Yes / Sometimes / Not yet",
+   "direction": "normal",
+   "text": "I look up or ask about different careers"
+  },
+  {
+   "id": "ready_confidence",
+   "section": 5,
+   "layer": "career readiness (report only)",
+   "subtrait": "confidence",
+   "answerType": "Yes / Sometimes / Not yet",
+   "direction": "normal",
+   "text": "I believe I can learn what my dream career needs"
+  }
+ ]
+}
