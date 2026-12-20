@@ -67,19 +67,20 @@ describe("feedback queue and privacy gate", () => {
   it("anonymous id is random and stable", () => { const s = mem(); const a = anonId(s, () => "x1"); expect(anonId(s, () => "x2")).toBe(a); });
   it("events queue locally and are capped", () => { const s = mem(); for (let i = 0; i < 5; i++) logEvent(s, { type: "t", value: i }, 3); expect(queue(s).map((e) => e.value)).toEqual([2, 3, 4]); });
   it("nothing uploads while TastED's switch is off, without consent, or for a minor without parent consent", () => {
-    const on = { enabled: true, supabaseUrl: "https://x.supabase.co", anonKey: "k" };
+    const on = { enabled: true, endpoint: "/api/submit" };
     expect(canUpload({ enabled: false }, { given: true, parent: true })).toBe(false);
     expect(canUpload(on, undefined)).toBe(false);
     expect(canUpload(on, { given: true })).toBe(false);
     expect(canUpload(on, { given: true, under18: false })).toBe(true);
     expect(canUpload(on, { given: true, parent: true })).toBe(true);
   });
-  it("flush sends anonymised rows only when allowed, then clears the queue", async () => {
-    const s = mem(); logEvent(s, { type: "fit_rating", career: "X", rating: 5 });
-    let body: any = null; const f = (async (_u: any, o: any) => { body = JSON.parse(o.body); return { ok: true } as any; }) as any;
-    expect(await flush(s, { enabled: false }, { given: true, parent: true }, f)).toBe(0);
-    expect(await flush(s, { enabled: true, supabaseUrl: "https://x", anonKey: "k" }, { given: true, parent: true }, f)).toBe(1);
-    expect(Object.keys(body[0]).sort()).toEqual(["anon_id", "career", "created_at", "model_version", "rank", "rating", "type", "value"]);
+  it("flush sends anonymised data to /api/submit only when allowed, then clears the queue", async () => {
+    const s = mem(); logEvent(s, { type: "fit_rating", career: "X", rating: 5, rank: 1 }); logEvent(s, { type: "career_open", value: "x" });
+    let body: any = null, url = ""; const f = (async (u: any, o: any) => { url = u; body = JSON.parse(o.body); return { ok: true } as any; }) as any;
+    expect(await flush(s, { enabled: false }, { given: true, parent: true }, "10.5", f)).toBe(0);
+    expect(await flush(s, { enabled: true, endpoint: "/api/submit" }, { given: true, parent: true }, "10.5", f)).toBe(2);
+    expect(url).toBe("/api/submit"); expect(Object.keys(body).sort()).toEqual(["anon_id", "class_band", "consent", "events", "feedback"]);
+    expect(body.feedback[0]).toEqual({ career: "X", rating: 5, rank: 1, kind: "fit_rating", model_version: null });
     expect(queue(s)).toEqual([]);
   });
 });

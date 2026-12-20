@@ -28,8 +28,8 @@
   "careful": {
    "n": 1500,
    "engine": {
-    "High": 1350,
-    "Medium": 150,
+    "High": 1349,
+    "Medium": 151,
     "Low": 0
    },
    "live": {
@@ -41,8 +41,8 @@
   "noisy": {
    "n": 1500,
    "engine": {
-    "High": 1249,
-    "Medium": 247,
+    "High": 1221,
+    "Medium": 275,
     "Low": 4
    },
    "live": {
@@ -54,9 +54,9 @@
   "random": {
    "n": 1500,
    "engine": {
-    "High": 127,
-    "Medium": 773,
-    "Low": 600
+    "High": 114,
+    "Medium": 737,
+    "Low": 649
    },
    "live": {
     "High": 1474,
@@ -68,8 +68,8 @@
    "n": 1500,
    "engine": {
     "High": 0,
-    "Medium": 72,
-    "Low": 1428
+    "Medium": 65,
+    "Low": 1435
    },
    "live": {
     "High": 698,

@@ -38,7 +38,9 @@ export function assessQuality(st: Attempt, content: Content, interest: InterestS
   Object.values(pers.by).forEach((xs) => { const m = mean(xs); if (m != null && xs.length >= 2) xs.forEach((x) => devs.push(Math.abs(x - m))); });
   const mad = devs.length >= 6 ? (mean(devs) as number) : null;
   const c2 = cfg.personalityIncoherence;
-  const p2 = (mad == null ? 0 : r0(c2.maxPenalty * clamp((mad - c2.free) / (0.8 - c2.free)))) + c2.perContradiction * pers.contradictions;
+  // soft pairs (Agreeableness p4/p9, Calm p5/p10): similar but not parallel situations, so half the penalty and no flag
+  const soft = ((c2 as any).softPairs || []).filter(([a, b]: string[]) => P[a] != null && P[b] != null && Math.abs(P[a] - P[b]) === 2).length;
+  const p2 = (mad == null ? 0 : r0(c2.maxPenalty * clamp((mad - c2.free) / (0.8 - c2.free)))) + c2.perContradiction * pers.contradictions + ((c2 as any).perSoftContradiction || 0) * soft;
   signals.push({ id: "personalityIncoherence", value: mad == null ? null : Math.round(mad * 100) / 100, penalty: p2, n: devs.length });
   if (pers.contradictions > 0) flags.push({ id: "consistency", text: `${pers.contradictions} pair${pers.contradictions > 1 ? "s" : ""} of similar questions got opposite answers.` });
 

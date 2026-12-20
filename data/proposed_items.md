@@ -1,4 +1,6 @@
-# Proposed new Career DNA items (for approval)
+# Proposed new Career DNA items
+
+**Status (20 Dec 2026):** TastED approved only the within-stream contrast cards (built as tt10–tt12 with this wording: A rows tt10, tt11, tt12). Everything else here was declined and is not built.
 
 None of these is live. They fill the gaps in `AUDIT.md` §3. All difficulty values (`b`) are expert estimates until calibrated from real answers.
 

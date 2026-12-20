@@ -147,6 +147,42 @@ Simulated with the live code, 3,000 random tappers (seeded, reproducible: `tools
 
 What works and is kept: deterministic output (same input → same output, checked), Rasch EAP with grade priors, skip ≠ wrong, centred-cosine interest fit, norms gate (no population comparison until n ≥ 500 per grade), privacy (no name leaves the device).
 
-## 6. Gaps to fill (proposed additions, need approval)
 
-See `data/proposed_items.md`. In short: 9 interest pairs (each type then appears 7 times, including the 3 within-stream contrasts), 4 puzzles per aptitude domain (show 5 instead of 3), 15 personality scenarios (6 per trait, reverse pairs for all 5 traits), 3 attention checks, Class 5–7 band with simpler wording.
+## 6. What was changed (approved by TastED, 20 Dec 2026)
+All question changes sit behind one switch, `DNA_QUESTION_CHANGES` in `index.html`; `false` restores the exact old questions (tested in `tests/switch.test.ts`).
+
+| Change | Why |
+|---|---|
+| Added "10th pass" to the class picker (grade 10.5, expected level 0.2) | 10th-pass and 12th-pass students should get different puzzle difficulty |
+| 8 harder puzzles (v7, v8, n7, n8, s7, s8, l7, l8; b = 2.0 / 2.4) and a ±2-logit difficulty window per class | 12 pass students were capped by easy items; 12 pass never sees the easiest puzzle, Class 8 never the hardest. Still 3 puzzles per skill per student. |
+| tt3, tt5, tt8: options shown in swapped order (wording unchanged) | Enterprising and Conventional were always on the right, which flagged business-minded students as careless |
+| p11 "Weekend food plan?" → "A classmate shares an unusual new idea…" | the old item measured food taste, not openness to ideas |
+| 3 new contrast cards tt10–tt12 (Research vs Building, Accounts vs Sales, Helping vs Creating) | no card compared types inside one stream; simulated within-stream order recovery 90.5% → 95.7% (n = 1,500) |
+| Tested and declined: a 4th puzzle per skill | simulated correlation with true skill only 0.53 → 0.55 for ~3 extra minutes |
+| Declined by TastED: 15 extra scenarios, attention checks, Class 5–7 band (`data/proposed_items.md`) | kept the test short |
+
+## 7. Bug status
+| # | Bug | Fix | Test |
+|---|---|---|---|
+| 1 | Random tapping rated High (98%) | multi-signal answer quality (`quality.ts`): 7.6% High, n = 1,500 simulated | quality.test.ts |
+| 2 | Empty test → top 3 + High | minimum answers per section → Low + "too few answers" note | quality.test.ts |
+| 3 | Missing section crashes report | every section null-safe | quality.test.ts |
+| 4 | Business-minded students flagged careless | side flag only when it also contradicts the top-2 card; sides balanced | quality.test.ts |
+| 5 | Hub careers | each layer centred on the career's average fit: most common #1 career 6.5% → 5.7% (careful), random tappers 6.3% → 7.1% (random tappers are now rated Low/Medium 92% of the time) | calibrate.ts |
+| 6 | Tight #1–#10 spread | unchanged in simulation (median 8 vs 8 points); ties now shown as lower confidence instead | quality.ts `finalConfidence` |
+| 7 | Noisy aptitude | correlated prior across skills: simulated r with true ability 0.62 → 0.70 | parity/calibrate |
+| 8 | Dead checks | replaced by live checks on top-2 vs Swipe, scenarios, values, timings | quality.test.ts |
+| 9 | Favourite subjects ignored | 20% of the interest part | math.test.ts, trace.test.ts |
+| 10 | Profile linked by array position | `PROFILE_BY_NAME` | parity.test.ts |
+| 11 | Biased tie-breaks | top-2 card, then answer hash (interest, stream); career-name hash (careers) | trace.test.ts |
+| 12 | Runtime LLM call in the summary | removed; summary built from results | — |
+| 13 | No "how we calculated this" on match % | collapsible note under each top-3 career, hover note on other % | — |
+
+## 8. Honest limits
+* Real-student accuracy (top-3 hit rate, fit ratings ≥ 4) can only be measured once students rate matches; until then every
+  number above is from simulated students and describes engine behaviour, not real accuracy.
+* With 13 Swipe cards, 3 puzzles per skill and 3 scenarios per trait, reliability has a ceiling: retake stability in
+  simulation is ~37% same #1 career and ~47% top-3 overlap (before: 34% / 44%). 98% is reachable for maths correctness,
+  data validation and traceability, not for predicting a teenager's eventual career.
+* Tested and not adopted: Bradley–Terry interest scoring (no gain: rank correlation with true interests 0.871 vs 0.873),
+  aptitude "strength shape" matching (made results less stable), equalising layer spread (shrank the best-measured layer).

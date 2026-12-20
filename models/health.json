@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-20T17:53:25.351Z",
+ "generatedAt": "2026-12-20T18:02:43.851Z",
  "modelVersion": "3.0.0-prior",
  "dataSource": "none yet",
  "counts": {
@@ -98,14 +98,14 @@
   },
   "layerSpreadBeforeScaling": {
    "interest": 0.18,
-   "aptitude": 0.078,
+   "aptitude": 0.066,
    "values": 0.158,
    "personality": 0.102
   },
   "layerScaleIfEqualised": {
-   "interest": 0.72,
+   "interest": 0.7,
    "aptitude": 1,
-   "values": 0.82,
+   "values": 0.8,
    "personality": 1
   },
   "layerScaleUsed": {
@@ -118,8 +118,8 @@
    "careful": {
     "n": 1500,
     "engine": {
-     "High": 1376,
-     "Medium": 124,
+     "High": 1349,
+     "Medium": 151,
      "Low": 0
     },
     "live": {
@@ -131,8 +131,8 @@
    "noisy": {
     "n": 1500,
     "engine": {
-     "High": 1263,
-     "Medium": 233,
+     "High": 1221,
+     "Medium": 275,
      "Low": 4
     },
     "live": {
@@ -144,9 +144,9 @@
    "random": {
     "n": 1500,
     "engine": {
-     "High": 125,
-     "Medium": 775,
-     "Low": 600
+     "High": 114,
+     "Medium": 737,
+     "Low": 649
     },
     "live": {
      "High": 1474,
@@ -158,8 +158,8 @@
     "n": 1500,
     "engine": {
      "High": 0,
-     "Medium": 72,
-     "Low": 1428
+     "Medium": 65,
+     "Low": 1435
     },
     "live": {
      "High": 698,
@@ -185,20 +185,20 @@
    "random": {
     "engine": {
      "n": 1500,
-     "distinctTop1": 72,
+     "distinctTop1": 71,
      "maxShare": 7.1,
      "top3": [
       [
        "Social Worker",
-       107
+       106
       ],
       [
        "Registered Nurse",
-       96
+       93
       ],
       [
-       "Translator / Linguist",
-       83
+       "Photographer",
+       85
       ]
      ]
     },
@@ -238,7 +238,7 @@
       ],
       [
        "Social Worker",
-       47
+       50
       ]
      ]
     },
@@ -267,9 +267,9 @@
   "randomTop1Stream": {
    "n": 1500,
    "engine": {
-    "Arts": 726,
-    "Science": 482,
-    "Commerce": 292
+    "Arts": 722,
+    "Science": 491,
+    "Commerce": 287
    },
    "live": {
     "Arts": 583,
@@ -285,8 +285,8 @@
   "retest": {
    "engine": {
     "n": 600,
-    "sameTop1": 34.5,
-    "top3Overlap": 45.7
+    "sameTop1": 37,
+    "top3Overlap": 46.6
    },
    "live": {
     "n": 600,
