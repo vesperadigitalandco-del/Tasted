@@ -1,7 +1,7 @@
 // Section scorers. These are faithful TypeScript ports of the live index.html functions, so every sub-score shown on
 // the report keeps its documented meaning. Only change vs. live: exact ties in the interest code are broken by a
 // per-attempt hash instead of always R→I→A→S→E→C (the old order tilted ties towards Science).
-import type { Attempt, Content, Riasec, AptDim, Trait } from "./types";
+import type { Attempt, Content, Riasec, AptDim, Trait, OddRound } from "./types";
 import { clamp, r0, mean, sigmoid, hash32 } from "./util";
 
 export const RIASEC: Riasec[] = ["R", "I", "A", "S", "E", "C"];
@@ -78,6 +78,31 @@ export function correlatedAbility(resp: Record<AptDim, { b: number; x: number }[
   return DIMS.map((_, i) => ({ theta: Pinv[i].reduce((acc, x, j) => acc + x * rhs[j], 0), se: Math.sqrt(Math.max(1e-6, Pinv[i][i])) }));
 }
 
+/** Eagle Eye difficulty (Rasch b, logits) for screens 1-8, as approved by TastED. */
+export const EAGLE_B = [-1.8, -1.2, -0.6, -0.1, 0.3, 0.8, 1.2, 1.6];
+/** Share of the visual-spatial score that comes from Eagle Eye (the rest: puzzles 70% / Memory Vault 30%, as before). */
+export const EAGLE_WEIGHT = 0.15;
+/** Eagle Eye score: accuracy on the screens the student answered (Rasch EAP against the class's expected level) 70%,
+ *  speed on correct taps 30% (1.0 s or faster = full marks, 3.2 s or slower = none). Timeouts and screens interrupted by
+ *  leaving the tab are not counted, so running out of time is never "wrong". Fewer than 4 answered screens, or fast
+ *  random tapping (4+ wrong with a median tap under 0.6 s), gives no score. */
+export function scoreEagle(o: Attempt["oddOne"], mu = 0): { pct: number | null; info: any } {
+  if (!o || !o.done || !Array.isArray(o.rounds)) return { pct: null, info: null };
+  const ans = o.rounds.filter((x) => x.status === "answered");
+  const right = ans.filter((x) => x.correct).length, wrong = ans.length - right;
+  const timedOut = o.rounds.filter((x) => x.status === "timeout").length;
+  const ms = (xs: OddRound[]) => xs.map((x) => x.ms ?? 0).sort((a, b) => a - b);
+  const med = (a: number[]) => (a.length ? (a.length % 2 ? a[(a.length - 1) / 2] : (a[a.length / 2 - 1] + a[a.length / 2]) / 2) : null);
+  const medCorrect = med(ms(ans.filter((x) => x.correct))), medAll = med(ms(ans));
+  const info = { right, wrong, timedOut, answered: ans.length, screens: o.rounds.length, medianCorrectSecs: medCorrect == null ? null : Math.round(medCorrect / 100) / 10 };
+  if (ans.length < 4) return { pct: null, info: { ...info, reason: "too few answered" } };
+  if (wrong >= 4 && medAll != null && medAll < 600) return { pct: null, info: { ...info, reason: "fast random taps" } };
+  const e = raschEAP(ans.map((x, i) => ({ b: typeof x.b === "number" ? x.b : EAGLE_B[(x.r ?? i + 1) - 1] ?? 0, x: x.correct ? 1 : 0 })), mu);
+  const acc = sigmoid(e.theta - mu) * 100;
+  const speed = right >= 3 && medCorrect != null ? clamp((3200 - medCorrect) / 2200) * 100 : null;
+  return { pct: r0(speed == null ? acc : acc * 0.7 + speed * 0.3), info: { ...info, theta: Math.round(e.theta * 100) / 100, accPct: r0(acc), speedPct: speed == null ? null : r0(speed) } };
+}
+
 export function scoreAptitude(st: Attempt, content: Content, itemB: Record<string, number> = {}, rho = APT_RHO) {
   const grade = st.intake?.cls || 10, ans = st.aptitude || {}, mu = content.gradeMu[grade] ?? 0;
   const B = (it: { id: string; b: number }) => itemB[it.id] ?? it.b;
@@ -96,6 +121,7 @@ export function scoreAptitude(st: Attempt, content: Content, itemB: Record<strin
     mcq[d] = r0(sigmoid(e.theta - mu) * 100);
   });
   const memory = st.memory, tower = st.tower;
+  const eagle = scoreEagle(st.oddOne, mu);
   const memPct = memory && memory.done ? r0(clamp(((memory.best ?? 2) - 2) / 5) * 100) : null;
   let towerPct: number | null = null, towerInfo: any = null;
   if (tower && tower.solved) {
@@ -104,8 +130,11 @@ export function scoreAptitude(st: Attempt, content: Content, itemB: Record<strin
     towerInfo = { moves: tower.moves, secs: r0((tower.ms ?? 0) / 1000), firstMoveSecs: Math.round((tower.firstMoveMs ?? 0) / 100) / 10 };
   } else if (tower && tower.gaveUp) { towerPct = 15; towerInfo = { moves: tower.moves, gaveUp: true }; }
   const blend = (a: number | null, b: number | null, wa: number) => (a == null && b == null ? null : a == null ? b : b == null ? a : r0(a * wa + b * (1 - wa)));
-  const domain: Record<AptDim, number | null> = { V: mcq.V, N: mcq.N, S: blend(mcq.S, memPct, 0.7), L: blend(mcq.L, towerPct, 0.7) };
-  return { mcq, theta, se, gradeMu: mu, domain, memPct, towerPct, towerInfo, right, seen, skipped, totalSkipped: Object.values(skipped).reduce((a, b) => a + b, 0) };
+  // Eagle Eye (perceptual speed, Gs/Gv) joins visual-spatial with a small weight; without it the old blend is unchanged.
+  const sBase = blend(mcq.S, memPct, 0.7);
+  const S = eagle.pct == null ? sBase : mcq.S == null && memPct == null ? eagle.pct : r0((sBase as number) * (1 - EAGLE_WEIGHT) + eagle.pct * EAGLE_WEIGHT);
+  const domain: Record<AptDim, number | null> = { V: mcq.V, N: mcq.N, S, L: blend(mcq.L, towerPct, 0.7) };
+  return { mcq, theta, se, gradeMu: mu, domain, memPct, towerPct, towerInfo, eaglePct: eagle.pct, eagleInfo: eagle.info, right, seen, skipped, totalSkipped: Object.values(skipped).reduce((a, b) => a + b, 0) };
 }
 
 export function scorePersonality(ans: Record<string, number>, content: Content) {

@@ -2,7 +2,7 @@
 // Each simulated student has hidden traits; answers are generated from them with realistic noise.
 import type { Attempt, Content, Riasec, AptDim, Trait } from "./types";
 import { rng, normal, sigmoid, clamp } from "./util";
-import { RIASEC, DIMS, TRAITS, nextAptitudeItem } from "./sections";
+import { RIASEC, DIMS, TRAITS, nextAptitudeItem, EAGLE_B } from "./sections";
 
 export type ResponderType = "careful" | "noisy" | "random" | "speeder" | "sameSide";
 export interface Latent { grade: number; interest: Record<Riasec, number>; ability: Record<AptDim, number>; traits: Record<Trait, number>; values: Record<string, number>; subjects: string[]; workspace: string }
@@ -49,6 +49,9 @@ export function simulateAttempt(L: Latent, content: Content, type: ResponderType
   }
   st.memory = { done: true, best: rand ? 3 : clamp(Math.round(4 + (L.ability.S - (content.gradeMu[L.grade] ?? 0)) + normal(r) * 0.7), 2, 7) }; t();
   st.tower = rand ? { gaveUp: true, moves: 20 } : { solved: true, moves: Math.max(7, Math.round(11 - (L.ability.L - (content.gradeMu[L.grade] ?? 0)) * 2 + normal(r) * 1.5)), ms: 60000, firstMoveMs: 3000 }; t();
+  // Eagle Eye (own random stream, so the rest of the simulated answers are unchanged). Perceptual speed is modelled as
+  // its own skill, correlated 0.5 with visual-spatial ability (an assumption, not a measured value).
+  st.oddOne = simulateEagle(L, content, type, seed);
   // Section 3
   content.personality.forEach((p) => {
     let v: number;
@@ -69,4 +72,25 @@ export function simulateAttempt(L: Latent, content: Content, type: ResponderType
  *  stability, bias and data-quality detection. */
 export function population(n: number, content: Content, type: ResponderType = "careful", seed0 = 1) {
   return Array.from({ length: n }, (_, i) => { const L = latentStudent(seed0 + i, content); return { latent: L, attempt: simulateAttempt(L, content, type, seed0 + i) }; });
+}
+
+export function simulateEagle(L: Latent, content: Content, type: ResponderType = "careful", seed = 1) {
+  const r = rng(seed * 104729 + 71);
+  const mu = content.gradeMu[L.grade] ?? 0;
+  const gs = mu + 0.5 * (L.ability.S - mu) + Math.sqrt(0.75) * 0.9 * normal(r);
+  const rand = type === "random" || type === "speeder" || type === "sameSide";
+  const sizes = [4, 4, 6, 6, 6, 9, 9, 9];
+  const rounds = EAGLE_B.map((b, i) => {
+    const n = sizes[i], grid = Math.floor(r() * n);
+    if (rand) {
+      const pick = type === "sameSide" ? 0 : Math.floor(r() * n), ms = Math.round(type === "speeder" ? 250 + r() * 300 : 500 + r() * 900);
+      return { r: i + 1, b, grid, status: "answered" as const, correct: pick === grid, ms };
+    }
+    const ms = Math.round(Math.exp(Math.log(1700) - 0.35 * (gs - b) + normal(r) * (type === "careful" ? 0.25 : 0.4)));
+    if (ms >= 4000) return { r: i + 1, b, grid, status: "timeout" as const };
+    return { r: i + 1, b, grid, status: "answered" as const, correct: r() < sigmoid((gs - b) * (type === "careful" ? 1.6 : 1.0)), ms };
+  });
+  const ans = rounds.filter((x) => x.status === "answered"), cor = ans.filter((x) => x.correct).map((x) => x.ms as number).sort((a, b) => a - b);
+  return { done: true, perRoundMs: 4000, rounds, correct: cor.length, wrong: ans.length - cor.length, timedOut: rounds.length - ans.length,
+    medianCorrectMs: cor.length ? (cor.length % 2 ? cor[(cor.length - 1) / 2] : Math.round((cor[cor.length / 2 - 1] + cor[cor.length / 2]) / 2)) : null };
 }

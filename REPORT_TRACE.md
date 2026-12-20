@@ -12,7 +12,8 @@ and changing any other answers leaves it exactly the same (run inside the real `
 | Top 3 match %, fit bars, formula line | 0.4·I + 0.3·A + 0.2·V + 0.1·P × workplace | Swipe, subjects, Brain Games, value cards, scenarios, workplace, learning style, risk sliders |
 | "Next closest" careers % | same as top 3 | same as top 3 |
 | Stream card "Your evidence" (interest) | interest % | Career Swipe |
-| Stream card "Your evidence" (skills) + "You" line on career chart | Brain Games skill scores | Brain Games, Memory Vault, Tower |
+| Stream card "Your evidence" (skills) + "You" line on career chart | Brain Games skill scores | Brain Games, Memory Vault, Tower, Eagle Eye |
+| Strength / growth line "Visual speed" | Eagle Eye score (`scoreEagle`) | Eagle Eye: screens spotted, typical tap time, timeouts |
 | Stream card "Best paths" % | same as top 3 | same as top 3 |
 | Career Affinity Radar | 70% interest mix + 30% skill mean per family | Career Swipe, Brain Games |
 | Learning Style Map | mean of theory↔hands-on and solo↔group answers (+ lesson format) | Section 4 |

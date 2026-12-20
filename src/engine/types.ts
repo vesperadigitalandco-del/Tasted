@@ -29,6 +29,7 @@ export interface Attempt {
   values?: { sort?: Record<string, number>; rank?: string[]; risk?: Record<string, number>; alloc?: Record<string, number>; workspace?: string; team?: string; pace?: string; lifeFirst?: number };
   memory?: { done?: boolean; best?: number } | null;
   tower?: { solved?: boolean; gaveUp?: boolean; moves?: number; ms?: number; firstMoveMs?: number } | null;
+  oddOne?: OddOne | null;
   times?: number[];
   readiness?: Record<string, number>;
 }
@@ -67,3 +68,7 @@ export interface Quality {
   score: number; band: Band; flags: { id: string; text: string }[];
   signals: QualitySignal[]; enoughData: boolean; excludeFromTraining: boolean;
 }
+
+/** Eagle Eye (Brain Games mini-game 3): 8 odd-one-out screens, 4 s each. Timeouts are skipped, never wrong. */
+export interface OddRound { r: number; b: number; grid: number; status: "answered" | "timeout" | "interrupted"; correct?: boolean; ms?: number }
+export interface OddOne { done?: boolean; perRoundMs?: number; rounds?: OddRound[]; correct?: number; wrong?: number; timedOut?: number; medianCorrectMs?: number | null }
