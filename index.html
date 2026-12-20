@@ -1076,13 +1076,14 @@ html.d-dna-snap{scroll-snap-type:y mandatory;scroll-padding-top:64px}
 .dna .d-oddeg .d-oddx{color:var(--mango);padding:0 6px;border:2px solid var(--ink);border-radius:10px;background:var(--gold)}
 .dna .d-oddeg em{font-style:normal;font-family:var(--fm);font-size:13px;font-weight:700;color:var(--ink)}
 .dna .d-oddgo{background:var(--mango);border:2px solid var(--ink);box-shadow:var(--sh)}
+.dna .d-oddstage{width:100%;min-width:min(400px,calc(100vw - 110px))}
 .dna .d-oddhud{display:flex;align-items:center;gap:10px;margin-top:6px}
 .dna .d-oddr,.dna .d-oddt{font-family:var(--fm);font-weight:700;font-size:13px;white-space:nowrap;min-width:44px}
 .dna .d-oddr{padding:3px 8px;border:2px solid var(--ink);border-radius:99px;background:var(--ice)}
 .dna .d-oddt{text-align:right}
 .dna .d-oddbar{flex:1;height:10px;border:2px solid var(--ink);border-radius:99px;background:var(--paper2);overflow:hidden}
 .dna .d-oddbar i{display:block;height:100%;width:100%;background:var(--blue)}
-.dna .d-oddgrid{display:grid;gap:10px;max-width:340px;min-height:240px;margin:16px auto 0;padding:12px;border-radius:22px;background:var(--ice);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);align-content:center}
+.dna .d-oddgrid{display:grid;gap:10px;width:100%;box-sizing:border-box;max-width:340px;min-height:240px;margin:16px auto 0;padding:12px;border-radius:22px;background:var(--ice);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);align-content:center}
 .dna .d-oddgrid.d-oddc2{grid-template-columns:repeat(2,1fr)}
 .dna .d-oddgrid.d-oddc3{grid-template-columns:repeat(3,1fr)}
 .dna .d-oddgrid.d-oddcd,.dna .d-oddgrid.d-odddone{display:flex;align-items:center;justify-content:center}
@@ -5340,11 +5341,11 @@ function oddSvg(r, odd, k, rnd) {
   const wrap = (s) => `<svg viewBox="0 0 100 100" aria-hidden="true">${s}</svg>`;
   if (r === 1) return wrap(odd ? `<polygon points="50,14 88,80 12,80" fill="${f}" stroke="${ink}" stroke-width="6" stroke-linejoin="round"/>`
     : `<circle cx="50" cy="50" r="36" fill="${f}" stroke="${ink}" stroke-width="6"/><circle cx="50" cy="50" r="16" fill="#fff" stroke="${ink}" stroke-width="5"/>`);
-  if (r === 2) { const arrow = `<path d="M14 50 H70 M52 28 L76 50 L52 72" fill="none" stroke="${ink}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`; return wrap(odd ? rot(180, arrow) : arrow); }
+  if (r === 2) { const arrow = `<path d="M16 50 H80 M58 27 L82 50 L58 73" fill="none" stroke="${ink}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`; return wrap(odd ? rot(180, arrow) : arrow); }
   if (r === 3) { const dots = odd ? [[32, 32], [50, 50], [68, 68]] : [[34, 34], [66, 66]]; return wrap(`<rect x="12" y="12" width="76" height="76" rx="16" fill="${f}" stroke="${ink}" stroke-width="6"/>${dots.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="8" fill="${ink}"/>`).join("")}`); }
   if (r === 4) {
     const cells = odd ? [[1, 0], [1, 1], [1, 2], [0, 2]] : [[0, 0], [0, 1], [0, 2], [1, 2]];
-    const sq = cells.map(([c, w]) => `<rect x="${27 + c * 23}" y="${16 + w * 23}" width="23" height="23" fill="${f}" stroke="${ink}" stroke-width="4"/>`).join("");
+    const sq = cells.map(([c, w]) => `<rect x="${23 + c * 27}" y="${9.5 + w * 27}" width="27" height="27" fill="${f}" stroke="${ink}" stroke-width="4"/>`).join("");
     return wrap(rot([0, 90, 180, 270][Math.floor(rnd() * 4)], sq));
   }
   if (r === 5) {
@@ -5357,8 +5358,8 @@ function oddSvg(r, odd, k, rnd) {
   }
   if (r === 7) {
     const miss = odd ? Math.floor(rnd() * 4) : -1;
-    const spokes = [0, 90, 180, 270].filter((_, j) => j !== miss).map((d) => rot(d, `<line x1="50" y1="50" x2="50" y2="16" stroke="${ink}" stroke-width="6" stroke-linecap="round"/><line x1="42" y1="16" x2="58" y2="16" stroke="${ink}" stroke-width="6" stroke-linecap="round"/>`)).join("");
-    return wrap(`<circle cx="50" cy="50" r="22" fill="${f}" stroke="${ink}" stroke-width="5"/>${spokes}<circle cx="50" cy="50" r="6" fill="${ink}"/>`);
+    const spokes = [0, 90, 180, 270].filter((_, j) => j !== miss).map((d) => rot(d, `<line x1="50" y1="50" x2="50" y2="8" stroke="${ink}" stroke-width="7" stroke-linecap="round"/><line x1="40" y1="8" x2="60" y2="8" stroke="${ink}" stroke-width="6" stroke-linecap="round"/>`)).join("");
+    return wrap(`<circle cx="50" cy="50" r="24" fill="${f}" stroke="${ink}" stroke-width="5"/>${spokes}<circle cx="50" cy="50" r="7" fill="${ink}"/>`);
   }
   // r === 8: asymmetric 3-blade pinwheel, all the same handedness; the odd one is its mirror image
   const blade = `<path d="M50 50 L50 14 Q70 18 72 34 Z" fill="${f}" stroke="${ink}" stroke-width="4" stroke-linejoin="round"/>`;
