@@ -4941,7 +4941,7 @@ const shortName = (n) => n.replace(/\s*\(.*?\)\s*/g, " ").trim();
 const KEY = "careerdna.v1";
 const SECTIONS = [
   null,
-  { n: 1, icon: "💘", name: "Career Swipe", time: "2 min", color: "var(--mango)", what: "10 quick picks: your top 2 out of 6, then 9 \"this or that\" pairs. Go with your gut. There are no wrong answers.", bullets: ["⚡ One tap each. The next card slides up by itself", "Pick what you'd enjoy, not what you're good at"] },
+  { n: 1, icon: "💘", name: "Career Swipe", time: "2 min", color: "var(--mango)", what: (1 + INTEREST_PAIRS.length) + " quick picks: your top 2 out of 6, then " + INTEREST_PAIRS.length + " \"this or that\" pairs. Go with your gut. There are no wrong answers.", bullets: ["⚡ One tap each. The next card slides up by itself", "Pick what you'd enjoy, not what you're good at"] },
   { n: 2, icon: "🧠", name: "Brain Games", time: "7 min", color: "var(--blue)", what: "12 smart puzzles that adjust to you: get one right and the next gets harder. Then two mini-games: Memory Vault and The Tower.", bullets: ["⏱️ 45 seconds per puzzle. Running out counts as skipped, not wrong", "Skip anything you'd rather not guess", "Pitched at your class level, so you're only compared with what's expected for your class"] },
   { n: 3, icon: "🎭", name: "What Would You Do?", time: "3 min", color: "var(--gold)", what: "15 everyday situations. Pick what you'd really do, not what sounds best.", bullets: ["Every personality fits some careers", "Be honest. Answers that sound good can blur your report"] },
   { n: 4, icon: "🎧", name: "How You Learn", time: "2 min", color: "var(--sky)", what: "6 quick choices and one 30-second mini-lesson.", bullets: ["We look at what you choose and what you remember"] },
