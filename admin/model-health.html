@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Career DNA · Model health</title>
+<style>
+:root{--paper:#FAF7F0;--ink:#18181B;--muted:#55555c;--leaf:#2F9E6B;--tomato:#E5484D;--gold:#FFC53D;--line:#E6E0D2}
+*{box-sizing:border-box;margin:0;padding:0}body{background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"DM Sans",sans-serif;padding:20px}
+.wrap{max-width:1000px;margin:0 auto}h1{font-size:28px;letter-spacing:-.02em}h2{font-size:18px;margin:26px 0 10px}
+.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.card{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:14px;box-shadow:3px 3px 0 var(--ink)}
+.card b{display:block;font-size:24px}.card small{color:var(--muted)}.ok{color:var(--leaf)}.bad{color:var(--tomato)}.na{color:var(--muted);font-size:15px!important}
+table{border-collapse:collapse;width:100%;background:#fff;border:2px solid var(--ink);border-radius:12px;overflow:hidden;font-size:14px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}th{background:#F2EDE1}
+.alert{background:#FFF1F1;border:2px solid var(--tomato);border-radius:12px;padding:10px 12px;margin:6px 0}
+.note{background:#FFF8E1;border:2px dashed var(--ink);border-radius:12px;padding:10px 12px;margin-top:10px;font-size:14px}
+</style></head><body><div class="wrap">
+<h1>🧬 Career DNA · Model health</h1>
+<p class="muted" id="meta">Loading…</p>
+<div id="alerts"></div>
+<h2>Real students</h2><div class="grid" id="real"></div>
+<h2>Internal consistency (Cronbach's alpha, personality scenarios)</h2><div class="grid" id="alpha"></div>
+<h2>Confusion matrix by career cluster (predicted #1 vs later choice)</h2><div id="conf"></div>
+<h2>Simulated students (engine behaviour, NOT real accuracy)</h2><div id="sim"></div>
+<p class="note">Numbers only appear once there is enough real, consented data; until then each tile shows "not enough data yet (n = X)". Nothing here is about a single student: this page reads <code>/models/health.json</code>, which holds totals only and is rebuilt weekly by the retraining job.</p>
+</div>
+<script>
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fmt = (v) => (v == null ? "–" : typeof v === "number" && v <= 1 && v >= 0 && !Number.isInteger(v) ? Math.round(v * 1000) / 10 + "%" : v);
+const tile = (name, m, pct = true) => `<div class="card"><small>${esc(name)}</small>${m.value == null ? `<b class="na">${esc(m.status)}</b>` : `<b>${pct ? fmt(m.value) : esc(m.value)}</b>`}<small>target ${esc(m.target || "–")} · n = ${esc(m.n ?? "–")}</small></div>`;
+fetch("/models/health.json", { cache: "no-store" }).then((r) => r.json()).then((H) => {
+  document.getElementById("meta").textContent = `Model ${H.modelVersion} · data: ${H.dataSource} · updated ${new Date(H.generatedAt).toLocaleString("en-IN")} · attempts ${H.counts.attempts}, usable ${H.counts.usable}, fit ratings ${H.counts.ratings}, check-ins ${H.counts.checkins}`;
+  document.getElementById("alerts").innerHTML = (H.alerts || []).map((a) => `<div class="alert">⚠️ ${esc(a)}</div>`).join("");
+  const M = H.metrics;
+  document.getElementById("real").innerHTML = [tile("Scoring maths (unit tests)", { value: "100% required", target: M.unitTests.target, n: "CI" }, false), tile("Data validation pass rate", { ...M.validationPassRate, value: M.validationPassRate.value == null ? null : M.validationPassRate.value + "%" }, false), tile("Test-retest (2-week retake, r)", M.testRetest, false), tile("Top-3 hit rate", M.top3HitRate), tile("Students rating fit ≥ 4/5", M.fitRated4Plus)].join("");
+  const TN = { O: "Curiosity", C: "Organisation", E: "Outgoing energy", A: "Team spirit", N: "Calm under pressure" };
+  document.getElementById("alpha").innerHTML = Object.entries(M.alpha).map(([t, m]) => tile(TN[t] || t, m, false)).join("") + `<div class="card"><small>Interests (RIASEC)</small><b class="na">not applicable</b><small>forced-choice items are ipsative; reliability is checked by test-retest instead</small></div>`;
+  const C = M.confusionByCluster;
+  document.getElementById("conf").innerHTML = C.value == null ? `<p class="muted">${esc(C.status)}</p>` : `<table><tr><th>actual ↓ / predicted →</th>${C.value.labels.map((l) => `<th>${esc(l)}</th>`).join("")}<th>precision</th><th>recall</th></tr>${C.value.labels.map((a) => `<tr><th>${esc(a)}</th>${C.value.labels.map((p) => `<td>${C.value.matrix[a][p]}</td>`).join("")}<td>${fmt(C.value.perClass[a].precision)}</td><td>${fmt(C.value.perClass[a].recall)}</td></tr>`).join("")}</table>`;
+  const S = H.simulation, c = S.confidence;
+  const row = (k, lab) => `<tr><td>${lab}</td><td>${Math.round((c[k].live.High / c[k].n) * 1000) / 10}%</td><td>${Math.round((c[k].engine.High / c[k].n) * 1000) / 10}%</td><td>${c[k].n}</td></tr>`;
+  document.getElementById("sim").innerHTML = `<table><tr><th>Simulated students rated "High confidence"</th><th>Before (main)</th><th>After (engine)</th><th>n</th></tr>${row("careful", "Careful")}${row("noisy", "Noisy but genuine")}${row("random", "Random tappers")}${row("speeder", "Speeders (&lt; 1 s)")}${row("sameSide", "Same side every time")}
+    <tr><td>Retake: same #1 career</td><td>${S.retest.live.sameTop1}%</td><td>${S.retest.engine.sameTop1}%</td><td>${S.retest.engine.n}</td></tr>
+    <tr><td>Retake: top-3 overlap</td><td>${S.retest.live.top3Overlap}%</td><td>${S.retest.engine.top3Overlap}%</td><td>${S.retest.engine.n}</td></tr>
+    <tr><td>Most common #1 career (share)</td><td>${S.hubs.careful.live.maxShare}%</td><td>${S.hubs.careful.engine.maxShare}%</td><td>${S.hubs.careful.engine.n}</td></tr></table><p class="muted" style="margin-top:6px">${esc(S.note)} Baseline: ${esc(S.baseline || "")}</p>`;
+}).catch(() => { document.getElementById("meta").textContent = "Could not load /models/health.json."; });
+</script></body></html>

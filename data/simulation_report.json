@@ -1,0 +1,212 @@
+{
+ "baseline": "main @ 4e5cfca (before this branch), same simulated answers",
+ "generatedAt": "2026-12-20",
+ "note": "Simulated students only. These numbers describe the engine's behaviour on synthetic answers, not accuracy on real students.",
+ "n": {
+  "careerNorms": 1000,
+  "layerScale": 600
+ },
+ "layerSpreadBeforeScaling": {
+  "interest": 0.18,
+  "aptitude": 0.066,
+  "values": 0.158,
+  "personality": 0.102
+ },
+ "layerScaleIfEqualised": {
+  "interest": 0.7,
+  "aptitude": 1,
+  "values": 0.8,
+  "personality": 1
+ },
+ "layerScaleUsed": {
+  "interest": 1,
+  "aptitude": 1,
+  "values": 1,
+  "personality": 1
+ },
+ "confidence": {
+  "careful": {
+   "n": 1500,
+   "engine": {
+    "High": 1349,
+    "Medium": 151,
+    "Low": 0
+   },
+   "live": {
+    "High": 1495,
+    "Medium": 5,
+    "Low": 0
+   }
+  },
+  "noisy": {
+   "n": 1500,
+   "engine": {
+    "High": 1221,
+    "Medium": 275,
+    "Low": 4
+   },
+   "live": {
+    "High": 1492,
+    "Medium": 8,
+    "Low": 0
+   }
+  },
+  "random": {
+   "n": 1500,
+   "engine": {
+    "High": 114,
+    "Medium": 737,
+    "Low": 649
+   },
+   "live": {
+    "High": 1474,
+    "Medium": 26,
+    "Low": 0
+   }
+  },
+  "speeder": {
+   "n": 1500,
+   "engine": {
+    "High": 0,
+    "Medium": 65,
+    "Low": 1435
+   },
+   "live": {
+    "High": 698,
+    "Medium": 776,
+    "Low": 26
+   }
+  },
+  "sameSide": {
+   "n": 1500,
+   "engine": {
+    "High": 0,
+    "Medium": 0,
+    "Low": 1500
+   },
+   "live": {
+    "High": 0,
+    "Medium": 1500,
+    "Low": 0
+   }
+  }
+ },
+ "hubs": {
+  "random": {
+   "engine": {
+    "n": 1500,
+    "distinctTop1": 71,
+    "maxShare": 7.1,
+    "top3": [
+     [
+      "Social Worker",
+      106
+     ],
+     [
+      "Registered Nurse",
+      93
+     ],
+     [
+      "Photographer",
+      85
+     ]
+    ]
+   },
+   "live": {
+    "n": 1500,
+    "distinctTop1": 72,
+    "maxShare": 6.3,
+    "top3": [
+     [
+      "Registered Nurse",
+      94
+     ],
+     [
+      "Translator / Linguist",
+      70
+     ],
+     [
+      "Aviation (Commercial Pilot)",
+      61
+     ]
+    ]
+   }
+  },
+  "careful": {
+   "engine": {
+    "n": 1500,
+    "distinctTop1": 72,
+    "maxShare": 5.7,
+    "top3": [
+     [
+      "Registered Nurse",
+      86
+     ],
+     [
+      "Translator / Linguist",
+      78
+     ],
+     [
+      "Social Worker",
+      50
+     ]
+    ]
+   },
+   "live": {
+    "n": 1500,
+    "distinctTop1": 72,
+    "maxShare": 6.5,
+    "top3": [
+     [
+      "Translator / Linguist",
+      98
+     ],
+     [
+      "Registered Nurse",
+      81
+     ],
+     [
+      "Teacher / Professor",
+      60
+     ]
+    ]
+   }
+  },
+  "expectedIfUniform": 1.4
+ },
+ "randomTop1Stream": {
+  "n": 1500,
+  "engine": {
+   "Arts": 722,
+   "Science": 491,
+   "Commerce": 287
+  },
+  "live": {
+   "Arts": 583,
+   "Science": 544,
+   "Commerce": 373
+  },
+  "careersPerStream": {
+   "Commerce": 26,
+   "Science": 24,
+   "Arts": 22
+  }
+ },
+ "retest": {
+  "engine": {
+   "n": 600,
+   "sameTop1": 37,
+   "top3Overlap": 46.6
+  },
+  "live": {
+   "n": 600,
+   "sameTop1": 34.2,
+   "top3Overlap": 44.3
+  }
+ },
+ "gapTop1Top10": {
+  "n": 600,
+  "engineMedian": 8,
+  "liveMedian": 8
+ }
+}

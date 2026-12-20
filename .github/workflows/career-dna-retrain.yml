@@ -1,0 +1,42 @@
+# Weekly retraining (free GitHub Actions minutes). Runs only once TastED adds the repository secrets
+# SUPABASE_URL and SUPABASE_SERVICE_KEY. A new model never goes live by itself: the job opens a pull request with the
+# new models/*.json and models/health.json (totals only) for TastED to review and merge.
+name: Career DNA weekly retrain
+on:
+  schedule: [{ cron: "30 20 * * 0" }]   # Sunday 20:30 UTC = Monday 02:00 IST
+  workflow_dispatch:
+permissions: { contents: write, pull-requests: write }
+jobs:
+  retrain:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+    steps:
+      - name: Skip until the database is set up
+        if: env.SUPABASE_URL == '' || env.SUPABASE_SERVICE_KEY == ''
+        run: echo "No Supabase secrets yet; nothing to train on." && exit 0
+      - uses: actions/checkout@v4
+        if: env.SUPABASE_URL != ''
+      - uses: actions/setup-node@v4
+        if: env.SUPABASE_URL != ''
+        with: { node-version: 22 }
+      - uses: actions/setup-python@v5
+        if: env.SUPABASE_URL != ''
+        with: { python-version: "3.12" }
+      - name: Train, evaluate, export
+        if: env.SUPABASE_URL != ''
+        run: |
+          npm ci && npm test
+          pip install scikit-learn pandas numpy lightgbm nbconvert ipykernel
+          EXPORT_PATH=/tmp/ml_export.jsonl jupyter nbconvert --to notebook --execute ml/train.ipynb --output /tmp/train_run.ipynb
+          npx tsx tools/health.ts /tmp/ml_export.jsonl
+      - name: Open a pull request (never merges by itself)
+        if: env.SUPABASE_URL != ''
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          git config user.name "career-dna-bot"; git config user.email "career-dna-bot@users.noreply.github.com"
+          B="retrain/$(date +%Y%m%d)"; git checkout -b "$B"
+          git add models/ && git commit -m "Career DNA weekly retrain $(date +%F)" || { echo "No changes"; exit 0; }
+          git push -u origin "$B"
+          gh pr create --title "Career DNA weekly retrain $(date +%F)" --body "Automated retrain. models/health.json has the held-out metrics with n. The new weights are used only if this PR is merged and config/weights.json is updated from the promoted model."

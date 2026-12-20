@@ -1,0 +1,39 @@
+{
+  "version": "3.0.0-prior",
+  "note": "Expert priors. Layer weights are fixed by the TastED spec (40/30/20/10). Each layer is centred on the career's average fit (config/career_norms.json, priors from simulation) before weighting, which removes 'hub' careers. Equalising layer spread (layerScale) was tested and left OFF: it shrank the interest layer, the best-measured one, and made the top 3 less stable (retest same #1 32% vs 34%, n = 800 simulated). aptitudeBlend.shape is 0 for the same reason (24% vs 34%, n = 400). valuesBlend: the Values layer is 75% value-card similarity + 25% work style (hands-on learning, risk, team size, pace, life-first), whose career targets are expert estimates (src/engine/match.ts careerWorkStyle) until Stage A learns them.",
+  "fitWeights": {
+    "interest": 0.4,
+    "aptitude": 0.3,
+    "values": 0.2,
+    "personality": 0.1
+  },
+  "envWeight": 0.08,
+  "interestBlend": {
+    "riasec": 0.8,
+    "subjects": 0.2
+  },
+  "onetBlend": 0.5,
+  "top2Boost": 0,
+  "aptitudeBlend": {
+    "level": 1,
+    "shape": 0
+  },
+  "aptitudeRequirement": {
+    "base": 20,
+    "perLevel": 12.5,
+    "softness": 40
+  },
+  "layerScale": {
+    "interest": 1,
+    "aptitude": 1,
+    "values": 1,
+    "personality": 1
+  },
+  "careerInterestVectors": {},
+  "normCentring": 1,
+  "equaliseLayers": false,
+  "valuesBlend": {
+    "values": 0.75,
+    "workStyle": 0.25
+  }
+}

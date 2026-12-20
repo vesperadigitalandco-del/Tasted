@@ -1,0 +1,61 @@
+{
+ "note": "Answer-quality rules. Thresholds were tuned on simulated students (tools/calibrate.ts) and must be re-checked on real data once n >= 300 per class band.",
+ "minAnswered": {
+  "interest": 6,
+  "aptitude": 6,
+  "personality": 9,
+  "values": 6
+ },
+ "interestInconsistency": {
+  "free": 0.25,
+  "maxPenalty": 45,
+  "minPairs": 3
+ },
+ "personalityIncoherence": {
+  "free": 0.4,
+  "maxPenalty": 25,
+  "perContradiction": 6,
+  "softPairs": [
+   [
+    "p4",
+    "p9"
+   ],
+   [
+    "p5",
+    "p10"
+   ]
+  ],
+  "perSoftContradiction": 3
+ },
+ "aptitudeGuessing": {
+  "maxAccuracy": 0.34,
+  "fastMs": 8000,
+  "penalty": 20,
+  "minItems": 8,
+  "note": "Guessing = close-to-chance accuracy (<= 34%, i.e. about 4 of 12 or fewer) with a median puzzle time under 8 s (careful solvers take 15-30 s)."
+ },
+ "speed": {
+  "fastMs": 1100,
+  "freeShare": 0.15,
+  "maxPenalty": 30
+ },
+ "sameSide": {
+  "minPairs": 8,
+  "minInconsistency": 0.34,
+  "penalty": 15
+ },
+ "valuesFlat": {
+  "penalty": 15
+ },
+ "flatInterests": {
+  "maxDifferentiation": 12,
+  "penalty": 10
+ },
+ "bands": {
+  "high": 75,
+  "medium": 50
+ },
+ "closeMatches": {
+  "gapTop1Top4": 2
+ }
+}

@@ -1,0 +1,13 @@
+{
+  "source": "Barrick, Mount & Gupta (2003), Personnel Psychology 56(1), meta-analysis of the five-factor model and Holland's types.",
+  "verified": "Extraversion-Enterprising .41 and Openness-Artistic .39 are quoted in the paper's abstract (checked 20 Dec 2026). The other non-zero values are approximate values from the paper's results as remembered, not re-checked here: treat as expert estimates and verify against Table 2 of the paper.",
+  "note": "Trait N here is TastED's 'calm under pressure' (emotional stability), so a positive value means calmer. Realistic had no meaningful FFM relation in the paper, so its row is zero.",
+  "r": {
+    "R": { "O": 0, "C": 0, "E": 0, "A": 0, "N": 0 },
+    "I": { "O": 0.25, "C": 0, "E": 0, "A": 0, "N": 0 },
+    "A": { "O": 0.39, "C": 0, "E": 0.14, "A": 0, "N": 0 },
+    "S": { "O": 0.11, "C": 0, "E": 0.29, "A": 0.15, "N": 0 },
+    "E": { "O": 0, "C": 0.07, "E": 0.41, "A": 0, "N": 0.1 },
+    "C": { "O": 0, "C": 0.19, "E": 0, "A": 0, "N": 0 }
+  }
+}

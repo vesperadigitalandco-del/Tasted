@@ -1,0 +1,19 @@
+name: Career DNA tests
+on:
+  pull_request:
+  push:
+    branches: [main, career-dna-engine]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run engine:build
+      - name: Engine build must match the committed files
+        run: git diff --exit-code -- engine/career-dna.js index.html
+      - run: npm run test:coverage
