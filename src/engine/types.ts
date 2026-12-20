@@ -15,6 +15,7 @@ export interface Content {
   investments: { id: string; w: number }[];
   gradeMu: Record<string, number>;
   aptPerDomain: number;
+  learningX?: string[]; // ids of learning items on the theory(-1) ↔ hands-on(+1) axis
   aptWindow?: number; // items further than this (logits) from the class's expected level are never shown
 }
 
@@ -48,6 +49,7 @@ export interface StudentVector {
   subjects: string[];
   top2?: string[];                            // the two types picked on the first card
   workspace?: string;
+  workStyle?: { handsOn?: number | null; risk?: number | null; team?: number | null; pace?: number | null; lifeFirst?: number | null };
 }
 
 export interface WhyLine { icon: string; text: string }

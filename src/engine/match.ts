@@ -4,7 +4,8 @@
 //   I (interests)   = 0.8·sim(centred RIASEC %, centred career code*) + 0.2·favourite-subject overlap
 //                     *career code = 50% TastED profile + 50% O*NET interest code of the nearest occupation
 //   A (aptitude)    = requirement fit: full marks at or above what the career needs, falling off linearly below it
-//   V (values)      = sim(centred value scores, centred career top-3 values)
+//   V (values)      = 0.75·sim(centred value scores, centred career top-3 values) + 0.25·work-style fit
+//                     (hands-on vs theory, risk, team size, pace, life-first; career targets are expert estimates)
 //   P (personality) = sim(trait z-scores, career trait profile from RIASEC→Big Five correlations)
 // sim(x, y) = (cosine + 1) / 2, and a flat vector (no preference) gives the neutral 0.5.
 // Each layer is then centred on the career's average fit for a typical student and stretched by layerScale so the
@@ -34,6 +35,29 @@ export function careerTraitVector(code: string): number[] {
 }
 export function requirement(need: number, cfg: EngineConfig) { return cfg.aptitudeRequirement.base + cfg.aptitudeRequirement.perLevel * (need - 1); }
 
+/** Career work-style targets (EXPERT ESTIMATES derived from the career's RIASEC code and top-3 values):
+ *  handsOn −1 (theory) … +1 (hands-on) · risk 0–100 · team 0 solo … 1 big · pace 0 calm … 1 fast · lifeFirst 0–100. */
+export function careerWorkStyle(p: { code: string; values: string[] }) {
+  const has = (v: string) => (p.values.includes(v) ? 1 : 0), c = p.code;
+  return {
+    handsOn: clamp((c[0] === "R" ? 0.6 : c.includes("R") ? 0.4 : 0) + (c[0] === "A" ? 0.2 : 0) - (c[0] === "I" ? 0.5 : 0) - (c[0] === "C" ? 0.2 : 0), -1, 1),
+    risk: clamp(45 + 20 * has("adventure") + 15 * has("independence") + 10 * has("wealth") - 25 * has("security"), 0, 100),
+    team: clamp(0.5 + 0.3 * (c.includes("S") ? 1 : 0) + 0.2 * (c.includes("E") ? 1 : 0) - 0.3 * (c[0] === "I" ? 1 : 0) - 0.2 * (c[0] === "A" ? 1 : 0)),
+    pace: clamp(0.5 + 0.3 * (c[0] === "E" ? 1 : 0) - 0.2 * (c[0] === "C" ? 1 : 0) + 0.2 * has("adventure") - 0.2 * has("balance")),
+    lifeFirst: clamp(50 + 25 * has("balance") - 15 * has("wealth") - 10 * has("recognition"), 0, 100),
+  };
+}
+/** Work-style fit: average of 1 − distance over the parts the student answered (each part scaled to 0–1). */
+export function workStyleFit(s: StudentVector, p: { code: string; values: string[] }): number | null {
+  const w = s.workStyle; if (!w) return null; const t = careerWorkStyle(p); const parts: number[] = [];
+  if (w.handsOn != null) parts.push(1 - Math.abs(w.handsOn - t.handsOn) / 2);
+  if (w.risk != null) parts.push(1 - Math.abs(w.risk - t.risk) / 100);
+  if (w.team != null) parts.push(1 - Math.abs(w.team - t.team));
+  if (w.pace != null) parts.push(1 - Math.abs(w.pace - t.pace));
+  if (w.lifeFirst != null) parts.push(1 - Math.abs(w.lifeFirst - t.lifeFirst) / 100);
+  return parts.length ? parts.reduce((a, b) => a + b, 0) / parts.length : null;
+}
+
 export function layerFits(s: StudentVector, p: CareerProfile, cfg: EngineConfig = DEFAULT_CONFIG) {
   // Interests
   const sv = centred(RIASEC.map((d) => (s.interestPct[d] ?? 50) + (s.top2?.includes(d) ? cfg.top2Boost ?? 0 : 0)));
@@ -59,12 +83,14 @@ export function layerFits(s: StudentVector, p: CareerProfile, cfg: EngineConfig 
   const aptitude = cfg.aptitudeBlend.level * aptLevel + cfg.aptitudeBlend.shape * aptShape;
   // Values
   const valIds = Object.keys(s.valuesNorm);
-  const values = sim01(centred(valIds.map((v) => s.valuesNorm[v] ?? 0)), centred(valIds.map((v) => { const k = p.values.indexOf(v); return k < 0 ? 0 : 3 - k; })));
+  const valueCards = sim01(centred(valIds.map((v) => s.valuesNorm[v] ?? 0)), centred(valIds.map((v) => { const k = p.values.indexOf(v); return k < 0 ? 0 : 3 - k; })));
+  const ws = workStyleFit(s, p), vb = (cfg as any).valuesBlend || { values: 1, workStyle: 0 };
+  const values = ws == null ? valueCards : vb.values * valueCards + vb.workStyle * ws;
   // Personality: z-score vs the scale midpoint (expert prior norm: mean 50, sd 25) against the career trait profile
   const z = TRAITS.map((t) => (s.personality[t] == null ? 0 : ((s.personality[t] as number) - 50) / 25));
   const personality = sim01(z, careerTraitVector(p.code));
   const env = !s.workspace ? 0.5 : s.workspace === p.ws ? 1 : (WS_NEAR[s.workspace] || []).includes(p.ws) ? 0.5 : 0;
-  return { interest, interestRiasec, subjects, subjectHits: hit, aptitude, aptLevel, aptShape, values, personality, env };
+  return { interest, interestRiasec, subjects, subjectHits: hit, aptitude, aptLevel, aptShape, values, valueCards, workStyle: ws, personality, env };
 }
 
 /** Layer part (0–1) = 0.5 + scale × (this student's fit − the career's average fit for a typical student).

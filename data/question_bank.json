@@ -238,6 +238,72 @@
    "scoring": "chosen type = 2 points; both types get one chance"
   },
   {
+   "id": "tt10",
+   "section": 1,
+   "layer": "interest",
+   "subtrait": "Investigative vs Realistic",
+   "answerType": "forced choice",
+   "direction": "normal",
+   "text": "Robotics club. Your job?",
+   "options": [
+    {
+     "text": "Work out why the robot keeps falling over",
+     "key": "I",
+     "side": "left"
+    },
+    {
+     "text": "Wire up the motors and make it move",
+     "key": "R",
+     "side": "right"
+    }
+   ],
+   "scoring": "chosen type = 2 points; both types get one chance"
+  },
+  {
+   "id": "tt11",
+   "section": 1,
+   "layer": "interest",
+   "subtrait": "Conventional vs Enterprising",
+   "answerType": "forced choice",
+   "direction": "normal",
+   "text": "Your family shop needs help. You'd rather…",
+   "options": [
+    {
+     "text": "Keep the accounts and stock list perfect",
+     "key": "C",
+     "side": "left"
+    },
+    {
+     "text": "Bring in new customers with a deal",
+     "key": "E",
+     "side": "right"
+    }
+   ],
+   "scoring": "chosen type = 2 points; both types get one chance"
+  },
+  {
+   "id": "tt12",
+   "section": 1,
+   "layer": "interest",
+   "subtrait": "Social vs Artistic",
+   "answerType": "forced choice",
+   "direction": "normal",
+   "text": "School magazine. Your job?",
+   "options": [
+    {
+     "text": "Run the column that answers students' worries",
+     "key": "S",
+     "side": "left"
+    },
+    {
+     "text": "Write and design the cover story",
+     "key": "A",
+     "side": "right"
+    }
+   ],
+   "scoring": "chosen type = 2 points; both types get one chance"
+  },
+  {
    "id": "v1",
    "section": 2,
    "layer": "aptitude",
@@ -348,44 +414,6 @@
    ],
    "answer": 1,
    "difficulty_b": 1.6,
-   "difficultySource": "expert estimate (Rasch logits), recalibrated from real answers once each item has 200+ responses",
-   "scoring": "Rasch EAP ability per skill; skipped or timed-out = not counted"
-  },
-  {
-   "id": "v7",
-   "section": 2,
-   "layer": "aptitude",
-   "subtrait": "Verbal",
-   "answerType": "timed MCQ (45 s), right/wrong",
-   "direction": "normal",
-   "text": "Which word is closest in meaning to 'ubiquitous'?",
-   "options": [
-    "Rare",
-    "Found everywhere",
-    "Very old",
-    "Noisy"
-   ],
-   "answer": 1,
-   "difficulty_b": 2,
-   "difficultySource": "expert estimate (Rasch logits), recalibrated from real answers once each item has 200+ responses",
-   "scoring": "Rasch EAP ability per skill; skipped or timed-out = not counted"
-  },
-  {
-   "id": "v8",
-   "section": 2,
-   "layer": "aptitude",
-   "subtrait": "Verbal",
-   "answerType": "timed MCQ (45 s), right/wrong",
-   "direction": "normal",
-   "text": "Which sentence uses 'affect' and 'effect' correctly?",
-   "options": [
-    "The affect of the rain will effect the match.",
-    "The effect of the rain will effect the match.",
-    "The effect of the rain will affect the match.",
-    "The affect of the rain will affect the match."
-   ],
-   "answer": 2,
-   "difficulty_b": 2.4,
    "difficultySource": "expert estimate (Rasch logits), recalibrated from real answers once each item has 200+ responses",
    "scoring": "Rasch EAP ability per skill; skipped or timed-out = not counted"
   },
@@ -504,44 +532,6 @@
    "scoring": "Rasch EAP ability per skill; skipped or timed-out = not counted"
   },
   {
-   "id": "n7",
-   "section": 2,
-   "layer": "aptitude",
-   "subtrait": "Numerical",
-   "answerType": "timed MCQ (45 s), right/wrong",
-   "direction": "normal",
-   "text": "Money doubles in 5 years at simple interest. What is the yearly interest rate?",
-   "options": [
-    "10%",
-    "20%",
-    "15%",
-    "25%"
-   ],
-   "answer": 1,
-   "difficulty_b": 2,
-   "difficultySource": "expert estimate (Rasch logits), recalibrated from real answers once each item has 200+ responses",
-   "scoring": "Rasch EAP ability per skill; skipped or timed-out = not counted"
-  },
-  {
-   "id": "n8",
-   "section": 2,
-   "layer": "aptitude",
-   "subtrait": "Numerical",
-   "answerType": "timed MCQ (45 s), right/wrong",
-   "direction": "normal",
-   "text": "One pipe fills a tank in 6 hours and another in 3 hours. Working together, how long do they take?",
-   "options": [
-    "4.5 hours",
-    "2 hours",
-    "3 hours",
-    "1.5 hours"
-   ],
-   "answer": 1,
-   "difficulty_b": 2.4,
-   "difficultySource": "expert estimate (Rasch logits), recalibrated from real answers once each item has 200+ responses",
-   "scoring": "Rasch EAP ability per skill; skipped or timed-out = not counted"
-  },
-  {
    "id": "s1",
    "section": 2,
    "layer": "aptitude",
@@ -656,44 +646,6 @@
    "scoring": "Rasch EAP ability per skill; skipped or timed-out = not counted"
   },
   {
-   "id": "s7",
-   "section": 2,
-   "layer": "aptitude",
-   "subtrait": "Spatial",
-   "answerType": "timed MCQ (45 s), right/wrong",
-   "direction": "normal",
-   "text": "A clock shows 3:15. What is the smaller angle between the hour hand and the minute hand?",
-   "options": [
-    "0°",
-    "7.5°",
-    "15°",
-    "22.5°"
-   ],
-   "answer": 1,
-   "difficulty_b": 2,
-   "difficultySource": "expert estimate (Rasch logits), recalibrated from real answers once each item has 200+ responses",
-   "scoring": "Rasch EAP ability per skill; skipped or timed-out = not counted"
-  },
-  {
-   "id": "s8",
-   "section": 2,
-   "layer": "aptitude",
-   "subtrait": "Spatial",
-   "answerType": "timed MCQ (45 s), right/wrong",
-   "direction": "normal",
-   "text": "A cube painted on every side is cut into 27 equal small cubes. How many small cubes have no paint at all?",
-   "options": [
-    "0",
-    "1",
-    "6",
-    "8"
-   ],
-   "answer": 1,
-   "difficulty_b": 2.4,
-   "difficultySource": "expert estimate (Rasch logits), recalibrated from real answers once each item has 200+ responses",
-   "scoring": "Rasch EAP ability per skill; skipped or timed-out = not counted"
-  },
-  {
    "id": "l1",
    "section": 2,
    "layer": "aptitude",
@@ -804,6 +756,120 @@
    ],
    "answer": 3,
    "difficulty_b": 1.6,
+   "difficultySource": "expert estimate (Rasch logits), recalibrated from real answers once each item has 200+ responses",
+   "scoring": "Rasch EAP ability per skill; skipped or timed-out = not counted"
+  },
+  {
+   "id": "v7",
+   "section": 2,
+   "layer": "aptitude",
+   "subtrait": "Verbal",
+   "answerType": "timed MCQ (45 s), right/wrong",
+   "direction": "normal",
+   "text": "Which word is closest in meaning to 'ubiquitous'?",
+   "options": [
+    "Rare",
+    "Found everywhere",
+    "Very old",
+    "Noisy"
+   ],
+   "answer": 1,
+   "difficulty_b": 2,
+   "difficultySource": "expert estimate (Rasch logits), recalibrated from real answers once each item has 200+ responses",
+   "scoring": "Rasch EAP ability per skill; skipped or timed-out = not counted"
+  },
+  {
+   "id": "v8",
+   "section": 2,
+   "layer": "aptitude",
+   "subtrait": "Verbal",
+   "answerType": "timed MCQ (45 s), right/wrong",
+   "direction": "normal",
+   "text": "Which sentence uses 'affect' and 'effect' correctly?",
+   "options": [
+    "The affect of the rain will effect the match.",
+    "The effect of the rain will effect the match.",
+    "The effect of the rain will affect the match.",
+    "The affect of the rain will affect the match."
+   ],
+   "answer": 2,
+   "difficulty_b": 2.4,
+   "difficultySource": "expert estimate (Rasch logits), recalibrated from real answers once each item has 200+ responses",
+   "scoring": "Rasch EAP ability per skill; skipped or timed-out = not counted"
+  },
+  {
+   "id": "n7",
+   "section": 2,
+   "layer": "aptitude",
+   "subtrait": "Numerical",
+   "answerType": "timed MCQ (45 s), right/wrong",
+   "direction": "normal",
+   "text": "Money doubles in 5 years at simple interest. What is the yearly interest rate?",
+   "options": [
+    "10%",
+    "20%",
+    "15%",
+    "25%"
+   ],
+   "answer": 1,
+   "difficulty_b": 2,
+   "difficultySource": "expert estimate (Rasch logits), recalibrated from real answers once each item has 200+ responses",
+   "scoring": "Rasch EAP ability per skill; skipped or timed-out = not counted"
+  },
+  {
+   "id": "n8",
+   "section": 2,
+   "layer": "aptitude",
+   "subtrait": "Numerical",
+   "answerType": "timed MCQ (45 s), right/wrong",
+   "direction": "normal",
+   "text": "One pipe fills a tank in 6 hours and another in 3 hours. Working together, how long do they take?",
+   "options": [
+    "4.5 hours",
+    "2 hours",
+    "3 hours",
+    "1.5 hours"
+   ],
+   "answer": 1,
+   "difficulty_b": 2.4,
+   "difficultySource": "expert estimate (Rasch logits), recalibrated from real answers once each item has 200+ responses",
+   "scoring": "Rasch EAP ability per skill; skipped or timed-out = not counted"
+  },
+  {
+   "id": "s7",
+   "section": 2,
+   "layer": "aptitude",
+   "subtrait": "Spatial",
+   "answerType": "timed MCQ (45 s), right/wrong",
+   "direction": "normal",
+   "text": "A clock shows 3:15. What is the smaller angle between the hour hand and the minute hand?",
+   "options": [
+    "0°",
+    "7.5°",
+    "15°",
+    "22.5°"
+   ],
+   "answer": 1,
+   "difficulty_b": 2,
+   "difficultySource": "expert estimate (Rasch logits), recalibrated from real answers once each item has 200+ responses",
+   "scoring": "Rasch EAP ability per skill; skipped or timed-out = not counted"
+  },
+  {
+   "id": "s8",
+   "section": 2,
+   "layer": "aptitude",
+   "subtrait": "Spatial",
+   "answerType": "timed MCQ (45 s), right/wrong",
+   "direction": "normal",
+   "text": "A cube painted on every side is cut into 27 equal small cubes. How many small cubes have no paint at all?",
+   "options": [
+    "0",
+    "1",
+    "6",
+    "8"
+   ],
+   "answer": 1,
+   "difficulty_b": 2.4,
    "difficultySource": "expert estimate (Rasch logits), recalibrated from real answers once each item has 200+ responses",
    "scoring": "Rasch EAP ability per skill; skipped or timed-out = not counted"
   },

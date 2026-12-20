@@ -20,7 +20,7 @@ export function assessQuality(st: Attempt, content: Content, interest: InterestS
   };
   const short = (Object.keys(cfg.minAnswered) as (keyof typeof answered)[]).filter((k) => answered[k] < cfg.minAnswered[k]);
   const enoughData = short.length === 0;
-  signals.push({ id: "coverage", value: r0((answered.interest / 10 + answered.aptitude / 12 + answered.personality / 15 + answered.values / 10) * 25), penalty: enoughData ? 0 : 100, n: short.length });
+  signals.push({ id: "coverage", value: r0((answered.interest / (content.pairs.length + 1) + answered.aptitude / (4 * content.aptPerDomain) + answered.personality / content.personality.length + answered.values / content.values.length) * 25), penalty: enoughData ? 0 : 100, n: short.length });
   if (!enoughData) flags.push({ id: "missing", text: `Too few answers in ${short.map((k) => ({ interest: "Career Swipe", aptitude: "Brain Games", personality: "What would you do?", values: "Values" }[k])).join(", ")} to score this properly, so treat these results as a rough guess.` });
 
   // 2. Interest consistency: in pairs where exactly one option was among your "top 2" types, how often did you pick the other one?

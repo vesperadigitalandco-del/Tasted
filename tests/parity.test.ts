@@ -7,7 +7,7 @@ import { LIVE, CONTENT, clone } from "./helpers";
 const pop = [...population(150, CONTENT, "careful", 1), ...population(100, CONTENT, "random", 2), ...population(50, CONTENT, "noisy", 3)];
 describe("section scores match the live index.html formulas", () => {
   it("interest %, differentiation (n = 300)", () => pop.forEach(({ attempt }) => { const a = scoreInterest(attempt.interest || {}, CONTENT), b = LIVE.scoreInterest(clone(attempt.interest)); expect(a.pct).toEqual(b.pct); expect(a.differentiation).toBe(b.differentiation); }));
-  it("aptitude domain scores and Rasch estimates (n = 300)", () => pop.forEach(({ attempt }) => { const a = scoreAptitude(attempt, CONTENT), b = LIVE.scoreAptitude(clone(attempt.aptitude), attempt.memory, attempt.tower, attempt.intake!.cls); expect(a.domain).toEqual(b.domain); expect(a.theta).toEqual(b.theta); expect(a.se).toEqual(b.se); }));
+  it("aptitude domain scores and Rasch estimates with the correlated prior switched off (n = 300)", () => pop.forEach(({ attempt }) => { const a = scoreAptitude(attempt, CONTENT, {}, 0), b = LIVE.scoreAptitude(clone(attempt.aptitude), attempt.memory, attempt.tower, attempt.intake!.cls); expect(a.domain).toEqual(b.domain); expect(a.theta).toEqual(b.theta); expect(a.se).toEqual(b.se); }));
   it("personality % and contradictions (n = 300)", () => pop.forEach(({ attempt }) => { const a = scorePersonality(attempt.personality || {}, CONTENT), b = LIVE.scorePersonality(clone(attempt.personality)); expect(a.pct).toEqual(b.pct); expect(a.contradictions).toBe(b.contradictions); }));
   it("values (n = 300)", () => pop.forEach(({ attempt }) => { expect(scoreValues(attempt.values!, CONTENT).norm).toEqual(LIVE.scoreValues(clone(attempt.values)).norm); }));
   it("adaptive puzzle picker chooses the same next puzzle", () => pop.slice(0, 100).forEach(({ attempt }) => {
@@ -32,4 +32,15 @@ describe("10th pass vs 12th pass puzzle difficulty", () => {
     expect(b(firstItems(13))).toBeGreaterThan(b(firstItems(10.5)));
   });
   it("every class still gets 3 puzzles per skill", () => [8, 9, 10, 10.5, 11, 12, 13].forEach((c) => expect(firstItems(c)).toHaveLength(12)));
+});
+
+describe("career profiles are keyed by name", () => {
+  it("all 72 careers have a profile, and shuffling the career list does not change any career's profile", () => {
+    const before = Object.fromEntries(LIVE.careerProfiles().map((p: any) => [p.name, JSON.stringify([p.code, p.need, p.values, p.ws])]));
+    expect(Object.keys(before)).toHaveLength(72);
+    LIVE.CAREERS_RAW.reverse();
+    const after = Object.fromEntries(LIVE.careerProfiles().map((p: any) => [p.name, JSON.stringify([p.code, p.need, p.values, p.ws])]));
+    LIVE.CAREERS_RAW.reverse();
+    expect(after).toEqual(before);
+  });
 });

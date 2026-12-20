@@ -18,11 +18,30 @@ export function withMeta(profiles: CareerProfile[]): CareerProfile[] {
   return profiles.map((p) => ({ ...p, subjects: p.subjects || M[p.name]?.subjects || [], cluster: p.cluster || M[p.name]?.cluster, onet: p.onet !== undefined ? p.onet : M[p.name]?.onet ?? null }));
 }
 
+const TEAM: Record<string, number> = { solo: 0, small: 0.5, big: 1 }, PACE: Record<string, number> = { calm: 0, mix: 0.5, fast: 1 };
+/** Work style from Sections 4–5 answers: learning items on the theory↔hands-on axis (+ lesson format choice), risk
+ *  (60% sliders + 40% investment split, same formula as the report's risk style), team, pace and the life-first slider. */
+export function workStyleFrom(st: Attempt, content: Content) {
+  const L = st.learning || {}, xs: number[] = [];
+  (content.learningX || []).forEach((id) => { if (L[id] != null) xs.push(L[id]); });
+  const lesson = (st as any).lesson; if (lesson && lesson.format) xs.push(lesson.format === "try" ? 1 : lesson.format === "read" ? -1 : -0.34);
+  const V = st.values || {}, sv = Object.values(V.risk || {});
+  const alloc = V.alloc || {}, allocTotal = Object.values(alloc).reduce((a, b) => a + b, 0);
+  let risk: number | null = null;
+  if (sv.length || allocTotal) {
+    const slider = sv.length ? sv.reduce((a, b) => a + b, 0) / sv.length : null;
+    const allocRisk = allocTotal ? (content.investments.reduce((acc, x) => acc + (alloc[x.id] || 0) * x.w, 0) / allocTotal) * 100 : null;
+    risk = slider != null && allocRisk != null ? slider * 0.6 + allocRisk * 0.4 : (slider ?? allocRisk);
+  }
+  return { handsOn: xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null, risk, team: V.team != null ? TEAM[V.team] ?? null : null, pace: V.pace != null ? PACE[V.pace] ?? null : null, lifeFirst: typeof V.lifeFirst === "number" && (V as any).lifeFirstSet !== false ? V.lifeFirst : null };
+}
+
 export function studentVector(st: Attempt, content: Content, sections: { interest: ReturnType<typeof scoreInterest>; aptitude: ReturnType<typeof scoreAptitude>; personality: ReturnType<typeof scorePersonality>; values: ReturnType<typeof scoreValues> }): StudentVector {
   return {
     interestPct: sections.interest.pct, code: sections.interest.code, aptitude: sections.aptitude.domain,
     valuesNorm: sections.values.norm, personality: sections.personality.pct,
     subjects: (st.intake?.subjects || []).slice(0, 3), top2: Array.isArray(st.interest?.top2) ? st.interest!.top2 : [], workspace: st.values?.workspace,
+    workStyle: workStyleFrom(st, content),
   };
 }
 

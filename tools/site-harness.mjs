@@ -11,7 +11,7 @@ export function loadSite(file = path.join(ROOT, "index.html"), { engine = false 
   const cut = (a, b) => { const i = html.indexOf(a); const j = html.indexOf(b, i); if (i < 0 || j < 0) throw new Error("marker not found: " + a); return html.slice(i, j); };
   const data = cut("const CAREERS_RAW = ", "// ===== Study Material");
   const dna = cut("// ================= Career DNA · assessment content", "// (node export removed)");
-  const exportsLine = "\n;({ computeReport, triStream, nextAptitudeItem, raschEAP, scoreInterest, scoreAptitude, scorePersonality, scoreLearning, scoreValues, matchCareers, streamFit, clusterScores, validity, careerProfiles, PROFILE_TABLE, CAREERS_RAW, SECTION1, INTEREST_PAIRS, INTEREST_TOP2, APTITUDE_BANK, APTITUDE_PER_DOMAIN, APT_WINDOW, PERSONALITY_ITEMS, LEARNING_ITEMS, VALUES, INVESTMENTS, GRADE_MU, READINESS, GRADES, SUBJECTS, strengthsGrowth, readiness, nextSteps, DNA_PARAMS_DEFAULT, APT_WINDOW })";
+  const exportsLine = "\n;({ computeReport, triStream, nextAptitudeItem, raschEAP, scoreInterest, scoreAptitude, scorePersonality, scoreLearning, scoreValues, matchCareers, streamFit, clusterScores, validity, careerProfiles, PROFILE_TABLE, CAREERS_RAW, SECTION1, INTEREST_PAIRS, INTEREST_TOP2, APTITUDE_BANK, APTITUDE_PER_DOMAIN, PERSONALITY_ITEMS, LEARNING_ITEMS, VALUES, INVESTMENTS, GRADE_MU, READINESS, GRADES, SUBJECTS, strengthsGrowth, readiness, nextSteps, DNA_PARAMS_DEFAULT, APT_WINDOW: typeof APT_WINDOW !== 'undefined' ? APT_WINDOW : undefined })";
   const ctx = vm.createContext({ console, Math, JSON, Object, Array, Number, String, Set, Map, Date });
   if (engine) { ctx.window = ctx; vm.runInContext(fs.readFileSync(path.join(ROOT, "engine/career-dna.js"), "utf8"), ctx, { filename: "engine/career-dna.js" }); }
   return vm.runInContext(data + "\n" + dna + exportsLine, ctx, { filename: "index.html#career-dna" });
@@ -27,5 +27,6 @@ export function siteContent(S = loadSite()) {
     gradeMu: { ...S.GRADE_MU },
     aptPerDomain: S.APTITUDE_PER_DOMAIN,
     aptWindow: S.APT_WINDOW,
+    learningX: S.LEARNING_ITEMS.filter((x) => x.axis === "x").map((x) => x.id),
   };
 }

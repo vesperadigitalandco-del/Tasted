@@ -10,10 +10,17 @@ import { scoreAttempt, withMeta, studentVector } from "../src/engine/scoring";
 import { layerFits, DEFAULT_CONFIG } from "../src/engine/match";
 import { scoreInterest, scoreAptitude, scorePersonality, scoreValues } from "../src/engine/sections";
 
+import { execSync } from "node:child_process";
+import os from "node:os";
+import path from "node:path";
+// "live" = the scoring code on main before this branch (commit 4e5cfca), run on the same simulated answers
+const BASE_FILE = path.join(os.tmpdir(), "tasted-main-index.html");
+fs.writeFileSync(BASE_FILE, execSync("git show 4e5cfca:index.html", { maxBuffer: 64 << 20 }));
+const BASE = loadSite(BASE_FILE);
 const S = loadSite(), content = siteContent(S), profiles = S.careerProfiles().map((p: any) => ({ idx: p.idx, name: p.name, stream: p.stream, code: p.code, need: p.need, values: p.values, ws: p.ws }));
 const write = process.argv.includes("--write");
 const N = 1500;
-const out: any = { generatedAt: new Date().toISOString().slice(0, 10), note: "Simulated students only. These numbers describe the engine's behaviour on synthetic answers, not accuracy on real students.", n: {} };
+const out: any = { baseline: "main @ 4e5cfca (before this branch), same simulated answers", generatedAt: new Date().toISOString().slice(0, 10), note: "Simulated students only. These numbers describe the engine's behaviour on synthetic answers, not accuracy on real students.", n: {} };
 
 // 0. Career norms: each career's average layer fit over simulated typical students (prior norms)
 {
@@ -54,26 +61,26 @@ out.confidence = {};
 for (const ty of types) {
   const pop = ty === "careful" ? careful : population(N, content, ty, 5000);
   const neu: Record<string, number> = { High: 0, Medium: 0, Low: 0 }, old: Record<string, number> = { High: 0, Medium: 0, Low: 0 };
-  for (const { attempt } of pop) { neu[scoreAttempt(attempt, content, profiles).quality.band]++; old[S.computeReport(JSON.parse(JSON.stringify(attempt))).validity.band]++; }
+  for (const { attempt } of pop) { neu[scoreAttempt(attempt, content, profiles).quality.band]++; old[BASE.computeReport(JSON.parse(JSON.stringify(attempt))).validity.band]++; }
   out.confidence[ty] = { n: pop.length, engine: neu, live: old };
 }
 // 3. Hub careers: how often each career is #1 for random tappers and for careful students
 const share = (pop: any[], fn: (a: any) => string) => { const c: Record<string, number> = {}; pop.forEach(({ attempt }) => { const k = fn(attempt); c[k] = (c[k] || 0) + 1; }); const top = Object.entries(c).sort((a, b) => b[1] - a[1]); return { n: pop.length, distinctTop1: top.length, maxShare: Math.round((top[0][1] / pop.length) * 1000) / 10, top3: top.slice(0, 3) }; };
 const randomPop = population(N, content, "random", 9000);
 out.hubs = {
-  random: { engine: share(randomPop, (a) => scoreAttempt(a, content, profiles).top3[0].name), live: share(randomPop, (a) => S.computeReport(JSON.parse(JSON.stringify(a))).top3[0].name) },
-  careful: { engine: share(careful, (a) => scoreAttempt(a, content, profiles).top3[0].name), live: share(careful, (a) => S.computeReport(JSON.parse(JSON.stringify(a))).top3[0].name) },
+  random: { engine: share(randomPop, (a) => scoreAttempt(a, content, profiles).top3[0].name), live: share(randomPop, (a) => BASE.computeReport(JSON.parse(JSON.stringify(a))).top3[0].name) },
+  careful: { engine: share(careful, (a) => scoreAttempt(a, content, profiles).top3[0].name), live: share(careful, (a) => BASE.computeReport(JSON.parse(JSON.stringify(a))).top3[0].name) },
   expectedIfUniform: Math.round(1000 / profiles.length) / 10,
 };
 // 4. Stream of #1 career for random tappers (should be ~ equal thirds: Commerce 26, Science 24, Arts 22 of 72)
 const streams = (fn: (a: any) => string) => { const c: Record<string, number> = {}; randomPop.forEach(({ attempt }) => { const k = fn(attempt); c[k] = (c[k] || 0) + 1; }); return c; };
-out.randomTop1Stream = { n: N, engine: streams((a) => scoreAttempt(a, content, profiles).top3[0].stream), live: streams((a) => S.computeReport(JSON.parse(JSON.stringify(a))).top3[0].stream), careersPerStream: { Commerce: 26, Science: 24, Arts: 22 } };
+out.randomTop1Stream = { n: N, engine: streams((a) => scoreAttempt(a, content, profiles).top3[0].stream), live: streams((a) => BASE.computeReport(JSON.parse(JSON.stringify(a))).top3[0].stream), careersPerStream: { Commerce: 26, Science: 24, Arts: 22 } };
 // 5. Retest stability: same hidden student, answers regenerated with fresh noise
 const stab = (fn: (a: any) => string[]) => { let same1 = 0, overlap = 0; const n = 600; for (let i = 0; i < n; i++) { const L = latentStudent(20000 + i, content); const a = fn(simulateAttempt(L, content, "careful", 1)), b = fn(simulateAttempt(L, content, "careful", 2)); if (a[0] === b[0]) same1++; overlap += a.filter((x) => b.includes(x)).length / 3; } return { n, sameTop1: Math.round((same1 / n) * 1000) / 10, top3Overlap: Math.round((overlap / n) * 1000) / 10 }; };
-out.retest = { engine: stab((a) => scoreAttempt(a, content, profiles).top3.map((c) => c.name)), live: stab((a) => S.computeReport(JSON.parse(JSON.stringify(a))).top3.map((c: any) => c.name)) };
+out.retest = { engine: stab((a) => scoreAttempt(a, content, profiles).top3.map((c) => c.name)), live: stab((a) => BASE.computeReport(JSON.parse(JSON.stringify(a))).top3.map((c: any) => c.name)) };
 // 6. Separation between #1 and #10
 const gaps = careful.slice(0, 600).map(({ attempt }) => { const c = scoreAttempt(attempt, content, profiles).careers; return c[0].pct - c[9].pct; }).sort((a, b) => a - b);
-const gapsLive = careful.slice(0, 600).map(({ attempt }) => { const c = S.computeReport(JSON.parse(JSON.stringify(attempt))).careers; return c[0].pct - c[9].pct; }).sort((a: number, b: number) => a - b);
+const gapsLive = careful.slice(0, 600).map(({ attempt }) => { const c = BASE.computeReport(JSON.parse(JSON.stringify(attempt))).careers; return c[0].pct - c[9].pct; }).sort((a: number, b: number) => a - b);
 out.gapTop1Top10 = { n: 600, engineMedian: gaps[300], liveMedian: gapsLive[300] };
 fs.writeFileSync("data/simulation_report.json", JSON.stringify(out, null, 1) + "\n");
 console.log(JSON.stringify(out, null, 1));
