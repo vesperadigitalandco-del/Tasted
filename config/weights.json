@@ -1,6 +1,6 @@
 {
   "version": "3.0.0-prior",
-  "note": "Expert priors. Layer weights are fixed by the TastED spec (40/30/20/10). Each layer is centred on the career's average fit (config/career_norms.json, priors from simulation) before weighting, which removes 'hub' careers. Equalising layer spread (layerScale) was tested and left OFF: it shrank the interest layer, the best-measured one, and made the top 3 less stable (retest same #1 32% vs 34%, n = 800 simulated). aptitudeBlend.shape is 0 for the same reason (24% vs 34%, n = 400). valuesBlend: the Values layer is 75% value-card similarity + 25% work style (hands-on learning, risk, team size, pace, life-first), whose career targets are expert estimates (src/engine/match.ts careerWorkStyle) until Stage A learns them.",
+  "note": "Expert priors. Layer weights are fixed by the TastED spec (40/30/20/10). Each layer is centred on the career's average fit (config/career_norms.json, priors from simulation) before weighting, which removes 'hub' careers. Equalising layer spread (layerScale) was tested and left OFF: it shrank the interest layer, the best-measured one, and made the top 3 less stable (retest same #1 32% vs 34%, n = 800 simulated). aptitudeBlend.shape is 0 for the same reason (24% vs 34%, n = 400). valuesBlend: the Values layer is 75% value-card similarity + 25% work style (hands-on learning, risk, team size, pace, life-first), whose career targets are expert estimates (src/engine/match.ts careerWorkStyle) until Stage A learns them. Dec 21 2026: layerScale is now each layer's measured reliability on simulated retakes (tools/accuracy.ts): a single attempt's part predicts the student's true part with slope 0.94 for interests, 0.27 for puzzle skills (3 puzzles per skill), 0.78 for values and 0.91 for personality, so puzzle skills are shrunk to 0.3 and values to 0.8 (interest and personality left at 1). This is regression to the mean, not a change of the 40/30/20/10 weights: a noisy part moves less far from 50. Top-3 overlap with the true top 3 rose from 48% to 59% (n = 600 simulated, careful answers).",
   "fitWeights": {
     "interest": 0.4,
     "aptitude": 0.3,
@@ -25,8 +25,8 @@
   },
   "layerScale": {
     "interest": 1,
-    "aptitude": 1,
-    "values": 1,
+    "aptitude": 0.3,
+    "values": 0.8,
     "personality": 1
   },
   "careerInterestVectors": {},

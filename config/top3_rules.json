@@ -1,0 +1,16 @@
+{
+  "note": "Rules that decide which careers can be in the Career DNA top 3 (src/engine/top3.ts). A career is a 'main match' when its main interest type (first letter of its interest code) is one of the student's two strongest interest types and it is not a niche career. Main matches come first, in match-% order; the others follow, in match-% order. 'niche' = the career page's own demand line says niche or very few seats (tests/top3.test.ts checks this list against index.html). 'manualNiche' = careers TastED asked to keep out of the top 3; they stay in the library, the Compare tool and the 'Next closest' line.",
+  "mainTypes": 2,
+  "niche": [
+    "Astronaut",
+    "Astronomer",
+    "Historian / Archaeologist",
+    "Oceanographer",
+    "Volcanologist",
+    "Zoologist & Wildlife Biologist"
+  ],
+  "nichePattern": "niche|extremely few|very few",
+  "manualNiche": {
+    "Translator / Linguist": "TastED asked on 21 Dec 2026 to stop it appearing as a top-3 pick: it showed up for many students whose answers were not language-focused."
+  }
+}

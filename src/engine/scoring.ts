@@ -8,6 +8,7 @@ import type { Attempt, Content, CareerProfile, StudentVector, Match, Quality } f
 import { attemptSeed, scoreInterest, scoreAptitude, scorePersonality, scoreValues, RIASEC } from "./sections";
 import { matchCareers, DEFAULT_CONFIG, type EngineConfig } from "./match";
 import { assessQuality, finalConfidence, DEFAULT_QUALITY, type QualityConfig } from "./quality";
+import { rankForReport, DEFAULT_TOP3_RULES, type Top3Rules } from "./top3";
 import CAREER_META from "./careerMeta.json";
 
 export const ENGINE_VERSION = DEFAULT_CONFIG.version;
@@ -52,14 +53,15 @@ export interface EngineResult {
   student: StudentVector; quality: Quality; careers: Match[]; top3: Match[]; surprise: Match[];
 }
 
-export function scoreAttempt(st: Attempt, content: Content, profiles: CareerProfile[], cfg: EngineConfig = DEFAULT_CONFIG, qcfg: QualityConfig = DEFAULT_QUALITY, itemB: Record<string, number> = {}): EngineResult {
+export function scoreAttempt(st: Attempt, content: Content, profiles: CareerProfile[], cfg: EngineConfig = DEFAULT_CONFIG, qcfg: QualityConfig = DEFAULT_QUALITY, itemB: Record<string, number> = {}, rules: Top3Rules = DEFAULT_TOP3_RULES): EngineResult {
   const seed = attemptSeed(st);
   const interest = scoreInterest(st.interest || {}, content, seed);
   const aptitude = scoreAptitude(st, content, itemB);
   const personality = scorePersonality(st.personality || {}, content);
   const values = scoreValues(st.values || {}, content);
   const student = studentVector(st, content, { interest, aptitude, personality, values });
-  const careers = matchCareers(student, withMeta(profiles), cfg);
+  // match % for every career, then the top-3 rules (main interests first, niche careers after): see top3.ts
+  const careers = rankForReport(matchCareers(student, withMeta(profiles), cfg), student, rules);
   const quality = finalConfidence(assessQuality(st, content, interest, personality, qcfg), careers, qcfg);
   const top3 = careers.slice(0, 3);
   // Surprise picks: the two best-scoring careers from clusters not already in the top 3 (computed, not shown on the report).

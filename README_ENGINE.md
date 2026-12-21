@@ -25,7 +25,7 @@ See `REPORT_TRACE.md` for each report element → formula → answers it comes f
 
 ### Career match % (top 3, next closest, stream-card paths)
 `match = (0.4·I + 0.3·A + 0.2·V + 0.1·P) × (0.92 + 0.08·workplace)` — weights in `config/weights.json`, shown on each card.
-Each part is `clamp(50 + 100·(fit − career's average fit), 0, 100)`:
+Each part is `clamp(50 + 100·layerScale·(fit − career's average fit), 0, 100)`:
 * **I (interests)** = 0.8 × sim(student's centred interest %, career code vector) + 0.2 × favourite-subject overlap
   (|shared| ÷ √(|yours|·|career's|)). Career code vector = 50% TastED profile code + 50% O*NET interest code of the nearest
   occupation (3/2/1 weights for 1st/2nd/3rd letter).
@@ -39,6 +39,26 @@ Each part is `clamp(50 + 100·(fit − career's average fit), 0, 100)`:
 * **Career's average fit** = mean fit of that career over 1,000 simulated students (`config/career_norms.json`). This
   removes "hub" careers. Replace with real averages once n ≥ 300 per class band.
 * Ranking ties → hash of the career name.
+* Each part is moved towards 50 by `layerScale` (the layer's reliability: interests 1, puzzle skills 0.3, values 0.8,
+  personality 1), because a single attempt's puzzle score is mostly noise (3 puzzles per skill).
+
+### Which careers make the top 3 (`src/engine/top3.ts`, rules in `config/top3_rules.json`)
+Careers are first scored by match % (above), then ordered in three tiers, match % order inside each tier:
+1. **Main matches:** the career's main interest type (first letter of its code) is one of the student's two strongest
+   interest types (plus any type tied with the 2nd), and the career is not niche.
+2. Main type = the student's 3rd strongest type, or a niche career from tier 1's types.
+3. Everything else.
+Top 3 = the first three; "Next closest" and each stream card's "Best paths" follow the same order. Niche = the career
+page's demand line says niche or very few seats (checked by `tests/top3.test.ts`), plus `manualNiche` (Translator /
+Linguist, at TastED's request, 21 Dec 2026). Niche careers stay in the library and in Compare.
+
+### Top-3 accuracy (simulated students, `npx tsx tools/accuracy.ts`)
+"True top 3" = the ranking on a student's true scores (average of 24 simulated retakes). One attempt is then scored.
+On 600 simulated careful students (seeds 60000+), the 21 Dec 2026 changes (top-3 rules + `layerScale` = each layer's
+measured reliability: puzzle skills 0.3, values 0.8) moved: #1 career inside the true top 3 62% → 76%; share of the true
+top 3 recovered 48% → 59%; same top 3 on a retake 48% → 54%; top-3 careers from the student's true two strongest
+interest types 77% → 88%. Noisy answers: 53% → 65%, 41% → 51%, 41% → 43%, 72% → 81%. These describe measurement
+on synthetic answers; real accuracy needs real outcomes (learning loop below).
 
 ### Confidence (High / Medium / Low)
 `100 − penalties` (rules in `config/quality.json`); High ≥ 75, Medium ≥ 50. Too few answers in any section → Low.

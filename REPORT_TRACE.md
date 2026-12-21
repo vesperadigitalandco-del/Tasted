@@ -9,7 +9,7 @@ and changing any other answers leaves it exactly the same (run inside the real `
 | Confidence band + "How sure?" notes | 100 − answer-quality penalties | all answers + timings |
 | Tri-Stream % (donut, rows) | each stream's fit ÷ total of three | Career Swipe, Brain Games, favourite subjects, value cards |
 | Stream fit scores + parts table | 40% interest + 30% puzzles + 20% subjects + 10% values | same as above |
-| Top 3 match %, fit bars, formula line | 0.4·I + 0.3·A + 0.2·V + 0.1·P × workplace | Swipe, subjects, Brain Games, value cards, scenarios, workplace, learning style, risk sliders |
+| Top 3 match %, fit bars, formula line | 0.4·I + 0.3·A + 0.2·V + 0.1·P × workplace; which 3: top-3 rules (main interest types first) | Swipe, subjects, Brain Games, value cards, scenarios, workplace, learning style, risk sliders |
 | "Next closest" careers % | same as top 3 | same as top 3 |
 | Stream card "Your evidence" (interest) | interest % | Career Swipe |
 | Stream card "Your evidence" (skills) + "You" line on career chart | Brain Games skill scores | Brain Games, Memory Vault, Tower, Eagle Eye |
