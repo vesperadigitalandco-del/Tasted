@@ -335,17 +335,6 @@ footer a{font-weight:600}
 .ctile .s{margin-top:auto;display:flex;align-items:baseline;justify-content:space-between;gap:6px}
 .ctile .s b{font-family:var(--fh);font-size:22px;letter-spacing:-.03em}
 .ctile .s span{font-size:12px;font-weight:700;color:var(--muted)}
-.ctile .simb{position:absolute;top:12px;right:12px;display:inline-flex;align-items:center;gap:4px;padding:3px 7px;border:2px solid var(--ink);border-radius:8px;background:var(--gold);font-size:11px;font-weight:800;line-height:1.2}
-.ctile .simb svg{width:13px;height:13px}
-.sim-panel{background:var(--ink);color:var(--paper)}
-.sim-panel h3{color:var(--gold)}
-.sim-panel .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:14px 0}
-.sim-panel .steps span{border:2px solid #55555c;border-radius:10px;padding:6px;font-size:12px;font-weight:700;text-align:center;line-height:1.25}
-.sim-panel .steps b{display:block;color:var(--gold);font-family:var(--fh);font-size:14px}
-.sim-cbtn{display:inline-flex;align-items:center;gap:8px;margin:16px 0 0 10px;min-height:44px;padding:0 16px;border:var(--b);border-radius:12px;background:var(--gold);color:var(--ink);font-weight:800;font-size:15px;text-decoration:none;box-shadow:3px 3px 0 var(--ink)}
-.sim-cbtn svg{width:18px;height:18px}
-.sim-cbtn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
-@media(max-width:640px){.sim-cbtn{margin-left:0}.sim-panel .steps{grid-template-columns:repeat(3,1fr)}}
 .cstrip .ctile{flex:none;width:170px;scroll-snap-align:start}
 .ic.c0{background:var(--mango)}.ic.c1{background:var(--chalk)}.ic.c2{background:var(--leaf)}.ic.c3{background:var(--gold)}.ic.c4{background:var(--tomato)}.ic.c5{background:var(--paper2)}
 .ic.c1 svg,.ic.c2 svg,.ic.c4 svg{color:#fff}
@@ -2696,7 +2685,7 @@ function tasteCardArt() {
     <p class="note scribble">← this could be yours in 5 minutes</p></div>`;
 }
 function careerTile(c, i) {
-  return `<a class="ctile" href="#career-${c.slug}"><span class="simb" title="Has a 5-hour simulation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>5-hr sim</span><span class="ic c${ICON_COLOR[c.icon] ?? (i % 6)}">${ICONS[c.icon] || ICONS.spark}</span>
+  return `<a class="ctile" href="#career-${c.slug}"><span class="ic c${ICON_COLOR[c.icon] ?? (i % 6)}">${ICONS[c.icon] || ICONS.spark}</span>
     <h4>${esc(shortName(c.name))}</h4><div class="s"><b>${lpa(c.salary)}</b><span>${c.stream}</span></div></a>`;
 }
 function renderHome() {
@@ -3469,7 +3458,7 @@ function cmpPromoHTML() {
 let cf = { stream: "All", q: "", sort: "az" };
 function renderCareers() {
   page("careers", `<div class="wrap"><div class="ph"><span class="kicker">the career library</span><h1>${CAREERS.length} careers.<br>Science, Commerce & Arts.</h1>
-    <p class="lead" style="margin-top:14px">Tap any career for a day in the life, the salary, the route from Class 12 and the skills you'll need. Every career has a <a href="/sim" style="font-weight:700">5-hour simulation</a> where you do the job for a day.</p></div>
+    <p class="lead" style="margin-top:14px">Tap any career for a day in the life, the salary, the route from Class 12 and the skills you'll need.</p></div>
     ${hotSectionHTML()}
     ${cmpPromoHTML()}
     ${clPromoHTML()}
@@ -3503,12 +3492,9 @@ function renderCareer(slug) {
   const steps = c.route.split("→").map(s => s.trim()).filter(Boolean);
   const related = CAREERS.filter(z => z !== c && (z.icon === c.icon || z.stream === c.stream)).sort((p, q) => (q.icon === c.icon) - (p.icon === c.icon)).slice(0, 8);
   page("careers", `<div class="wrap"><a class="back" href="#careers" style="margin-top:20px">← All careers</a>
-    <div class="chero"><div><span class="tag">${c.stream}</span><h1 style="margin-top:12px">${esc(c.name)}</h1><p>${esc(c.line)}</p><a class="cmp-cbtn" href="#compare/${c.slug}">${CMP_I.vs}Compare with another career</a><a class="sim-cbtn" href="/sim?c=${c.slug}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Try the 5-hour simulation</a></div><span class="ic c${ci}">${ICONS[c.icon]}</span></div>
+    <div class="chero"><div><span class="tag">${c.stream}</span><h1 style="margin-top:12px">${esc(c.name)}</h1><p>${esc(c.line)}</p><a class="cmp-cbtn" href="#compare/${c.slug}">${CMP_I.vs}Compare with another career</a></div><span class="ic c${ci}">${ICONS[c.icon]}</span></div>
     <div class="cgrid2">
       <div style="display:grid;gap:22px">
-        <div class="panel sim-panel"><h3>Do the job for a day</h3><p>Play a junior ${esc(shortName(c.name))} on one real case. Read 6 case files, answer 3 questions a senior would ask, make the big call and hand in your work. You get a score out of 100 and see how a senior would have done it.</p>
-          <div class="steps">${["Read the case", "Dig into files", "Analyse", "Make the call", "Hand in"].map((t, k) => `<span><b>Hour ${k + 1}</b>${t}</span>`).join("")}</div>
-          <a class="btn sm" href="/sim?c=${c.slug}">Start the 5-hour simulation →</a></div>
         <div class="panel salary"><h3>Salary <span class="conf">Indicative</span></h3><div class="big">₹${Number(c.salary)}<small> LPA</small></div>
           <p class="sub">Early-career salary, about 0 to 3 years of experience</p>
           <div class="sbar"><div class="trk"><i style="width:${c.salary / MAX_SAL * 100}%"></i></div><div class="lbl"><span>₹0</span><span>Highest in library: ${lpa(MAX_SAL)}</span></div></div>
