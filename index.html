@@ -337,8 +337,8 @@ footer a{font-weight:600}
 .ctile .s span{font-size:12px;font-weight:700;color:var(--muted)}
 .ctile .simb{position:absolute;top:12px;right:12px;display:inline-flex;align-items:center;gap:4px;padding:3px 7px;border:2px solid var(--ink);border-radius:8px;background:var(--gold);font-size:11px;font-weight:800;line-height:1.2}
 .ctile .simb svg{width:13px;height:13px}
-.sim-panel{background:var(--ink);color:var(--paper)}
-.sim-panel h3{color:var(--gold)}
+.panel.sim-panel{background:var(--ink);color:var(--paper)}
+.panel.sim-panel h3{color:var(--gold)}
 .sim-panel .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:14px 0}
 .sim-panel .steps span{border:2px solid #55555c;border-radius:10px;padding:6px;font-size:12px;font-weight:700;text-align:center;line-height:1.25}
 .sim-panel .steps b{display:block;color:var(--gold);font-family:var(--fh);font-size:14px}
@@ -3506,7 +3506,7 @@ function renderCareer(slug) {
     <div class="chero"><div><span class="tag">${c.stream}</span><h1 style="margin-top:12px">${esc(c.name)}</h1><p>${esc(c.line)}</p><a class="cmp-cbtn" href="#compare/${c.slug}">${CMP_I.vs}Compare with another career</a><a class="sim-cbtn" href="/sim?c=${c.slug}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Try the 5-hour simulation</a></div><span class="ic c${ci}">${ICONS[c.icon]}</span></div>
     <div class="cgrid2">
       <div style="display:grid;gap:22px">
-        <div class="panel sim-panel"><h3>Do the job for a day</h3><p>Play a junior ${esc(shortName(c.name))} on one real case. Read 6 case files, answer 3 questions a senior would ask, make the big call and hand in your work. You get a score out of 100 and see how a senior would have done it.</p>
+        <div class="panel sim-panel"><h3>Do the job for a day</h3><p>Spend one working day on a real ${esc(shortName(c.name))} case. Read 6 case files, answer 3 questions a senior would ask, make the big call and hand in your work. You get a score out of 100 and see how a senior would have done it.</p>
           <div class="steps">${["Read the case", "Dig into files", "Analyse", "Make the call", "Hand in"].map((t, k) => `<span><b>Hour ${k + 1}</b>${t}</span>`).join("")}</div>
           <a class="btn sm" href="/sim?c=${c.slug}">Start the 5-hour simulation →</a></div>
         <div class="panel salary"><h3>Salary <span class="conf">Indicative</span></h3><div class="big">₹${Number(c.salary)}<small> LPA</small></div>
