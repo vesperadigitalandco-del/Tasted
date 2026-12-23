@@ -3,7 +3,7 @@
 <meta name="robots" content="noindex,nofollow"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>5-hour career simulations · TastED</title>
-<meta name="description" content="Spend one working day as a junior professional. Solve a real case for any of 72 careers and get a score out of 100.">
+<meta name="description" content="Spend one working day as a junior professional. Solve a case based on a real event for any of 72 careers and get a score out of 100.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%2318181B%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%277%27 fill=%27%23FF8A1F%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Caveat:wght@400;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -100,6 +100,20 @@ h1,h2,h3,h4{font-family:var(--fh);letter-spacing:-.03em;line-height:1.05;font-we
 .tick input{width:18px;height:18px;accent-color:var(--leaf)}
 
 /* brief */
+.inspired{margin-top:12px;font-size:13px;font-weight:700;color:#5b4a1f;background:#FFF4D6;border:1.5px solid var(--ink);border-radius:10px;padding:7px 10px;display:inline-block}
+.story{display:grid;gap:12px}
+.story details{background:#fff;border:var(--b);border-radius:var(--r);box-shadow:var(--sh-sm)}
+.story summary{cursor:pointer;list-style:none;display:flex;gap:10px;align-items:center;padding:14px 16px;font-family:var(--fh);font-weight:800;font-size:18px}
+.story summary::-webkit-details-marker{display:none}
+.story summary .sn{font-family:var(--fm);font-size:12px;background:var(--ink);color:var(--paper);border-radius:6px;padding:3px 7px;flex:none}
+.story summary .lc{margin-left:auto;font-family:var(--fm);font-size:12px;color:var(--muted);font-weight:500;flex:none}
+.story summary::after{content:"+";font-family:var(--fm);font-size:18px;margin-left:6px}
+.story details[open] summary::after{content:"\2212"}
+.story ol{list-style:none;margin:0;padding:0 16px 14px}
+.story li{display:grid;grid-template-columns:42px 1fr;gap:8px;padding:5px 0;border-top:1px dashed #e4dccb;font-size:16px;line-height:1.55}
+.story li span{font-family:var(--fm);font-size:12px;color:var(--muted);padding-top:3px}
+.storybar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.fb .ref{display:block;margin-top:6px;font-size:13px;opacity:.85}
 .g3{display:grid;grid-template-columns:1.15fr 1fr .85fr;gap:16px;align-items:start}
 .kv{width:100%;border-collapse:collapse;font-size:15px}
 .kv td{padding:8px 0;border-bottom:1px dashed #d4cfc2;vertical-align:top}
@@ -255,7 +269,7 @@ h1,h2,h3,h4{font-family:var(--fh);letter-spacing:-.03em;line-height:1.05;font-we
 "use strict";
 // Careers come from TastED's career library (name, stream, early-career salary in LPA, route).
 const CAREERS = [{"s":"ca-chartered-accountant","n":"CA (Chartered Accountant)","t":"Commerce","y":9,"r":"Class 12 → CA Foundation → Inter → 2-yr articleship → CA Final (ICAI). ≈ 4.5-5 yrs.","l":"The person a business trusts with its numbers."},{"s":"cs-company-secretary","n":"CS (Company Secretary)","t":"Commerce","y":6.5,"r":"Class 12 → CSEET → Executive → Professional + training (ICSI). ≈ 3-4 yrs. CS + LLB commands a premium.","l":"Keeps a company on the right side of company law."},{"s":"investment-banking","n":"Investment Banking","t":"Commerce","y":16,"r":"Top-tier MBA (IIM/ISB) or CA/CFA → analyst role. Lateral entry via equity research or Big 4 deals.","l":"Helps companies raise money and buy each other."},{"s":"financial-analyst","n":"Financial Analyst","t":"Commerce","y":8,"r":"3 (Bachelor's) to 5 years (with CFA).","l":"Turns a company's numbers into a forecast people act on."},{"s":"marketing","n":"Marketing","t":"Commerce","y":4.5,"r":"3 (Bachelor's) to 5 years (MBA).","l":"Gets the right people to notice and want a product."},{"s":"business-management","n":"Business Management","t":"Commerce","y":5.5,"r":"2 years (MBA) after graduation.","l":"Makes teams, money and plans work together."},{"s":"economics","n":"Economics","t":"Commerce","y":5.5,"r":"3 (Bachelor's) to 5 years (Master's).","l":"Explains why prices, jobs and growth move the way they do."},{"s":"taxation-expert","n":"Taxation Expert","t":"Commerce","y":4.5,"r":"3 (LL.B/B.Com) to 5 years (CA).","l":"Knows the tax rules well enough to save clients from mistakes."},{"s":"manda-advisory-mergers-and-acquisitions","n":"M&A Advisory (Mergers & Acquisitions)","t":"Commerce","y":12,"r":"5 years (MBA, CA, or Corporate Law).","l":"Works on the deals where one company buys another."},{"s":"certified-management-accountant-cma","n":"Certified Management Accountant (CMA)","t":"Commerce","y":8.25,"r":"CMA India: Foundation → Inter → Final + practical training (ICMAI). ≈ 3-4 yrs.","l":"Finds out what things really cost, and how to cut it."},{"s":"portfolio-manager","n":"Portfolio Manager","t":"Commerce","y":8,"r":"5 to 7 years (Usually requires CFA).","l":"Decides where a large pool of money gets invested."},{"s":"equity-research","n":"Equity Research","t":"Commerce","y":7.75,"r":"3 to 5 years (CFA highly preferred).","l":"Studies companies deeply and says what a share is worth."},{"s":"e-commerce-manager","n":"E-commerce Manager","t":"Commerce","y":6,"r":"3 (Bachelor's) to 5 years (MBA).","l":"Runs an online store so more visitors become buyers."},{"s":"corporate-lawyer","n":"Corporate Lawyer","t":"Commerce","y":8.25,"r":"3 to 5 years (LL.B / integrated BA-LL.B).","l":"Writes and checks the contracts businesses run on."},{"s":"digital-commerce-specialist","n":"Digital Commerce Specialist","t":"Commerce","y":5.25,"r":"3 years (Bachelor's in IT/Marketing).","l":"Makes a brand sell well on Amazon, Flipkart and its own site."},{"s":"auditor","n":"Auditor","t":"Commerce","y":9.25,"r":"3 (B.Com) to 5 years (CA/ACCA).","l":"Checks that a company's accounts tell the truth."},{"s":"risk-manager-frm","n":"Risk Manager / FRM","t":"Commerce","y":6.75,"r":"1 to 2 years for FRM certification.","l":"Spots what could go wrong with money before it does."},{"s":"actuary","n":"Actuary","t":"Commerce","y":18,"r":"ACET entrance → IAI exams (or IFOA/SOA) while working. 4-7 yrs, salary steps up with each exam cleared.","l":"Uses probability to price insurance and pensions."},{"s":"market-researcher","n":"Market Researcher","t":"Commerce","y":8.25,"r":"3 (Bachelor's) to 5 years (Master's in Stats/MBA).","l":"Finds out what customers actually want."},{"s":"asset-management","n":"Asset Management","t":"Commerce","y":11,"r":"5 years (MBA Finance / CFA).","l":"Manages mutual funds and big investment pools."},{"s":"banking-corporate-commercial","n":"Banking (Corporate/Commercial)","t":"Commerce","y":7,"r":"3 (Bachelor's) to 5 years (MBA).","l":"Decides which businesses get loans, and on what terms."},{"s":"fintech-specialist","n":"FinTech Specialist","t":"Commerce","y":7.5,"r":"4 (B.Tech) to 6 years (Tech + Finance combo).","l":"Builds the apps that move money, like UPI and lending apps."},{"s":"policy-analyst","n":"Policy Analyst","t":"Commerce","y":5.5,"r":"5 years (Master's in Public Policy/Economics).","l":"Studies laws and government schemes and what they really do."},{"s":"scientific-research","n":"Scientific Research","t":"Science","y":8.75,"r":"BSc/MSc → CSIR-UGC NET / GATE / JEST → PhD (IISC, IISER, IIT, CSIR labs) → scientist or postdoc. 8-10 yrs.","l":"Asks questions nobody has answered yet, and tests them."},{"s":"data-science","n":"Data Science","t":"Science","y":12,"r":"B.Tech/BSc (Stats, Maths, CS) via JEE/CUET → optional M.Tech/MBA Analytics. Portfolio and Python/SQL matter more than the degree.","l":"Finds patterns in data and builds models that predict."},{"s":"biotech-biotechnology","n":"Biotech (Biotechnology)","t":"Science","y":6,"r":"Class 12 PCB/PCM → B.Tech/BSc Biotech (JEE/CUET/state CETs) → MSc/PhD via GAT-B/ CSIR NET for research roles.","l":"Uses living cells to make medicines, vaccines and more."},{"s":"architecture","n":"Architecture","t":"Science","y":6,"r":"Class 12 (with Maths) → NATA / JEE Paper 2 → 5-yr B.Arch → Council of Architecture registration.","l":"Designs the buildings and spaces people live in."},{"s":"aviation-commercial-pilot","n":"Aviation (Commercial Pilot)","t":"Science","y":22,"r":"Class 12 with Physics & Maths → DGCA Class 1 medical → CPL (flying school/IGRUA/ cadet programme) → airline type rating. 2-3 yrs.","l":"Flies passengers safely from city to city."},{"s":"pharmacy","n":"Pharmacy","t":"Science","y":7.5,"r":"Class 12 PCB/PCM → B.Pharm (state CETS/ NEET not required) → GPAT → M.Pharm/NIPER. Pharmacist registration (PCI).","l":"Makes sure medicines are right, safe and used properly."},{"s":"zoologist-and-wildlife-biologist","n":"Zoologist & Wildlife Biologist","t":"Science","y":4,"r":"Class 12 PCB → BSc Zoology/Life Sci → MSc Wildlife Science (WII entrance) or IFS via UPSC. 5+ yrs.","l":"Studies animals in the wild to protect them."},{"s":"astronaut","n":"Astronaut","t":"Science","y":30,"r":"Today: IAF fighter/test pilot (NDA/AFCAT/CDSE) → IAM Bengaluru selection → ISRO training. Future civilian route: STEM degree + selection by ISRO's astronaut board.","l":"Trains for years to work in space."},{"s":"robotics-engineer","n":"Robotics Engineer","t":"Science","y":10,"r":"JEE → B.Tech (Mech/ECE/CSE/Robotics) → optional M.Tech (IIT/IISc). GATE for PSU/DRDO.","l":"Designs machines that sense, think and move."},{"s":"biomedical-engineer","n":"Biomedical Engineer","t":"Science","y":11,"r":"Class 12 PCM → JEE/state CETS → B.Tech Biomedical → M.Tech (GATE) for R&D. Employers: Siemens, GE, Philips, Medtronic.","l":"Builds devices that help doctors diagnose and heal."},{"s":"nuclear-engineer","n":"Nuclear Engineer","t":"Science","y":14,"r":"B.Tech + high GATE score or BARC OCES exam → 1-yr training school → Scientific Officer (Group A, DAE). NPCIL via GATE too.","l":"Runs and designs nuclear power safely."},{"s":"geneticist","n":"Geneticist","t":"Science","y":5.5,"r":"BSc/B.Tech Biotech/Life Sci → MSc Genetics → PhD (CSIR NET/GATE). Clinical: MBBS (NEET) → MD Medical Genetics.","l":"Reads DNA to understand diseases and traits."},{"s":"ecologist","n":"Ecologist","t":"Science","y":5,"r":"BSc Botany/Zoology/Env Sci → MSc Ecology/Environmental Science → NET/PhD for research; UPSC IFS for forest service.","l":"Studies how plants, animals and places fit together."},{"s":"astronomer","n":"Astronomer","t":"Science","y":8,"r":"BSc/MSc Physics → JEST / NET / INAT → PhD at IIA, IUCAA, TIFR, IISc → postdoc → faculty/scientist. 8-10 yrs.","l":"Studies stars, galaxies and the universe."},{"s":"biochemist","n":"Biochemist","t":"Science","y":8,"r":"BSc Biochemistry/Chemistry → MSc → PhD (NET/GATE) for research; pharma QC/clinical research roles at MSc level.","l":"Studies the chemistry happening inside living things."},{"s":"environmental-scientist","n":"Environmental Scientist","t":"Science","y":6.5,"r":"BSc/B.Tech Environmental Science → MSc → NET/GATE; roles in CPCB/SPCB, NEERI, EIA consultancies, ESG teams.","l":"Measures pollution and helps fix it."},{"s":"aerospace-engineer","n":"Aerospace Engineer","t":"Science","y":18,"r":"Class 12 PCM → JEE → B.Tech Aerospace/Mechanical → GATE → ISRO ICRB / DRDO / HAL, or private (Boeing, Airbus, Tata Advanced).","l":"Designs aircraft, rockets and satellites."},{"s":"quantum-computing-researcher","n":"Quantum Computing Researcher","t":"Science","y":25,"r":"BSc/B.Tech Physics/CS → MSc/M.Tech → PhD (IISC, IISER, IITS, TIFR) → NQM hubs or global labs. 7-9 yrs.","l":"Builds computers that use the rules of quantum physics."},{"s":"meteorologist","n":"Meteorologist","t":"Science","y":11,"r":"BSc/MSc Physics/Maths/Atmospheric Sci or B.Tech → UPSC Scientist-B exam (IMD; 46 posts in 2026) → IMD.","l":"Predicts the weather people plan their lives around."},{"s":"volcanologist","n":"Volcanologist","t":"Science","y":5.5,"r":"BSc/MSc Geology/Geophysics → UPSC Combined Geo-Scientist exam or CSIR NET/PhD (NGRI, WIHG, NCS, GSI).","l":"Studies volcanoes and earth movements."},{"s":"cyber-security-expert","n":"Cyber Security Expert","t":"Science","y":16.5,"r":"B.Tech CS/IT or BCA/BSC (JEE/CUET) → CEH/CISSP/OSCP certifications. Govt: CERT-In, NTRO, DRDO via GATE/ exams.","l":"Protects systems from hackers, by thinking like one."},{"s":"oceanographer","n":"Oceanographer","t":"Science","y":4.5,"r":"BSc → MSc Marine Science/Physical Oceanography/Geology → CSIR NET/GATE → PhD → scientist at NIO, INCOIS, NCPOR.","l":"Studies the ocean: currents, life and climate."},{"s":"graphic-designer","n":"Graphic Designer","t":"Arts","y":3.75,"r":"Class 12 (any stream) → B.Des via NID DAT / UCEED / NIFT, or BFA / diploma. Portfolio matters more than the degree. 3-4 yrs.","l":"Turns ideas into posters, logos and visuals people remember."},{"s":"ui-ux-designer","n":"UI/UX Designer","t":"Arts","y":3.75,"r":"B.Des (UCEED / NID DAT) or any degree + UX course → M.Des via CEED (optional). Portfolio of real app redesigns. 3-5 yrs.","l":"Makes apps easy and pleasant to use."},{"s":"fashion-designer","n":"Fashion Designer","t":"Arts","y":5,"r":"Class 12 → B.Des Fashion via NIFT / NID / private design schools. Internships with labels. 4 yrs.","l":"Designs the clothes people will wear next season."},{"s":"interior-designer","n":"Interior Designer","t":"Arts","y":4.5,"r":"Class 12 → B.Des / B.Sc Interior Design (NID, CEPT, private colleges) or diploma. 3-4 yrs.","l":"Plans how a room looks, feels and works."},{"s":"animator-vfx-artist","n":"Animator / VFX Artist","t":"Arts","y":4.5,"r":"Class 12 → B.Des Animation (NID) / B.Sc Animation / diploma (e.g. Whistling Woods). Showreel decides hiring. 3-4 yrs.","l":"Brings characters and impossible scenes to life."},{"s":"filmmaker-director","n":"Filmmaker / Director","t":"Arts","y":6,"r":"Class 12 → BA Film / Mass Media, or FTII / SRFTI (entrance JET). Most start as assistant directors. 3-5 yrs.","l":"Turns a script into a film you can feel."},{"s":"journalist","n":"Journalist","t":"Arts","y":4.25,"r":"Class 12 → BA Journalism / Mass Comm (CUET) → PG diploma at IIMC / ACJ (optional). 3-4 yrs.","l":"Finds out what's really happening and tells everyone."},{"s":"content-writer-copywriter","n":"Content Writer / Copywriter","t":"Arts","y":3,"r":"Any degree (BA English / Mass Comm helps) → portfolio of articles, ads or scripts. 3 yrs.","l":"Writes the words that make people click, buy and remember."},{"s":"psychologist","n":"Psychologist","t":"Arts","y":8,"r":"BA/BSc Psychology (CUET) → MA/MSc → RCI-recognised professional course for clinical practice. 5-7 yrs.","l":"Helps people understand their minds and feel better."},{"s":"civil-services-ias-ips-ifs","n":"Civil Services (IAS/IPS/IFS)","t":"Arts","y":14,"r":"Any graduate degree → UPSC Civil Services Exam (Prelims, Mains, Interview) → LBSNAA training. Often 2-4 attempts.","l":"Runs a district, a police force or India's diplomacy."},{"s":"litigation-lawyer","n":"Litigation Lawyer","t":"Arts","y":8,"r":"Class 12 → 5-yr integrated BA LL.B via CLAT / AILET / LSAT India → AIBE → practice in courts. 5 yrs.","l":"Argues a client's case in court."},{"s":"teacher-professor","n":"Teacher / Professor","t":"Arts","y":12.5,"r":"School: graduation + B.Ed + CTET/TET. College: Masters + UGC NET (PhD for top posts). 4-8 yrs.","l":"Shapes how the next generation thinks."},{"s":"social-worker","n":"Social Worker","t":"Arts","y":3.5,"r":"BSW (CUET) → MSW (TISS and others). Work with NGOs, CSR teams, hospitals or government. 5 yrs.","l":"Helps communities get the support they need."},{"s":"historian-archaeologist","n":"Historian / Archaeologist","t":"Arts","y":5.5,"r":"BA History (CUET) → MA History / Archaeology → UGC NET / PhD; ASI exams for archaeology roles. 5-8 yrs.","l":"Uncovers the past and explains what it means."},{"s":"translator-linguist","n":"Translator / Linguist","t":"Arts","y":3,"r":"BA in a foreign language (JNU, DU, EFLU via CUET) → MA / certificates such as JLPT, DELF or Goethe. 3-5 yrs.","l":"Connects people who don't speak the same language."},{"s":"public-relations-specialist","n":"Public Relations Specialist","t":"Arts","y":5.5,"r":"BA Mass Comm / Journalism / English → PG in PR & Advertising (IIMC, MICA). 3-5 yrs.","l":"Shapes how the public sees a brand or a person."},{"s":"event-manager","n":"Event Manager","t":"Arts","y":4.75,"r":"Any degree → BBA / diploma in Event Management (e.g. NIEM). Learn on the job at agencies. 3 yrs.","l":"Makes big events run smoothly behind the scenes."},{"s":"hotel-management-hospitality","n":"Hotel Management / Hospitality","t":"Arts","y":6,"r":"Class 12 → BSc Hospitality via NCHM JEE (IHMs) or private colleges → management trainee programmes. 3-4 yrs.","l":"Makes every guest feel welcome."},{"s":"musician-music-producer","n":"Musician / Music Producer","t":"Arts","y":4,"r":"Training from childhood (Trinity / Gandharva grades) → BA/BPA Music or sound-engineering courses. Build an audience online.","l":"Creates music people play on repeat."},{"s":"photographer","n":"Photographer","t":"Arts","y":3.75,"r":"Any degree, or a diploma in photography (e.g. Light & Life Academy) → assist a pro → build a portfolio. 1-3 yrs.","l":"Captures moments and products so they look their best."},{"s":"game-designer","n":"Game Designer","t":"Arts","y":5.5,"r":"B.Des Game Design (NID, private design schools) or any degree + game projects on itch.io. 3-4 yrs.","l":"Designs the rules and levels that make games fun."},{"s":"urban-planner","n":"Urban Planner","t":"Arts","y":5.25,"r":"B.Plan (JEE Main Paper 2), or BA Geography / Economics → M.Plan (SPA, CEPT). 5-6 yrs.","l":"Plans how cities grow: roads, homes, parks and transport."},{"s":"doctor-mbbs-physician","n":"Doctor (MBBS / Physician)","t":"Science","y":15.5,"r":"Class 12 PCB → NEET → MBBS, 5.5 yrs including internship → MD/MS, about 3 more yrs","l":"Diagnoses illnesses and treats patients."},{"s":"registered-nurse","n":"Registered Nurse","t":"Science","y":4.5,"r":"Class 12 → nursing qualification, 3-4 yrs (B.Sc Nursing is 4 yrs) → registered nurse","l":"Cares for patients and keeps their recovery on track."},{"s":"performance-marketing-specialist","n":"Performance Marketing Specialist","t":"Commerce","y":8.25,"r":"Class 12 → relevant bachelor's degree, 3-4 yrs → digital marketing certifications and practical campaign experience","l":"Turns ad spend into measurable sales and leads."},{"s":"social-media-manager","n":"Social Media Manager","t":"Commerce","y":3.5,"r":"Class 12 → relevant bachelor's degree, 3-4 yrs → practical experience, a content portfolio and marketing certifications","l":"Runs a brand's online presence and community."},{"s":"seo-specialist-search-engine-optimisation","n":"SEO Specialist (Search Engine Optimisation)","t":"Commerce","y":3.25,"r":"Class 12 → relevant bachelor's degree, 3-4 yrs, or specialist certifications → practical SEO experience","l":"Helps websites get found on search engines."}];
-const HOURS_TO_SECTION = ["brief", "files", "analysis", "decision", "deliver"];
+const HOURS_TO_SECTION = ["case", "files", "analysis", "decision", "deliver"];
 const TOTAL_SEC = 5 * 3600;
 const ICON = {
   doc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>',
@@ -273,12 +287,12 @@ const store = {
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode: keep going in memory */ } },
   del(k) { try { localStorage.removeItem(k); } catch (e) { } }
 };
-const RESULTS_KEY = "tasted.sims.v1";
+const RESULTS_KEY = "tasted.sims.v2";
 function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove("show"), 2600); }
 
 let sim = null, st = null, tick = null, uploadURL = null;
-const blank = () => ({ hours: [false, false, false, false, false], picks: [], answers: [null, null, null], move: null, memo: ["", "", "", ""], upload: null, timer: { left: TOTAL_SEC, since: null }, submitted: false, score: null });
-const key = slug => "tasted.sim.v1." + slug;
+const blank = () => ({ hours: [false, false, false, false, false], picks: [], answers: [null, null, null, null, null], move: null, memo: ["", "", "", ""], upload: null, timer: { left: TOTAL_SEC, since: null }, submitted: false, score: null });
+const key = slug => "tasted.sim.v2." + slug;
 const save = () => { if (sim) store.set(key(sim.slug), st); };
 
 // ---------------- routing ----------------
@@ -303,7 +317,7 @@ function renderPicker() {
   document.title = "5-hour career simulations · TastED";
   $("#app").innerHTML = `<div class="wrap"><div class="ph"><span class="tag">5-hour simulations</span>
     <h1>Do the job for a day.<br>Before you choose it.</h1>
-    <p>Pick any of ${CAREERS.length} careers. You play a junior professional, solve one real case and hand in the work. You get a score out of 100 and see how a senior would have done it.</p>
+    <p>Pick any of ${CAREERS.length} careers. Each case is based on a real event from that career, retold as a 100+ line case you solve as a junior professional. Read it, study six files, answer five questions, make the call and hand in your work. You get a score out of 100 and see how a senior would have done it.</p>
     <div class="how">${[["Hour 1", "Read the case"], ["Hour 2", "Dig into 6 files"], ["Hour 3", "Do the analysis"], ["Hour 4", "Make the call"], ["Hour 5", "Hand in your work"]].map(h => `<div><b>${h[0]}</b>${h[1]}</div>`).join("")}</div></div>
     <div class="pbar"><input class="search" id="pq" type="search" placeholder="Search careers…" aria-label="Search careers" value="${esc(pf.q)}">
       <div style="display:flex;gap:8px;flex-wrap:wrap" role="group" aria-label="Stream">${["All", "Science", "Commerce", "Arts"].map(s => `<button class="chip ${pf.s === s ? "on" : ""}" data-stream="${s}" aria-pressed="${pf.s === s}">${s}</button>`).join("")}</div></div>
@@ -340,6 +354,7 @@ async function loadSim(c) {
   }
   st = Object.assign(blank(), store.get(key(c.s), {}));
   if (!Array.isArray(st.memo) || st.memo.length !== 4) st.memo = ["", "", "", ""];
+  if (!Array.isArray(st.answers) || st.answers.length !== sim.checks.length) st.answers = sim.checks.map(() => null);
   if (uploadURL) { URL.revokeObjectURL(uploadURL); uploadURL = null; }
   renderSim();
 }
@@ -363,6 +378,7 @@ function renderSim() {
         <p class="you">You are ${/^[aeiou]/i.test(d.role) ? "an" : "a"} <b>${esc(d.role)}</b> at ${esc(d.org)}, ${esc(d.city)}.</p>
         <h2>${esc(d.title)}</h2>
         <p class="txt">${esc(d.case)}</p>
+        ${d.inspired ? `<div class="inspired">${esc(d.inspired)}</div>` : ""}
         <div class="deliver">${ICON.flag}<div><small>What you hand in at hour 5</small>${esc(d.deliver)}</div></div>
       </div>
       <aside class="card clock" aria-label="Simulation clock">
@@ -383,7 +399,13 @@ function renderSim() {
         <label class="tick"><input type="checkbox" data-hourtick="${i}" ${st.hours[i] ? "checked" : ""}> Done</label></div></div>`).join("")}</div>
   </section>
 
-  <section class="sec" id="brief"><div class="hd"><div><h2><span class="n">01</span>The brief</h2><p>The numbers that matter, the words you'll need, and the job itself.</p></div></div>
+  <section class="sec" id="case"><div class="hd"><div><h2><span class="n">01</span>The case</h2><p>Read every section. Questions point you to a section and a file, so keep notes as you go.</p></div></div>
+    <div class="storybar"><span class="tag">${d.story.reduce((a, x) => a + x.lines.length, 0)} lines · ${d.story.length} sections</span><button class="btn sm white" id="togStory">Close all sections</button></div>
+    <div class="story">${d.story.map((x, i) => `<details open><summary><span class="sn">Section ${i + 1}</span>${esc(x.h)}<span class="lc">${x.lines.length} lines</span></summary>
+      <ol>${x.lines.map((l, j) => `<li><span>${i + 1}.${j + 1}</span>${esc(l)}</li>`).join("")}</ol></details>`).join("")}</div>
+  </section>
+
+  <section class="sec" id="brief"><div class="hd"><div><h2><span class="n">02</span>The brief</h2><p>The numbers that matter, the words you'll need, and the job itself.</p></div></div>
     <div class="g3">
       <div class="panel"><h3>Key facts</h3><table class="kv">${d.facts.map(f => `<tr><td>${esc(f[0])}</td><td>${esc(f[1])}</td></tr>`).join("")}</table></div>
       <div class="panel"><h3>Words you'll need</h3><dl class="terms">${d.terms.map(t => `<dt>${esc(t[0])}</dt><dd>${esc(t[1])}</dd>`).join("")}</dl></div>
@@ -394,20 +416,20 @@ function renderSim() {
     </div>
   </section>
 
-  <section class="sec" id="files"><div class="hd"><div><h2><span class="n">02</span>Case files</h2><p>Six files are on your desk. Read all of them, then mark the <b>2 that decide the case</b>.</p></div></div>
+  <section class="sec" id="files"><div class="hd"><div><h2><span class="n">03</span>Case files</h2><p>Six files are on your desk. Read all of them, then mark the <b>2 that decide the case</b>.</p></div></div>
     <div class="fbar"><span class="count" id="pickCount"></span><span class="muted" style="font-size:14px">Not every file helps. One could get you into trouble.</span></div>
     <div class="fgrid" id="fgrid"></div>
   </section>
 
-  <section class="sec" id="analysis"><div class="hd"><div><h2><span class="n">03</span>Analysis</h2><p>Three questions a senior would ask you. Your first answer counts.</p></div></div>
+  <section class="sec" id="analysis"><div class="hd"><div><h2><span class="n">04</span>Analysis</h2><p>Five questions a senior would ask you. Your first answer counts.</p></div></div>
     <div class="qs" id="qs"></div>
   </section>
 
-  <section class="sec" id="decision"><div class="hd"><div><h2><span class="n">04</span>Your call</h2><p>Pick the one move you'll recommend. You can change it until you submit.</p></div></div>
+  <section class="sec" id="decision"><div class="hd"><div><h2><span class="n">05</span>Your call</h2><p>Pick the one move you'll recommend. You can change it until you submit.</p></div></div>
     <div class="moves" id="moves"></div>
   </section>
 
-  <section class="sec" id="deliver"><div class="hd"><div><h2><span class="n">05</span>Hand in your work</h2><p>${esc(d.deliver)} Write each part in your own words and use the numbers from the files.</p></div>
+  <section class="sec" id="deliver"><div class="hd"><div><h2><span class="n">06</span>Hand in your work</h2><p>${esc(d.deliver)} Write each part in your own words and use the numbers from the files.</p></div>
       <button class="btn sm white" id="copyNote">Copy my note</button></div>
     <div class="memo">${d.memo.map((m, i) => `<label><span class="lh">${esc(m)}<span id="wc${i}">0 words</span></span>
       <textarea data-memo="${i}" placeholder="Aim for 20–80 words.">${esc(st.memo[i])}</textarea></label>`).join("")}</div>
@@ -434,6 +456,7 @@ function renderSim() {
   };
   $("#creset").onclick = () => { st.timer = { left: TOTAL_SEC, since: null }; stopTick(); save(); updateClock(); };
   $("#submit").onclick = submit;
+  $("#togStory").onclick = () => { const ds = $$(".story details"), anyOpen = ds.some(x => x.open); ds.forEach(x => x.open = !anyOpen); $("#togStory").textContent = anyOpen ? "Open all sections" : "Close all sections"; };
   $("#copyNote").onclick = copyNote;
 }
 
@@ -466,7 +489,7 @@ function renderQs() {
         let cls = ""; if (answered) cls = j === q.a ? "right" : j === ans ? "wrong" : "";
         return `<button class="opt ${cls}" data-q="${i}" data-o="${j}" ${answered ? "disabled" : ""}>${esc(o)}</button>`;
       }).join("")}</div>
-      ${answered ? `<div class="fb ${ans === q.a ? "ok" : "no"}"><b>${ans === q.a ? "Correct." : "Not quite."}</b>${esc(q.why)}</div>` : ""}</div>`;
+      ${answered ? `<div class="fb ${ans === q.a ? "ok" : "no"}"><b>${ans === q.a ? "Correct." : "Not quite."}</b>${esc(q.why)}${q.ref ? `<span class="ref">Where to find it: ${esc(q.ref)}</span>` : ""}</div>` : ""}</div>`;
   }).join("");
   $$("[data-q]").forEach(b => b.addEventListener("click", () => {
     const i = +b.dataset.q; if (st.answers[i] !== null && st.answers[i] !== undefined) return;
@@ -507,7 +530,7 @@ function readiness() {
   const memoWords = st.memo.reduce((a, m) => a + words(m), 0);
   return [
     ["2 deciding files marked", st.picks.length === 2],
-    ["3 questions answered", st.answers.every(a => a !== null && a !== undefined)],
+    [sim.checks.length + " questions answered", st.answers.every(a => a !== null && a !== undefined)],
     ["Move chosen", st.move !== null && st.move !== undefined],
     ["Note written (40+ words)", memoWords >= 40]
   ];
@@ -540,7 +563,7 @@ function stopTick() { if (tick) clearInterval(tick); tick = null; }
 function score() {
   const d = sim;
   const evidence = st.picks.filter(i => d.files[i] && d.files[i].kind === "key").length * 10;
-  const analysis = st.answers.filter((a, i) => a === d.checks[i].a).length * 10;
+  const analysis = Math.round(st.answers.filter((a, i) => d.checks[i] && a === d.checks[i].a).length * 30 / d.checks.length);
   const decision = d.moves[st.move] ? d.moves[st.move].s : 0;
   // Deliverable: 3 points per section with 20+ words, 4 for citing a number from the deciding files or key facts, 4 for rough work.
   const sections = st.memo.filter(m => words(m) >= 20).length * 3;
@@ -576,7 +599,7 @@ function renderResult(scroll) {
       <p class="muted" style="font-size:14px;margin-top:6px">Scroll up: every file and move now shows what it was and why.</p></div></div>
     <div class="parts">
       <div class="part"><small>Evidence</small><b>${s.evidence}/20</b><p>${s.evidence / 10} of 2 deciding files found</p></div>
-      <div class="part"><small>Analysis</small><b>${s.analysis}/30</b><p>${s.analysis / 10} of 3 questions right</p></div>
+      <div class="part"><small>Analysis</small><b>${s.analysis}/30</b><p>${st.answers.filter((a, i) => sim.checks[i] && a === sim.checks[i].a).length} of ${sim.checks.length} questions right</p></div>
       <div class="part"><small>Your call</small><b>${s.decision}/30</b><p>${s.decision === 30 ? "The best move" : s.decision === 10 ? "Defensible, not the best" : "This move would backfire"}</p></div>
       <div class="part"><small>Your work</small><b>${s.deliver}/20</b><p>${s.sections} of 4 parts complete${s.cites ? ", cites the numbers" : ", no numbers cited"}${s.rough ? ", rough work" : ""}</p></div>
     </div>
@@ -584,7 +607,7 @@ function renderResult(scroll) {
     <div class="ractions"><a class="btn" href="https://tasted-tawny.vercel.app/#career-${esc(c.s)}">Back to ${esc(c.n)}</a>
       <a class="btn white" href="sim" data-go="">Try another career</a>
       <button class="btn paper" id="again">Start this case again</button></div>
-    <p class="muted" style="font-size:13px;margin-top:14px">Scored automatically on this device. The case, people and companies are made up for practice; the rules and methods are real.</p>
+    <p class="muted" style="font-size:13px;margin-top:14px">Scored automatically on this device. The case is based on a real event; the people, companies and numbers are made up for practice, and the rules and methods are real.</p>
    </div></section>`;
   $("#again").onclick = () => {
     if (!confirm("Start this case again? Your answers and note will be cleared.")) return;
@@ -600,7 +623,7 @@ async function copyNote() {
   catch (e) { toast("Copy didn't work here. Select the text and copy it instead."); }
 }
 
-function footer() { return `<footer class="foot"><div class="wrap">TastED · Taste before you choose. Cases are made up for practice; salaries are TastED's early-career benchmarks and vary by city, employer and skills.</div></footer>`; }
+function footer() { return `<footer class="foot"><div class="wrap">TastED · Taste before you choose. Cases are based on real events, with made-up names and numbers; salaries are TastED's early-career benchmarks and vary by city, employer and skills.</div></footer>`; }
 
 document.addEventListener("visibilitychange", () => { if (!document.hidden && sim && st && st.timer.since) updateClock(); });
 route();
