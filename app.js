@@ -535,13 +535,14 @@ async function comparePage(params) {
   const draw = () => {
     const list = sel.map(s => cs.find(c => c.s === s)).filter(Boolean);
     const maxSal = Math.max(...list.map(c => c.sal)), minYr = Math.min(...list.map(c => c.yr)), minDl = Math.min(...list.map(c => c.dl));
+    const uniq = k => new Set(list.map(c => c[k])).size > 1;
     $("#cmp").innerHTML = [0, 1, 2].map(i => {
       const c = list[i];
       return `<div class="tile cmp-card"><select class="sel" data-i="${i}">${opts(c ? c.s : "")}</select>
         ${c ? `<div style="margin-top:20px"><div class="row" style="gap:10px"><span class="ccard" style="padding:0;border:0;box-shadow:none;background:none"><span class="ic">${ic(cIcon(c))}</span></span><span class="pill w">${esc(c.st)}</span></div><h3 style="margin-top:14px">${esc(short(c.n))}</h3><p style="font-size:14px;color:var(--ink2)">${esc(c.ln)}</p>
-        <div class="cmp-row"><div class="between"><span>Starting pay ${c.sal === maxSal && list.length > 1 ? '<span class="win-badge">Highest</span>' : ""}</span><b>${lpa(c.sal)}</b></div><div class="bar dk"><b style="width:${Math.min(100, c.sal / 30 * 100)}%"></b></div></div>
-        <div class="cmp-row"><div class="between"><span>Years to study ${c.yr === minYr && list.length > 1 ? '<span class="win-badge">Quickest</span>' : ""}</span><b>~${c.yr} yrs</b></div><div class="bar"><b style="width:${Math.min(100, c.yr / 10 * 100)}%"></b></div></div>
-        <div class="cmp-row"><div class="between"><span>Difficulty ${c.dl === minDl && list.length > 1 ? '<span class="win-badge">Easiest</span>' : ""}</span><b>${DIFF_TXT[c.dl]}</b></div><div class="bar"><b style="width:${c.dl * 20}%;background:var(--gold)"></b></div></div>
+        <div class="cmp-row"><div class="between"><span>Starting pay ${c.sal === maxSal && uniq("sal") ? '<span class="win-badge">Highest</span>' : ""}</span><b>${lpa(c.sal)}</b></div><div class="bar dk"><b style="width:${Math.min(100, c.sal / 30 * 100)}%"></b></div></div>
+        <div class="cmp-row"><div class="between"><span>Years to study ${c.yr === minYr && uniq("yr") ? '<span class="win-badge">Quickest</span>' : ""}</span><b>~${c.yr} yrs</b></div><div class="bar"><b style="width:${Math.min(100, c.yr / 10 * 100)}%"></b></div></div>
+        <div class="cmp-row"><div class="between"><span>Difficulty ${c.dl === minDl && uniq("dl") ? '<span class="win-badge">Easiest</span>' : ""}</span><b>${DIFF_TXT[c.dl]}</b></div><div class="bar"><b style="width:${c.dl * 20}%;background:var(--gold)"></b></div></div>
         <div class="cmp-row"><div class="kv">Route</div><p style="font-size:13.5px;color:var(--ink2)">${esc(c.rt)}</p></div>
         <div class="cmp-row"><div class="kv">Demand</div><p style="font-size:13.5px;color:var(--ink2)">${esc(c.dm)}</p></div>
         <div class="row" style="gap:8px;margin-top:20px;flex-wrap:wrap"><a class="btn sm pri" href="#/career/${c.s}">Details</a><a class="btn sm sec" href="/sim.html?c=${c.s}">Try the job</a></div></div>`
