@@ -107,7 +107,7 @@ const routeSteps = r => r.split(/→|->/).map(s => s.trim()).filter(Boolean);
 let toastT;
 function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 2600); }
 function reveal() {
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .05, rootMargin: "0px 0px -40px 0px" });
   $$(".reveal").forEach(el => io.observe(el));
 }
 const careerCard = c => `<a class="ccard" href="#/career/${c.s}">
@@ -141,6 +141,7 @@ async function home() {
       <span class="chip" style="right:4%;top:44%;animation-delay:-3s"><i style="background:var(--deep)"></i>B.Com · CA</span>
       <span class="chip" style="left:10%;top:68%;animation-delay:-1.5s"><i style="background:var(--green)"></i>Law</span>
       <span class="chip" style="right:8%;top:64%;animation-delay:-2.5s"><i></i>Data science</span>
+      <span class="ground"></span>
       <img class="mascot" src="/assets/mascot.png" alt="Prepado elephant in a graduation cap">
     </div>
     <div class="tile stat"><div class="n">72</div><div class="l">Careers, each with pay, years and a day in the life</div></div>
@@ -301,7 +302,7 @@ async function home() {
         <div class="tag">${ic("users")}Students with a PrepCV → companies hiring</div>
         <div style="display:grid;grid-template-columns:1fr 60px 1fr;align-items:center;margin-top:18px" class="match-grid">
           <div>${[["mega", "Runs campaigns"], ["box", "Plans shipments"], ["users", "Leads people"]].map(x => `<div class="ui row" style="gap:10px;padding:12px">${ic(x[0]).replace("<svg", '<svg width="18" height="18" style="color:var(--deep)"')}<b style="font-size:13px">${x[1]}</b></div>`).join("")}</div>
-          <svg viewBox="0 0 60 200" style="width:100%;height:200px" fill="none" stroke="#2C8D93" stroke-width="1.6"><path d="M0 34 C30 34 30 166 60 166"/><path d="M0 100 C30 100 30 34 60 34" /><path d="M0 166 C30 166 30 100 60 100"/></svg>
+          <svg viewBox="0 0 60 194" style="width:100%;height:194px" fill="none" stroke="#2C8D93" stroke-width="1.6"><path d="M0 29 C30 29 30 165 60 165"/><path d="M0 97 C30 97 30 29 60 29"/><path d="M0 165 C30 165 30 97 60 97"/></svg>
           <div>${[["HR team", "Needs people skills"], ["Marketing team", "Needs campaign skills"], ["Supply chain team", "Needs planning skills"]].map(x => `<div class="ui" style="padding:12px;background:var(--wash2)"><b style="font-size:13px;display:block">${x[0]}</b><small class="muted" style="font-size:11.5px">${x[1]}</small></div>`).join("")}</div>
         </div>
         <p style="margin-top:14px;font-size:14px">Placements get easier, <span class="hl">for everyone.</span></p>
@@ -515,8 +516,11 @@ async function careerPage(slug) {
   </div></div>`;
   load("colleges").then(d => {
     const el = $("#ccols"); if (!el) return;
-    const top = d.colleges.map(x => ({ x, f: x.f.find(f => f.k === c.fld) })).filter(o => o.f).sort((a, b) => a.f.r - b.f.r).slice(0, 6);
-    el.innerHTML = `<div class="between"><div class="tag" style="margin:0">${ic("college")}Colleges that lead there · ${esc(FIELD_LABEL[c.fld] || c.fld)}</div><a class="btn ghost" href="#/colleges?f=${c.fld}">All colleges ${ic("arrow")}</a></div>
+    const fld = c.fld === "Research" ? "University" : c.fld === "University" && c.st !== "Science" ? "College" : c.fld;
+    let all = d.colleges.map(x => ({ x, f: x.f.find(f => f.k === fld) })).filter(o => o.f).sort((a, b) => a.f.r - b.f.r);
+    const paid = all.filter(o => o.f.h && o.f.h[2]);
+    const top = (paid.length >= 6 ? paid : all).slice(0, 6);
+    el.innerHTML = `<div class="between"><div class="tag" style="margin:0">${ic("college")}Colleges that lead there · ${esc(FIELD_LABEL[fld] || fld)}</div><a class="btn ghost" href="#/colleges?f=${fld}">All colleges ${ic("arrow")}</a></div>
       <div class="grid" style="margin-top:16px">${top.map(o => colCard(o.x, o.f)).join("")}</div>`;
   }).catch(() => {});
 }
