@@ -82,7 +82,7 @@ a.tile:hover .go{background:var(--deep);color:#fff;transform:rotate(-45deg)}
 .hero .trust svg{width:15px;height:15px;color:var(--teal)}
 .hero .h-art{grid-column:span 5;min-height:520px;display:flex;align-items:flex-end;justify-content:center;padding:0}
 .h-art .ring{position:absolute;border-radius:50%;border:1px solid rgba(44,141,147,.18)}
-.h-art img.mascot{position:relative;z-index:1;width:60%;max-width:300px;margin-bottom:46px;-webkit-mask-image:linear-gradient(to bottom,#000 90%,transparent);mask-image:linear-gradient(to bottom,#000 90%,transparent);filter:drop-shadow(0 30px 30px rgba(21,102,109,.25));animation:float 6s ease-in-out infinite}
+.h-art img.mascot{position:relative;z-index:1;width:60%;max-width:300px;margin-bottom:46px;filter:drop-shadow(0 30px 30px rgba(21,102,109,.25));animation:float 6s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-10px)}}
 .h-art .q{position:absolute;top:30px;left:0;right:0;text-align:center;font-size:26px;font-weight:650;letter-spacing:-.03em;color:var(--ink)}
 .h-art .q span{color:var(--teal)}
