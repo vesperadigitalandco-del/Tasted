@@ -347,3 +347,4 @@ footer.foot{padding:64px 0 120px;margin-top:64px;border-top:1px solid var(--line
 [style*="grid"]>.ui,.mini3>.ui{margin-top:0!important}
 .match-grid>div{display:flex;flex-direction:column;gap:10px}.match-grid .ui{margin:0!important;height:58px;display:flex;flex-direction:column;justify-content:center}
 footer.foot{margin-top:0}
+@media (max-width:980px){#navcta{margin-left:auto!important}.menu-btn{margin-left:4px}}
