@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Prepado · From choosing a career to being ready for it</title>
+<meta name="description" content="Prepado takes students after 12th from confused to clear: the Prepado Assessment, 72 careers, NIRF college data, job simulations, PrepCV and internships.">
+<meta name="theme-color" content="#F4F8F8">
+<link rel="icon" href="/assets/logo-mark.png">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="nav" id="nav"><div class="wrap">
+  <a class="brand" href="#/"><img src="/assets/logo-mark.png" alt="">Prepado</a>
+  <nav id="mainnav">
+    <a href="#/assessment">Assessment</a>
+    <a href="#/careers">Careers</a>
+    <a href="#/colleges">Colleges</a>
+    <a href="#/compare">Compare</a>
+    <a href="#/simulations">Simulations</a>
+    <a href="#/courses">Master plans</a>
+    <a href="#/prepcv">PrepCV</a>
+    <a href="#/internships">Internships</a>
+  </nav>
+  <a class="btn pri sm" id="navcta" href="#/assessment" style="margin-left:8px">Start free</a>
+  <button class="menu-btn" id="menuBtn" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg></button>
+</div></header>
+<div class="sheet" id="sheet"></div>
+<main id="app"></main>
+
+<div class="pip" id="pip" aria-label="Prepado in 2 minutes">
+  <video id="pipv" src="/assets/prepado-story.mp4" poster="/assets/prepado-story.jpg" muted autoplay loop playsinline preload="auto"></video>
+  <div class="prog"><i id="pipbar"></i></div>
+  <div class="bar2">
+    <b>Prepado in 2 minutes</b>
+    <button id="pipSound" aria-label="Sound on"></button>
+    <button id="pipBig" aria-label="Watch full screen"></button>
+    <button id="pipMin" aria-label="Minimise"></button>
+  </div>
+  <button class="reopen" id="pipOpen" aria-label="Play video"></button>
+</div>
+<div class="modal" id="modal"><div class="box"><button class="x" id="modalX" aria-label="Close"></button><video id="bigv" src="/assets/prepado-story.mp4" controls playsinline></video></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="/app.js"></script>
+</body>
+</html>
