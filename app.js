@@ -114,6 +114,7 @@ const careerCard = c => `<a class="ccard" href="#/career/${c.s}">
   <div class="top"><span class="ic">${ic(cIcon(c))}</span><span class="pill w">${esc(c.st)}</span></div>
   <div><h4>${esc(short(c.n))}</h4><p>${esc(c.ln || c.sk)}</p></div>
   <div class="meta"><div>Starting pay<b>${lpa(c.sal)}</b></div><div>Years<b>~${c.yr}</b></div><div>Difficulty${dots(c.dl)}</div></div></a>`;
+const getUser = () => { try { return JSON.parse(localStorage.getItem("prepado.user") || "null"); } catch (e) { return null; } };
 const getProfile = () => { try { return JSON.parse(localStorage.getItem("prepado.assess") || "null"); } catch (e) { return null; } };
 
 /* ---------- home ---------- */
@@ -122,33 +123,44 @@ async function home() {
   const pick = n => cs.find(c => c.n === n) || cs[0];
   const law = pick("Corporate Lawyer"), jour = pick("Journalist");
   const prof = getProfile();
+  const pf = getUser();
   app.innerHTML = `
-  <section class="hero"><div class="wrap"><div class="bento">
-    <div class="tile h-main">
-      <span class="eyebrow"><i></i>For students after 12th</span>
-      <h1>From choosing a career <span>to being ready for it.</span></h1>
-      <p class="lead">Prepado takes you from “what next?” to a job you can actually do. Find what suits you, explore 72 careers and the colleges that lead there, do the real job in a simulation, and get matched with companies.</p>
-      <div class="cta"><a class="btn pri" href="#/assessment">${prof ? "See your Prepado Assessment" : "Take the Prepado Assessment"} ${ic("arrow")}</a><a class="btn sec" href="#/careers">Explore 72 careers</a></div>
-      <div class="trust"><span>${ic("check", 2.2)}15 minutes, free</span><span>${ic("check", 2.2)}NIRF 2025 college data</span><span>${ic("check", 2.2)}Real job simulations</span></div>
+  <section class="hero2"><div class="wrap">
+    <div class="stage">
+      <img class="photo" src="/assets/student-hero.jpg" alt="A student smiling outside college">
+      <div class="fade"></div>
+      <div class="inner">
+        <form class="tile join" id="joinForm" autocomplete="off" novalidate>
+          <span class="eyebrow"><i></i>${pf ? "Welcome back, " + esc(pf.name) : "Join Prepado · it’s free"}</span>
+          <h1>Try the career <span>before you choose it.</span></h1>
+          <p class="sub">From 12<sup>th</sup> pass to your first job, in one place.</p>
+          <div class="fld"><label for="jn">Your first name</label><input id="jn" name="name" placeholder="e.g. Riya" value="${pf ? esc(pf.name) : ""}" maxlength="40"></div>
+          <div class="fld"><label>Where are you right now?</label><div class="chips" data-k="stage">${["In 12th", "12th pass", "In college"].map(x => `<button type="button" class="${pf && pf.stage === x ? "on" : ""}" data-v="${x}">${x}</button>`).join("")}</div></div>
+          <div class="fld"><label>Your stream</label><div class="chips" data-k="stream">${["Science", "Commerce", "Arts"].map(x => `<button type="button" class="${pf && pf.stream === x ? "on" : ""}" data-v="${x}">${x}</button>`).join("")}</div></div>
+          <label class="consent"><input type="checkbox" id="jc" ${pf ? "checked" : ""}>My parent or guardian knows I’m signing up.</label>
+          <button class="btn pri go2" type="submit">${pf ? "Continue to my Prepado Assessment" : "Create my Prepado profile"} ${ic("arrow")}</button>
+          <a class="guest" href="#/careers">Just looking? Explore as a guest</a>
+        </form>
+        <div class="float">
+          <div class="gchip" style="left:8%;top:9%"><span class="gi">${ic("target")}</span><div><b>Prepado Assessment</b><small>Top match: Marketing</small></div><span class="pct">92%</span></div>
+          <div class="gchip" style="right:4%;top:44%;animation-delay:-2s"><span class="gi" style="background:var(--navy)">${ic("brief")}</span><div><b>Marketing simulation</b><small>Day 4 of 15 · client call Friday</small></div></div>
+          <div class="gchip" style="left:16%;bottom:7%;animation-delay:-4s"><span class="gi" style="background:var(--cyan)">${ic("shield")}</span><div><b>PrepCV verified</b><small>Shared with 3 companies</small></div></div>
+        </div>
+      </div>
     </div>
-    <div class="tile mint h-art">
-      <div class="ring" style="width:520px;height:520px;left:50%;top:58%;transform:translate(-50%,-50%)"></div>
-      <div class="ring" style="width:360px;height:360px;left:50%;top:62%;transform:translate(-50%,-50%)"></div>
-      <div class="q">So, <span>what next?</span></div>
-      <span class="chip" style="left:7%;top:28%"><i></i>Engineering</span>
-      <span class="chip" style="right:7%;top:24%;animation-delay:-1s"><i style="background:var(--gold)"></i>Design</span>
-      <span class="chip" style="left:4%;top:48%;animation-delay:-2s"><i style="background:var(--rose)"></i>Medicine</span>
-      <span class="chip" style="right:4%;top:44%;animation-delay:-3s"><i style="background:var(--deep)"></i>B.Com · CA</span>
-      <span class="chip" style="left:10%;top:68%;animation-delay:-1.5s"><i style="background:var(--green)"></i>Law</span>
-      <span class="chip" style="right:8%;top:64%;animation-delay:-2.5s"><i></i>Data science</span>
-      <span class="ground"></span>
-      <img class="mascot" src="/assets/mascot.png" alt="Prepado elephant in a graduation cap">
+    <div class="feat">
+      <a class="ft a" href="#/assessment"><span class="dots2"></span><span class="arrow">${ic("arrow")}</span><span class="badge">${ic("target")}</span><h3>Prepado Assessment</h3><p>Find how you think and decide, and the roles that suit you.</p></a>
+      <a class="ft b" href="#/simulations"><span class="dots2"></span><span class="arrow">${ic("arrow")}</span><span class="badge">${ic("brief")}</span><h3>Job simulations</h3><p>3-week team simulations and 72 one-day cases from real events.</p></a>
+      <a class="ft c" href="#/colleges"><span class="arrow">${ic("arrow")}</span><span class="badge">${ic("college")}</span><h3>College info</h3><p>NIRF 2025 ranks, placements and salaries for 519 colleges.</p></a>
+      <a class="ft d" href="#/careers"><span class="arrow">${ic("arrow")}</span><span class="badge">${ic("compass")}</span><h3>72 careers</h3><p>Pay, years to qualify and a real day in the life. Compare any three.</p></a>
     </div>
-    <div class="tile stat"><div class="n">72</div><div class="l">Careers, each with pay, years and a day in the life</div></div>
-    <div class="tile stat"><div class="n">519</div><div class="l">Colleges with NIRF 2025 ranks and placements</div></div>
-    <div class="tile stat"><div class="n">72</div><div class="l">Case-study simulations based on real events</div></div>
-    <div class="tile stat"><div class="n">3<small>weeks</small></div><div class="l">Job simulation that ends in a verified PrepCV</div></div>
-  </div></div></section>
+    <div class="bento" style="margin-top:16px">
+      <div class="tile stat"><div class="n">72</div><div class="l">Careers, each with pay, years and a day in the life</div></div>
+      <div class="tile stat"><div class="n">519</div><div class="l">Colleges with NIRF 2025 ranks and placements</div></div>
+      <div class="tile stat"><div class="n">72</div><div class="l">Case-study simulations based on real events</div></div>
+      <div class="tile stat"><div class="n">3<small>weeks</small></div><div class="l">Job simulation that ends in a verified PrepCV</div></div>
+    </div>
+  </div></section>
 
   <section class="sec" id="funnel"><div class="wrap">
     <div class="sec-head reveal"><div><div class="k">The Prepado path</div><h2>From confused <span>to clear.</span></h2></div><p>So many options, a lot of confusion. Prepado walks you through five steps, each with one question answered.</p></div>
@@ -159,6 +171,19 @@ async function home() {
       </div>
       <div class="tile stages" id="stages">
         ${STAGES.map((s, i) => `<a class="stage${i === 0 ? " on" : ""}" data-i="${i}" href="${s.href}"><span class="ic">${ic(s.ic)}</span><div><h4>${s.name}<span>${s.q}</span></h4><p>${s.d}</p></div><span class="arr">${ic("arrow")}</span></a>`).join("")}
+      </div>
+    </div>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <div class="sec-head reveal"><div><div class="k">${ic("play").replace("<svg", '<svg width="15" height="15"')}Prepado in 2 minutes</div><h2>From the classroom <span>to the workplace.</span></h2></div><p>The classroom teaches the theory. The workplace asks: can you do the job? Here is how Prepado builds the bridge.</p></div>
+    <div class="story reveal">
+      <div class="vwrap" id="storyBox"><video id="storyv" src="/assets/prepado-story.mp4" poster="/assets/prepado-story.jpg" muted loop playsinline preload="metadata"></video><span class="snd" id="storySnd">${ic("mute")}Tap for sound</span></div>
+      <div class="tile mint" style="display:flex;flex-direction:column;justify-content:center">
+        <div class="tag">${ic("layers")}What students get</div>
+        <h3 style="font-size:26px">Everything from 12th pass to your first job.</h3>
+        <ul class="list" style="margin-top:14px">${["Prepado Assessment and top 3 roles", "72 careers and 519 colleges to compare", "3-week job simulation with real tasks", "Verified PrepCV and internships"].map(x => `<li class="row">${ic("check", 2.2).replace("<svg", '<svg width="16" height="16" style="color:var(--teal);flex:none"')}${x}</li>`).join("")}</ul>
+        <a class="btn pri" style="margin-top:20px;align-self:flex-start" href="#/assessment">Start free ${ic("arrow")}</a>
       </div>
     </div>
   </div></section>
@@ -247,7 +272,8 @@ async function home() {
         <div class="tag">${ic("file")}Case-study simulations</div>
         <h3>72 one-day cases from real events.</h3>
         <p>Spend one working day as a junior in any career. Read the files, catch the trap, write the memo, get a score out of 100.</p>
-        <div style="margin-top:16px">${["actuary", "litigation-lawyer", "data-science"].map(s => SIMS.find(x => x.s === s)).filter(Boolean).map(x => `<div class="ui" style="padding:12px 14px"><b style="font-size:13.5px;display:block">${esc(x.t)}</b><small class="muted">${esc(x.role)}</small></div>`).join("")}</div>
+        <div class="casebar" style="margin-top:16px">Solve a real business case</div>
+        <div>${["actuary", "litigation-lawyer", "data-science"].map(s => SIMS.find(x => x.s === s)).filter(Boolean).map(x => `<div class="ui" style="padding:12px 14px"><b style="font-size:13.5px;display:block">${esc(x.t)}</b><small class="muted">${esc(x.role)}</small></div>`).join("")}</div>
       </a>
       <div class="tile s4">
         <div class="tag">${ic("cal")}Saturday masterclass</div>
@@ -307,12 +333,12 @@ async function home() {
         </div>
         <p style="margin-top:14px;font-size:14px">Placements get easier, <span class="hl">for everyone.</span></p>
       </a>
-      <a class="tile s5 hov deep" href="#/internships">
-        <span class="go" style="background:rgba(255,255,255,.12);color:#fff">${ic("arrow")}</span>
-        <div class="tag">${ic("brief")}Apply for internships</div>
-        <h3 style="font-size:28px">Apply with your PrepCV in one tap.</h3>
-        <p>Internships matched to your simulation scores, not just your marks.</p>
-        <div style="margin-top:20px">${[["Performance Marketing", "Open now"], ["Human Resources", "Open now"], ["Supply Chain", "Opens Jan"]].map(x => `<div class="between" style="padding:12px 0;border-top:1px solid rgba(255,255,255,.14)"><b style="font-size:14px">${x[0]}</b><span class="pill" style="background:${x[1] === "Open now" ? "#fff" : "rgba(255,255,255,.14)"};color:${x[1] === "Open now" ? "var(--deep)" : "#fff"}">${x[1]}</span></div>`).join("")}</div>
+      <a class="tile s5 hov" href="#/internships" style="padding:0;display:flex;flex-direction:column">
+        <div style="position:relative;height:210px;background:url(/assets/student-intern.jpg) center 30%/cover"><span class="pill" style="position:absolute;left:16px;bottom:14px;background:rgba(255,255,255,.85);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)">${ic("brief", 2).replace("<svg", '<svg width="13" height="13"')}Internships open now</span></div>
+        <div style="padding:22px 24px 24px">
+          <h3>Apply with your PrepCV in one tap.</h3>
+          <div style="margin-top:12px">${[["Product Intern", "Open now"], ["Marketing Intern", "Open now"], ["Data Analyst Intern", "Opens Jan"]].map(x => `<div class="between" style="padding:10px 0;border-top:1px solid var(--line)"><b style="font-size:14px">${x[0]}</b><span class="pill ${x[1] === "Open now" ? "dark" : "w"}">${x[1] === "Open now" ? "Apply" : x[1]}</span></div>`).join("")}</div>
+        </div>
       </a>
     </div>
   </div></section>
@@ -331,6 +357,25 @@ async function home() {
       <img src="/assets/mascot.png" alt="">
     </div>
   </div></section>`;
+  // profile form (TastED-style register-first)
+  const form = $("#joinForm"), sel = { stage: pf && pf.stage, stream: pf && pf.stream };
+  $$(".chips", form).forEach(g => $$("button", g).forEach(b => b.addEventListener("click", () => { sel[g.dataset.k] = b.dataset.v; $$("button", g).forEach(x => x.classList.toggle("on", x === b)); })));
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const name = $("#jn").value.trim();
+    if (!name) { $("#jn").focus(); return toast("Add your first name to continue"); }
+    if (!sel.stage) return toast("Pick where you are right now");
+    if (!sel.stream) return toast("Pick your stream");
+    if (!$("#jc").checked) return toast("Tick the box to confirm a parent or guardian knows");
+    localStorage.setItem("prepado.user", JSON.stringify({ name, stage: sel.stage, stream: sel.stream }));
+    toast("Welcome to Prepado, " + name + "!");
+    setTimeout(() => { location.hash = "#/assessment"; }, 500);
+  });
+  // story video: plays muted when on screen, tap for sound
+  const sv = $("#storyv"), box = $("#storyBox"), snd = $("#storySnd");
+  const svo = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) sv.play().catch(() => {}); else sv.pause(); }), { threshold: .25 });
+  svo.observe(sv);
+  box.addEventListener("click", () => { sv.muted = !sv.muted; if (!sv.muted) { sv.currentTime = 0; sv.play().catch(() => {}); } snd.innerHTML = sv.muted ? ic("mute") + "Tap for sound" : ic("vol") + "Sound on · tap to mute"; });
   // funnel interactivity
   let fi = 0, timer;
   const setStage = i => { fi = i; $$("#fn .band").forEach((b, j) => b.classList.toggle("on", j === i)); $$("#stages .stage").forEach((b, j) => b.classList.toggle("on", j === i)); };
@@ -369,7 +414,9 @@ let AS = { i: 0, a: {} };
 async function assessment(params) {
   const cs = await careers();
   const prof = getProfile();
+  const u = getUser();
   if (params.get("retake")) { AS = { i: 0, a: {} }; }
+  if (u && u.stream && !AS.a.stream) AS.a.stream = u.stream;
   else if (prof && !AS.started) return assessResult(prof, cs);
   AS.started = true;
   const draw = () => {
@@ -724,11 +771,11 @@ async function prepcvPage() {
       <div class="tile s8" style="padding:0">
         <div style="padding:30px;border-bottom:1px solid var(--line);display:flex;gap:18px;align-items:center;flex-wrap:wrap">
           <div style="width:64px;height:64px;border-radius:20px;background:var(--wash);display:flex;align-items:center;justify-content:center"><img src="/assets/logo-mark.png" alt="" style="width:40px"></div>
-          <div style="flex:1;min-width:200px"><div class="row" style="gap:8px"><b style="font-size:22px;letter-spacing:-.02em">Your name</b><span class="ver" style="margin:0">${ic("shield", 2).replace("<svg", '<svg width="13" height="13"')}Verified by Prepado</span></div><p class="muted" style="font-size:14px">12th pass · Aiming for ${esc(short(top.n))}</p></div>
+          <div style="flex:1;min-width:200px"><div class="row" style="gap:8px"><b style="font-size:22px;letter-spacing:-.02em">${esc((getUser() || {}).name || "Your name")}</b><span class="ver" style="margin:0">${ic("shield", 2).replace("<svg", '<svg width="13" height="13"')}Verified by Prepado</span></div><p class="muted" style="font-size:14px">${esc((getUser() || {}).stage || "12th pass")} · Aiming for ${esc(short(top.n))}</p></div>
           <button class="btn pri sm" data-demo="PrepCV PDF is ready in the full app">Download PDF</button>
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:0" class="cvgrid">
-          <div style="padding:26px 30px;border-right:1px solid var(--line)"><div class="kv" style="margin-top:0">What I studied</div><p style="font-size:14px">Class 12 · ${prof && prof.stream && prof.stream !== "Not sure" ? esc(prof.stream) : "Commerce"}</p>
+          <div style="padding:26px 30px;border-right:1px solid var(--line)"><div class="kv" style="margin-top:0">What I studied</div><p style="font-size:14px">Class 12 · ${esc((getUser() || {}).stream || (prof && prof.stream && prof.stream !== "Not sure" ? prof.stream : "Commerce"))}</p>
             <div class="kv" style="margin-top:20px;color:var(--teal);font-weight:600">What I have done</div>
             ${["Real job simulation · Marketing, 3 weeks", "A product launch plan", "Live client call", "Case study · " + (top.sim ? top.sim.t : "one-day case"), "Verified skill scores"].map(x => `<div class="row" style="font-size:14px;margin-top:10px;align-items:flex-start"><span class="ok" style="width:18px;height:18px;flex:none;margin-top:2px">${ic("check", 3)}</span>${esc(x)}</div>`).join("")}</div>
           <div style="padding:26px 30px"><div class="kv" style="margin-top:0">Skill scores</div>
@@ -805,24 +852,26 @@ window.addEventListener("scroll", () => $("#nav").classList.toggle("scrolled", s
 $("#sheet").innerHTML = $("#mainnav").innerHTML;
 $("#menuBtn").addEventListener("click", () => $("#sheet").classList.toggle("open"));
 
-/* ---------- corner video ---------- */
+/* ---------- corner video: always playing, no buttons; tap = half screen with sound ---------- */
 (function pip() {
-  const box = $("#pip"), v = $("#pipv"), bar = $("#pipbar"), big = $("#bigv"), modal = $("#modal");
-  $("#pipSound").innerHTML = ic("mute"); $("#pipBig").innerHTML = ic("expand"); $("#pipMin").innerHTML = ic("minus"); $("#pipOpen").innerHTML = icf("play"); $("#modalX").innerHTML = ic("x");
-  if (sessionStorage.getItem("pipMin")) box.classList.add("min");
-  setTimeout(() => box.classList.add("show"), 700);
-  const tryPlay = () => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
-  tryPlay();
-  document.addEventListener("touchstart", tryPlay, { once: true, passive: true });
-  v.addEventListener("timeupdate", () => { bar.style.width = (v.currentTime / (v.duration || 1) * 100) + "%"; });
-  $("#pipSound").addEventListener("click", () => { v.muted = !v.muted; if (!v.muted) { v.currentTime = 0; tryPlay(); } $("#pipSound").innerHTML = ic(v.muted ? "mute" : "vol"); });
-  const openBig = () => { v.pause(); big.currentTime = v.currentTime; big.muted = false; modal.classList.add("open"); big.play().catch(() => {}); };
-  $("#pipBig").addEventListener("click", openBig); v.addEventListener("click", openBig);
-  const closeBig = () => { big.pause(); modal.classList.remove("open"); v.currentTime = big.currentTime; tryPlay(); };
-  $("#modalX").addEventListener("click", closeBig); modal.addEventListener("click", e => { if (e.target === modal) closeBig(); });
-  document.addEventListener("keydown", e => { if (e.key === "Escape" && modal.classList.contains("open")) closeBig(); });
-  $("#pipMin").addEventListener("click", () => { box.classList.add("min"); v.pause(); sessionStorage.setItem("pipMin", 1); });
-  $("#pipOpen").addEventListener("click", () => { box.classList.remove("min"); sessionStorage.removeItem("pipMin"); tryPlay(); });
+  const box = $("#pip"), v = $("#pipv"), modal = $("#vmodal"), big = $("#bigv");
+  setTimeout(() => box.classList.add("show"), 600);
+  const keep = vid => { const p = vid.play(); if (p && p.catch) p.catch(() => {}); };
+  keep(v);
+  ["touchstart", "scroll", "click"].forEach(ev => document.addEventListener(ev, () => { if (v.paused && !modal.classList.contains("open")) keep(v); }, { passive: true }));
+  v.addEventListener("pause", () => { if (!modal.classList.contains("open")) setTimeout(() => keep(v), 300); });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && !modal.classList.contains("open")) keep(v); });
+  const open = (src, wide) => {
+    big.src = src; big.className = wide ? "wide" : ""; big.muted = false; big.currentTime = 0;
+    modal.classList.add("open"); modal.setAttribute("aria-hidden", "false"); keep(big);
+    const sv = $("#storyv"); if (sv) { sv.dataset.was = sv.paused ? "" : "1"; sv.pause(); }
+  };
+  const close = () => { big.pause(); big.removeAttribute("src"); big.load(); modal.classList.remove("open"); modal.setAttribute("aria-hidden", "true"); keep(v); const sv = $("#storyv"); if (sv && sv.dataset.was) keep(sv); };
+  box.addEventListener("click", () => open("/assets/prepado-corner.mp4"));
+  box.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open("/assets/prepado-corner.mp4"); } });
+  modal.addEventListener("click", e => { if (e.target !== big) close(); });
+  big.addEventListener("click", e => { e.stopPropagation(); if (big.paused) keep(big); else big.pause(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && modal.classList.contains("open")) close(); });
 })();
 
 careers().then(route).catch(route);

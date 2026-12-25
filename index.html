@@ -23,7 +23,8 @@
     <a href="#/prepcv">PrepCV</a>
     <a href="#/internships">Internships</a>
   </nav>
-  <a class="btn pri sm" id="navcta" href="#/assessment" style="margin-left:8px">Start free</a>
+  <a class="mycv" href="#/prepcv">My PrepCV</a>
+  <a class="btn pri sm" id="navcta" href="#/assessment" style="margin-left:8px">Take the assessment</a>
   <button class="menu-btn" id="menuBtn" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg></button>
 </div></header>
 <div class="sheet" id="sheet"></div>
@@ -35,18 +36,10 @@
   <div><h5>Prove</h5><a href="#/prepcv">PrepCV</a><a href="#/internships">Internships</a></div>
 </div><p class="small">© 2026 Prepado Solutions Private Limited. Made in Mumbai. College data: NIRF India Rankings 2025, Ministry of Education.</p></div></footer>
 
-<div class="pip" id="pip" aria-label="Prepado in 2 minutes">
-  <video id="pipv" src="/assets/prepado-story.mp4" poster="/assets/prepado-story.jpg" muted autoplay loop playsinline preload="auto"></video>
-  <div class="prog"><i id="pipbar"></i></div>
-  <div class="bar2">
-    <b>Prepado in 2 minutes</b>
-    <button id="pipSound" aria-label="Sound on"></button>
-    <button id="pipBig" aria-label="Watch full screen"></button>
-    <button id="pipMin" aria-label="Minimise"></button>
-  </div>
-  <button class="reopen" id="pipOpen" aria-label="Play video"></button>
+<div class="pip2" id="pip" role="button" aria-label="Play the Prepado video with sound" tabindex="0">
+  <video id="pipv" src="/assets/prepado-corner.mp4" poster="/assets/prepado-corner.jpg" muted autoplay loop playsinline preload="auto"></video>
 </div>
-<div class="modal" id="modal"><div class="box"><button class="x" id="modalX" aria-label="Close"></button><video id="bigv" src="/assets/prepado-story.mp4" controls playsinline></video></div></div>
+<div class="vmodal" id="vmodal" aria-hidden="true"><video id="bigv" playsinline loop></video><small>Tap outside the video to close</small></div>
 <div class="toast" id="toast" role="status"></div>
 <script src="/app.js"></script>
 </body>
