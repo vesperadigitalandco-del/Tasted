@@ -164,18 +164,18 @@ const JOB = {
   "financial-analyst": ["trend", "money"], "marketing": ["mega", "biz"], "business-management": ["brief", "biz"], "economics": ["pie", "money"],
   "taxation-expert": ["receipt", "money"], "manda-advisory-mergers-and-acquisitions": ["hand", "biz"], "certified-management-accountant-cma": ["sigma", "money"],
   "portfolio-manager": ["pie", "money"], "equity-research": ["candle", "money"], "e-commerce-manager": ["cart", "biz"], "corporate-lawyer": ["gavel", "law"],
-  "digital-commerce-specialist": ["bag", "biz"], "auditor": ["clip", "money"], "risk-manager-frm": ["shield", "law"], "actuary": ["sigma", "sci"],
+  "digital-commerce-specialist": ["bag", "biz"], "auditor": ["clip", "money"], "risk-manager-frm": ["shield", "money"], "actuary": ["sigma", "money"],
   "market-researcher": ["search", "biz"], "asset-management": ["coins", "money"], "banking-corporate-commercial": ["bank", "money"], "fintech-specialist": ["card", "tech"],
   "policy-analyst": ["landmark", "gov"], "scientific-research": ["micro", "sci"], "data-science": ["db", "tech"], "biotech-biotechnology": ["dna", "earth"],
   "architecture": ["ruler", "design"], "aviation-commercial-pilot": ["plane", "sci"], "pharmacy": ["pill", "health"], "zoologist-and-wildlife-biologist": ["paw", "earth"],
   "astronaut": ["rocket", "space"], "robotics-engineer": ["robot", "tech"], "biomedical-engineer": ["pulse", "health"], "nuclear-engineer": ["atom", "space"],
   "geneticist": ["dna", "health"], "ecologist": ["tree", "earth"], "astronomer": ["planet", "space"], "biochemist": ["flask", "sci"],
   "environmental-scientist": ["leaf", "earth"], "aerospace-engineer": ["jet", "space"], "quantum-computing-researcher": ["chip", "space"], "meteorologist": ["sun", "sci"],
-  "volcanologist": ["volcano", "media"], "cyber-security-expert": ["lock", "tech"], "oceanographer": ["fish", "sci"], "graphic-designer": ["palette", "design"],
+  "volcanologist": ["volcano", "earth"], "cyber-security-expert": ["lock", "tech"], "oceanographer": ["fish", "sci"], "graphic-designer": ["palette", "design"],
   "ui-ux-designer": ["layout", "design"], "fashion-designer": ["shirt", "design"], "interior-designer": ["sofa", "design"], "animator-vfx-artist": ["sparkle", "people"],
   "filmmaker-director": ["clap", "media"], "journalist": ["news", "media"], "content-writer-copywriter": ["pen", "media"], "psychologist": ["brain", "people"],
   "civil-services-ias-ips-ifs": ["landmark", "gov"], "litigation-lawyer": ["gavel", "law"], "teacher-professor": ["grad", "gov"], "social-worker": ["heartH", "people"],
-  "historian-archaeologist": ["scroll", "biz"], "translator-linguist": ["lang", "people"], "public-relations-specialist": ["mic", "media"], "event-manager": ["party", "people"],
+  "historian-archaeologist": ["scroll", "people"], "translator-linguist": ["lang", "people"], "public-relations-specialist": ["mic", "media"], "event-manager": ["party", "people"],
   "hotel-management-hospitality": ["bell", "biz"], "musician-music-producer": ["music", "people"], "photographer": ["camera", "media"], "game-designer": ["game", "space"],
   "urban-planner": ["city", "gov"], "doctor-mbbs-physician": ["steth", "health"], "registered-nurse": ["cross", "health"], "performance-marketing-specialist": ["trend", "biz"],
   "social-media-manager": ["thumb", "design"], "seo-specialist-search-engine-optimisation": ["search", "tech"]
@@ -185,7 +185,7 @@ const palOf = c => PAL[jobOf(c)[1]];
 const pStyle = k => { const p = PAL[k] || PAL.biz; return `--j1:${p[0]};--j2:${p[1]};--jt:${p[2]}`; };
 const jStyle = c => pStyle(jobOf(c)[1]);
 const jChip = (c, cls = "") => `<span class="jchip ${cls}" style="${jStyle(c)}">${ic(jobOf(c)[0], 1.9)}</span>`;
-const JTAG = { money: "Finance", law: "Law", biz: "Business", sci: "Science", health: "Health", earth: "Nature", space: "Frontier tech", tech: "Tech", design: "Design", media: "Media", people: "People", gov: "Public life" };
+const JTAG = { money: "Finance", law: "Law", biz: "Business", sci: "Science", health: "Health", earth: "Nature", space: "Frontier tech", tech: "Tech", design: "Design", media: "Media", people: "People & arts", gov: "Public life" };
 const jTile = (c, i = 0) => `<a class="jtile" href="#/career/${c.s}" style="${jStyle(c)};--d:${(i % 12) * 30}ms">
   <span class="jbig">${ic(jobOf(c)[0], 1.2)}</span>
   ${jChip(c)}
@@ -242,7 +242,7 @@ async function home() {
       <a class="ft a" href="#/assessment"><span class="dots2"></span><span class="arrow">${ic("arrow")}</span><span class="badge">${ic("target")}</span><h3>Prepado Assessment</h3><p>Find how you think and decide, and the roles that suit you.</p></a>
       <a class="ft b" href="#/simulations"><span class="dots2"></span><span class="arrow">${ic("arrow")}</span><span class="badge">${ic("brief")}</span><h3>Job simulations</h3><p>3-week team simulations and 72 one-day cases from real events.</p></a>
       <a class="ft c" href="#/colleges"><span class="arrow">${ic("arrow")}</span><span class="badge">${ic("college")}</span><h3>College info</h3><p>NIRF 2025 ranks, placements and salaries for 519 colleges.</p></a>
-      <a class="ft d" href="#/careers"><span class="arrow">${ic("arrow")}</span><span class="badge">${ic("compass")}</span><h3>72 careers</h3><p>Pay, years to qualify and a real day in the life. Compare any three.</p></a>
+      <a class="ft d" href="#/careers"><span class="arrow">${ic("arrow")}</span><span class="fchips">${["doctor-mbbs-physician", "graphic-designer", "data-science", "ca-chartered-accountant", "astronaut"].map(k => cs.find(c => c.s === k)).filter(Boolean).map(c => jChip(c, "sm")).join("")}</span><h3>72 careers</h3><p>Pay, years to qualify and a real day in the life. Compare any three.</p></a>
     </div>
     <div class="bento" style="margin-top:16px">
       <div class="tile stat"><div class="n">72</div><div class="l">Careers, each with pay, years and a day in the life</div></div>
@@ -375,7 +375,7 @@ async function home() {
       <div class="tile s4">
         <div class="tag">${ic("chart")}Your learning gaps</div>
         <h3>See exactly what to work on.</h3>
-        <div style="margin-top:14px">${[["Presenting", 46], ["Excel and data", 62], ["Client writing", 74], ["Teamwork", 88]].map(g => `<div class="kv between"><span>${g[0]}</span><span>${g[1]}%</span></div><div class="bar dk"><b style="width:${g[1]}%"></b></div>`).join("")}</div>
+        <div style="margin-top:14px">${[["Presenting", 46], ["Excel and data", 62], ["Client writing", 74], ["Teamwork", 88]].map((g, i) => `<div class="kv between"><span>${g[0]}</span><span>${g[1]}%</span></div><div class="bar cbar" style="${pStyle(["health", "biz", "space", "money"][i])}"><b style="width:${g[1]}%"></b></div>`).join("")}</div>
       </div>
       <a class="tile s4 hov deep" href="#/courses">
         <span class="go" style="background:rgba(255,255,255,.12);color:#fff">${ic("arrow")}</span>

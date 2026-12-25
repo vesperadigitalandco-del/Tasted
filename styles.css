@@ -466,7 +466,7 @@ h1,h2,.as-q{color:var(--ink)}
 @media (max-width:1180px){.nav nav a{padding:8px 9px;font-size:13.5px}}
 
 /* ===================== v3: colourful job icons, career bento, brighter sections ===================== */
-.jchip{--j1:#2C8D93;--j2:#5FA9AA;flex:none;width:52px;height:52px;border-radius:16px;display:inline-flex;align-items:center;justify-content:center;color:#fff;background:linear-gradient(140deg,var(--j1),var(--j2));box-shadow:0 1px 0 rgba(255,255,255,.45) inset,0 10px 22px -10px var(--j1);position:relative}
+.jchip{flex:none;width:52px;height:52px;border-radius:16px;display:inline-flex;align-items:center;justify-content:center;color:#fff;background:linear-gradient(140deg,var(--j1,#2C8D93),var(--j2,#5FA9AA));box-shadow:0 1px 0 rgba(255,255,255,.45) inset,0 10px 22px -10px var(--j1,#2C8D93);position:relative}
 .jchip:after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0) 55%);pointer-events:none}
 .jchip svg{width:26px;height:26px;position:relative;z-index:1}
 .jchip.lg{width:64px;height:64px;border-radius:20px}.jchip.lg svg{width:32px;height:32px}
@@ -527,9 +527,9 @@ h1,h2,.as-q{color:var(--ink)}
 .scase .bd{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
 .scase h4{font-size:16.5px;line-height:1.28;color:var(--ink)}
 .scase p{font-size:13px;color:var(--ink2);line-height:1.45}
-.scase .meta{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px;padding-top:8px}
-.scase .meta span{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;color:var(--j1);background:var(--jt);border-radius:99px;padding:4px 9px}
-.scase .meta svg{width:13px;height:13px}
+.scase .meta{margin-top:auto;display:flex;flex-wrap:wrap;gap:5px;padding-top:8px}
+.scase .meta span{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:650;color:var(--j1);background:var(--jt);border-radius:99px;padding:3px 8px;white-space:nowrap}
+.scase .meta svg{width:12px;height:12px}
 
 @media (max-width:620px){
   .jgrid{grid-template-columns:repeat(2,1fr);gap:10px}
@@ -543,3 +543,9 @@ h1,h2,.as-q{color:var(--ink)}
   .jcats::-webkit-scrollbar{display:none}
   .jcats button{flex:none}
 }
+
+.bar.cbar{background:var(--jt)}.bar.cbar b{background:linear-gradient(90deg,var(--j1),var(--j2))!important}
+.ft .fchips{display:flex;margin-bottom:auto}
+.ft .fchips .jchip{margin-right:-8px;border:2px solid #fff;transition:transform .3s var(--ease)}
+.ft .fchips .jchip:nth-child(even){transform:translateY(6px)}
+.ft.d:hover .fchips .jchip{transform:translateY(-3px)}
