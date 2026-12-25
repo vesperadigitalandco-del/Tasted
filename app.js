@@ -627,7 +627,7 @@ async function careerPage(slug) {
       <div class="tile" style="padding:36px"><div class="row" style="gap:12px">${jChip(c,"lg")}<span class="pill w">${esc(c.st)}</span></div>
         <h1 style="font-size:clamp(34px,4.6vw,52px);margin:20px 0 10px">${esc(c.n)}</h1><p class="lead">${esc(c.ln || c.sk)}</p>
         <div class="row" style="gap:10px;margin-top:24px;flex-wrap:wrap"><a class="btn pri" href="/sim.html?c=${c.s}">Try the job for a day ${ic("arrow")}</a><a class="btn sec" href="#/compare?a=${c.s}${similar[0] ? "&b=" + similar[0].s : ""}">Compare</a></div></div>
-      <a class="tile deep hov" href="/sim.html?c=${c.s}" style="padding:30px">
+      <a class="tile deep hov" href="/sim.html?c=${c.s}" style="padding:30px;${jStyle(c)};background:linear-gradient(135deg,var(--j1),var(--j2))">
         <span class="go" style="background:rgba(255,255,255,.12);color:#fff">${ic("arrow")}</span>
         <div class="tag">${ic("brief")}Case-study simulation</div>
         ${c.sim ? `<h3 style="font-size:24px">${esc(c.sim.t)}</h3><p style="margin-top:8px;font-size:14px">${esc(c.sim.role)} · ${esc(c.sim.city)}</p><p style="margin-top:14px;font-size:13px">${esc(c.sim.ins)}</p>
