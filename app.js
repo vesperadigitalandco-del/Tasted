@@ -126,7 +126,7 @@ async function home() {
   const pf = getUser();
   app.innerHTML = `
   <section class="hero2"><div class="wrap">
-    <div class="stage">
+    <div class="hstage">
       <img class="photo" src="/assets/student-hero.jpg" alt="A student smiling outside college">
       <div class="fade"></div>
       <div class="inner">
@@ -849,7 +849,7 @@ async function route() {
 }
 window.addEventListener("hashchange", route);
 window.addEventListener("scroll", () => $("#nav").classList.toggle("scrolled", scrollY > 8), { passive: true });
-$("#sheet").innerHTML = $("#mainnav").innerHTML;
+$("#sheet").innerHTML = $("#mainnav").innerHTML + '<a href="#/prepcv">My PrepCV</a>';
 $("#menuBtn").addEventListener("click", () => $("#sheet").classList.toggle("open"));
 
 /* ---------- corner video: always playing, no buttons; tap = half screen with sound ---------- */
