@@ -950,8 +950,17 @@ $("#menuBtn").addEventListener("click", () => $("#sheet").classList.toggle("open
 /* ---------- corner video: always playing, no buttons; tap = half screen with sound ---------- */
 (function pip() {
   const box = $("#pip"), v = $("#pipv"), modal = $("#vmodal"), big = $("#bigv");
-  setTimeout(() => box.classList.add("show"), 600);
-  const keep = vid => { const p = vid.play(); if (p && p.catch) p.catch(() => {}); };
+  let gone = false;
+  try { gone = sessionStorage.getItem("prepado.pipClosed") === "1"; } catch (e) {}
+  if (gone) { v.pause(); v.removeAttribute("autoplay"); box.style.display = "none"; }
+  else setTimeout(() => box.classList.add("show"), 600);
+  const keep = vid => { if (vid === v && gone) return; const p = vid.play(); if (p && p.catch) p.catch(() => {}); };
+  $("#pipx").addEventListener("click", e => {
+    e.stopPropagation(); gone = true; v.pause();
+    try { sessionStorage.setItem("prepado.pipClosed", "1"); } catch (er) {}
+    box.classList.remove("show"); setTimeout(() => { box.style.display = "none"; }, 600);
+  });
+  $("#pipx").addEventListener("keydown", e => e.stopPropagation());
   keep(v);
   ["touchstart", "scroll", "click"].forEach(ev => document.addEventListener(ev, () => { if (v.paused && !modal.classList.contains("open")) keep(v); }, { passive: true }));
   v.addEventListener("pause", () => { if (!modal.classList.contains("open")) setTimeout(() => keep(v), 300); });

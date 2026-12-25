@@ -549,3 +549,10 @@ h1,h2,.as-q{color:var(--ink)}
 .ft .fchips .jchip{margin-right:-8px;border:2px solid #fff;transition:transform .3s var(--ease)}
 .ft .fchips .jchip:nth-child(even){transform:translateY(6px)}
 .ft.d:hover .fchips .jchip{transform:translateY(-3px)}
+
+/* v3.1: close button on the corner video */
+.pipx{position:absolute;top:7px;right:7px;z-index:2;width:28px;height:28px;border-radius:50%;border:0;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#fff;background:rgba(14,46,59,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 0 0 1.5px rgba(255,255,255,.75),0 4px 10px rgba(0,0,0,.25);transition:transform .2s,background .2s}
+.pipx:hover{background:rgba(14,46,59,.85);transform:scale(1.08)}
+.pipx svg{width:14px;height:14px}
+.pipx:before{content:"";position:absolute;inset:-8px}
+@media (max-width:620px){.pipx{top:5px;right:5px;width:24px;height:24px}.pipx svg{width:12px;height:12px}}
