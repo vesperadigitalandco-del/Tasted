@@ -102,6 +102,96 @@ const cIcon = c => P[c.ic] && c.ic !== "spark" ? c.ic : ICON_FALLBACK[c.st] || "
 const dots = (n, of = 5) => `<span class="dots">${Array.from({ length: of }, (_, i) => `<i class="${i < n ? "on" : ""}"></i>`).join("")}</span>`;
 const DIFF_TXT = ["", "Easy", "Moderate", "Moderate to high", "High", "Very high"];
 const routeSteps = r => r.split(/→|->/).map(s => s.trim()).filter(Boolean);
+/* ---------- colourful job icons (v3) ---------- */
+Object.assign(P, {
+  steth: '<path d="M6 3v5a4 4 0 008 0V3M6 3H4.5M14 3h1.5M10 12v3a5 5 0 0010 0v-2"/><circle cx="20" cy="11" r="2"/>',
+  gavel: '<path d="M13.5 4.5l6 6M11 7l6 6M15.8 6.2l-4.6 4.6M9.5 12.5L3.5 18.5a1.4 1.4 0 002 2l6-6M13 21h8"/>',
+  palette: '<path d="M12 3a9 9 0 100 18c1.4 0 2-1 2-2 0-1.3-1.2-1.7-1.2-3 0-1 .8-2 2.2-2H18a3 3 0 003-3c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="15" cy="7" r="1.2"/>',
+  camera: '<path d="M4 8h3l1.8-2.5h6.4L17 8h3a1 1 0 011 1v10a1 1 0 01-1 1H4a1 1 0 01-1-1V9a1 1 0 011-1z"/><circle cx="12" cy="13.5" r="3.6"/>',
+  clap: '<path d="M3 10h18v9a2 2 0 01-2 2H5a2 2 0 01-2-2zM3 10l1-4.5 16-3 1 4.5M8 5l2.5 4M13.5 4l2.5 4"/>',
+  music: '<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>',
+  news: '<path d="M4 5h13v14a2 2 0 002 2H6a2 2 0 01-2-2zM17 9h3v10a2 2 0 01-2 2M7.5 9h6M7.5 13h6M7.5 17h4"/>',
+  brain: '<path d="M9 4a3 3 0 00-3 3 3 3 0 00-2 5 3 3 0 002 5 3 3 0 006 1V5a2 2 0 00-3-1zM15 4a3 3 0 013 3 3 3 0 012 5 3 3 0 01-2 5 3 3 0 01-6 1"/>',
+  landmark: '<path d="M3 21h18M4 18h16M6 18v-7M10 18v-7M14 18v-7M18 18v-7M3 11h18L12 4z"/>',
+  grad: '<path d="M2.5 9L12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v5c1.5 1.5 3.5 2.3 5.5 2.3s4-.8 5.5-2.3v-5M21.5 9v5"/>',
+  heartH: '<path d="M12 20s-7-4.4-7-9.5A3.8 3.8 0 0112 8a3.8 3.8 0 017 2.5C19 15.6 12 20 12 20z"/>',
+  scroll: '<path d="M7 4h11a2 2 0 012 2v1h-4M7 4a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7M7 4a2 2 0 012 2v12M12 10h4M12 14h4"/>',
+  lang: '<path d="M4 5h8M8 3v2M5.5 5c.5 3 2.5 5.5 5.5 7M10.5 5c-.5 3-3 6-6.5 7.5M13 21l4-10 4 10M14.5 17.5h5"/>',
+  mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21M8.5 21h7"/>',
+  party: '<path d="M4 20l4.5-12 7.5 7.5zM13 4l.5 2M18 6l-1.5 1.5M20 11l-2 .5M15 3.5c1 1.5 1 3-.5 4.5M20.5 8.5c-1.5-.5-3 0-4 1.5"/>',
+  bell: '<path d="M4 18h16M5.5 18a6.5 6.5 0 0113 0M12 8V6M10 6h4M3 21h18"/>',
+  game: '<path d="M7 8h10a4 4 0 014 4v2.5a3 3 0 01-5.3 2L14 14.5h-4l-1.7 2a3 3 0 01-5.3-2V12a4 4 0 014-4z"/><path d="M8 10.5v3M6.5 12h3M15.5 11.5h.01M17.5 13h.01"/>',
+  city: '<path d="M3 21h18M5 21V10l4-2v13M9 21V5l6-2v18M15 21V9l4 2v10M11.5 8h1M11.5 12h1M11.5 16h1"/>',
+  cross: '<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/>',
+  heart: '<path d="M12 20s-8-4.8-8-10.5A4.5 4.5 0 0112 7a4.5 4.5 0 018 2.5C20 15.2 12 20 12 20z"/>',
+  ruler: '<path d="M4 20L20 4M7 17l2 2M10 14l1.5 1.5M13 11l2 2M16 8l1.5 1.5M3 21l3-9 9-9 6 6-9 9z"/>',
+  shirt: '<path d="M8.5 3L4 5.5 2.5 10l3 1V21h13V11l3-1L20 5.5 15.5 3a3.5 3.5 0 01-7 0z"/>',
+  sofa: '<path d="M5 11V8a2 2 0 012-2h10a2 2 0 012 2v3M3 13a2 2 0 014 0v1h10v-1a2 2 0 014 0v5H3zM5 18v2M19 18v2"/>',
+  layout: '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M9 9v11"/>',
+  paw: '<circle cx="7" cy="10" r="1.8"/><circle cx="10.5" cy="6.5" r="1.8"/><circle cx="15" cy="6.5" r="1.8"/><circle cx="18" cy="10" r="1.8"/><path d="M12.5 12c-3 0-5.5 3.5-5.5 5.5 0 1.5 1.3 2.5 3 2.5h5c1.7 0 3-1 3-2.5 0-2-2.5-5.5-5.5-5.5z"/>',
+  tree: '<path d="M12 21v-5M12 3l-6 8h3l-3.5 5h13L14 11h3z"/>',
+  planet: '<circle cx="12" cy="12" r="5.5"/><path d="M4.5 15.5C2 18 2.5 19.5 5 19c2.5-.5 6.5-2.5 10-5.5S20.5 7.5 20 5.5 17 5 14.5 7"/>',
+  chip: '<rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/>',
+  sun: '<circle cx="9" cy="8" r="3"/><path d="M9 2.5v1.2M3.5 8H2.3M5 4l.8.8M13 4l-.8.8M7.5 20h9.5a3.5 3.5 0 00.5-7 5 5 0 00-9.6 1A3 3 0 007.5 20z"/>',
+  volcano: '<path d="M3 21l5-10h8l5 10zM9.5 11l1-3h3l1 3M11 5l-.5-2M13 5l1-2M15 6l2-1.5"/>',
+  fish: '<path d="M3 12c3-5 9-6 13-3l4-3v12l-4-3c-4 3-10 2-13-3z"/><path d="M8 11.5h.01"/>',
+  micro: '<path d="M9 4l4 1-3 9-4-1zM7 18h12M9.5 13.5A5.5 5.5 0 0015 21M14 9a6 6 0 013 6"/>',
+  db: '<ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-13M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8"/>',
+  coins: '<ellipse cx="9" cy="7" rx="6" ry="2.6"/><path d="M3 7v4c0 1.4 2.7 2.6 6 2.6s6-1.2 6-2.6V7M3 11v4c0 1.4 2.7 2.6 6 2.6M15 11.5c3.3 0 6 1.2 6 2.6s-2.7 2.6-6 2.6-6-1.2-6-2.6M9 14.1V18c0 1.4 2.7 2.6 6 2.6s6-1.2 6-2.6v-3.9"/>',
+  trend: '<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>',
+  receipt: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3"/>',
+  hand: '<path d="M2.5 12.5L7 8l4 1.5 2.5-1.5 3 .5 5 4.5M7 8l-4.5 5 5 5 2-1 2 1.5 2-.5 1.5 1 2-1 3.5-4M11 9.5L8.5 13a1.5 1.5 0 002.5 1.5l2-2.5"/>',
+  pie: '<path d="M12 3v9h9a9 9 0 10-9-9z"/><path d="M15 3.5a9 9 0 015.5 5.5H15z"/>',
+  candle: '<path d="M6 3v3M6 15v6M18 3v5M18 17v4M12 6v2M12 15v4"/><rect x="4" y="6" width="4" height="9" rx="1"/><rect x="10" y="8" width="4" height="7" rx="1"/><rect x="16" y="8" width="4" height="9" rx="1"/>',
+  bag: '<path d="M5 8h14l-1 13H6zM9 8V6.5a3 3 0 016 0V8"/>',
+  clip: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M8.5 12.5l2.2 2.2 4.8-4.8"/>',
+  sigma: '<path d="M18 6V4H6l6 8-6 8h12v-2"/>',
+  card: '<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4"/>',
+  jet: '<path d="M21 3L10.5 13.5M21 3l-6.5 18-4-7.5L3 9.5z"/>',
+  stamp: '<path d="M9.5 3.5h5l-1 7h-3zM5 14a2 2 0 012-2h10a2 2 0 012 2v3H5zM4 21h16"/>',
+  sparkle: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
+  thumb: '<path d="M7 11v9H4v-9zM7 11l4-8a2 2 0 012 2v4h5.5a2 2 0 012 2.3l-1.3 7a2 2 0 01-2 1.7H7"/>'
+});
+/* palettes: [from, to, tint] */
+const PAL = {
+  money: ["#0FA57A", "#34D399", "#E7F8F1"], law: ["#4F46E5", "#818CF8", "#EEEEFE"], biz: ["#F59E0B", "#FBBF24", "#FEF5E2"],
+  sci: ["#0284C7", "#38BDF8", "#E6F4FC"], health: ["#E11D48", "#FB7185", "#FDEBEF"], earth: ["#16A34A", "#86C93A", "#EBF7E8"],
+  space: ["#7C3AED", "#A78BFA", "#F2ECFE"], tech: ["#0891B2", "#22D3EE", "#E3F7FB"], design: ["#DB2777", "#F472B6", "#FCEAF4"],
+  media: ["#EA580C", "#FB923C", "#FEF0E6"], people: ["#C026D3", "#E879F9", "#FAEBFC"], gov: ["#1E40AF", "#3B82F6", "#E8EEFC"]
+};
+const JOB = {
+  "ca-chartered-accountant": ["calc", "money"], "cs-company-secretary": ["stamp", "law"], "investment-banking": ["coins", "money"],
+  "financial-analyst": ["trend", "money"], "marketing": ["mega", "biz"], "business-management": ["brief", "biz"], "economics": ["pie", "money"],
+  "taxation-expert": ["receipt", "money"], "manda-advisory-mergers-and-acquisitions": ["hand", "biz"], "certified-management-accountant-cma": ["sigma", "money"],
+  "portfolio-manager": ["pie", "money"], "equity-research": ["candle", "money"], "e-commerce-manager": ["cart", "biz"], "corporate-lawyer": ["gavel", "law"],
+  "digital-commerce-specialist": ["bag", "biz"], "auditor": ["clip", "money"], "risk-manager-frm": ["shield", "law"], "actuary": ["sigma", "sci"],
+  "market-researcher": ["search", "biz"], "asset-management": ["coins", "money"], "banking-corporate-commercial": ["bank", "money"], "fintech-specialist": ["card", "tech"],
+  "policy-analyst": ["landmark", "gov"], "scientific-research": ["micro", "sci"], "data-science": ["db", "tech"], "biotech-biotechnology": ["dna", "earth"],
+  "architecture": ["ruler", "design"], "aviation-commercial-pilot": ["plane", "sci"], "pharmacy": ["pill", "health"], "zoologist-and-wildlife-biologist": ["paw", "earth"],
+  "astronaut": ["rocket", "space"], "robotics-engineer": ["robot", "tech"], "biomedical-engineer": ["pulse", "health"], "nuclear-engineer": ["atom", "space"],
+  "geneticist": ["dna", "health"], "ecologist": ["tree", "earth"], "astronomer": ["planet", "space"], "biochemist": ["flask", "sci"],
+  "environmental-scientist": ["leaf", "earth"], "aerospace-engineer": ["jet", "space"], "quantum-computing-researcher": ["chip", "space"], "meteorologist": ["sun", "sci"],
+  "volcanologist": ["volcano", "media"], "cyber-security-expert": ["lock", "tech"], "oceanographer": ["fish", "sci"], "graphic-designer": ["palette", "design"],
+  "ui-ux-designer": ["layout", "design"], "fashion-designer": ["shirt", "design"], "interior-designer": ["sofa", "design"], "animator-vfx-artist": ["sparkle", "people"],
+  "filmmaker-director": ["clap", "media"], "journalist": ["news", "media"], "content-writer-copywriter": ["pen", "media"], "psychologist": ["brain", "people"],
+  "civil-services-ias-ips-ifs": ["landmark", "gov"], "litigation-lawyer": ["gavel", "law"], "teacher-professor": ["grad", "gov"], "social-worker": ["heartH", "people"],
+  "historian-archaeologist": ["scroll", "biz"], "translator-linguist": ["lang", "people"], "public-relations-specialist": ["mic", "media"], "event-manager": ["party", "people"],
+  "hotel-management-hospitality": ["bell", "biz"], "musician-music-producer": ["music", "people"], "photographer": ["camera", "media"], "game-designer": ["game", "space"],
+  "urban-planner": ["city", "gov"], "doctor-mbbs-physician": ["steth", "health"], "registered-nurse": ["cross", "health"], "performance-marketing-specialist": ["trend", "biz"],
+  "social-media-manager": ["thumb", "design"], "seo-specialist-search-engine-optimisation": ["search", "tech"]
+};
+const jobOf = c => JOB[c.s] || [cIcon(c), { Commerce: "money", Science: "sci", Arts: "design" }[c.st] || "biz"];
+const palOf = c => PAL[jobOf(c)[1]];
+const pStyle = k => { const p = PAL[k] || PAL.biz; return `--j1:${p[0]};--j2:${p[1]};--jt:${p[2]}`; };
+const jStyle = c => pStyle(jobOf(c)[1]);
+const jChip = (c, cls = "") => `<span class="jchip ${cls}" style="${jStyle(c)}">${ic(jobOf(c)[0], 1.9)}</span>`;
+const JTAG = { money: "Finance", law: "Law", biz: "Business", sci: "Science", health: "Health", earth: "Nature", space: "Frontier tech", tech: "Tech", design: "Design", media: "Media", people: "People", gov: "Public life" };
+const jTile = (c, i = 0) => `<a class="jtile" href="#/career/${c.s}" style="${jStyle(c)};--d:${(i % 12) * 30}ms">
+  <span class="jbig">${ic(jobOf(c)[0], 1.2)}</span>
+  ${jChip(c)}
+  <h4>${esc(short(c.n))}</h4>
+  <span class="jtag">${JTAG[jobOf(c)[1]]}</span>
+  <div class="jfoot"><b>${lpa(c.sal)}</b><span>~${c.yr} yrs</span></div></a>`;
 
 /* ---------- ui helpers ---------- */
 let toastT;
@@ -160,6 +250,7 @@ async function home() {
       <div class="tile stat"><div class="n">72</div><div class="l">Case-study simulations based on real events</div></div>
       <div class="tile stat"><div class="n">3<small>weeks</small></div><div class="l">Job simulation that ends in a verified PrepCV</div></div>
     </div>
+    <div class="mq" aria-label="Some of the 72 careers">${[cs.slice(0, 36), cs.slice(36)].map((row, r) => `<div class="mqrow${r ? " rev" : ""}"><div class="mqtrack">${[...row, ...row].map(c => `<a class="mqi" href="#/career/${c.s}" style="${jStyle(c)}">${jChip(c, "xs")}${esc(short(c.n))}</a>`).join("")}</div></div>`).join("")}</div>
   </div></section>
 
   <section class="sec" id="funnel"><div class="wrap">
@@ -206,7 +297,7 @@ async function home() {
         <h3>Your top three, with a match score.</h3>
         <div style="margin-top:18px" id="homeRoles">
           ${(prof ? prof.top.map(s => cs.find(c => c.s === s.s) && { c: cs.find(c => c.s === s.s), m: s.m }).filter(Boolean) : [{ c: pick("Marketing"), m: 91 }, { c: pick("Market Researcher"), m: 86 }, { c: pick("Public Relations Specialist"), m: 82 }]).map(x => `
-          <a class="ui row" href="#/career/${x.c.s}" style="gap:12px"><span class="ccard" style="padding:0;border:0;box-shadow:none;background:none"><span class="ic" style="width:36px;height:36px">${ic(cIcon(x.c))}</span></span><div style="flex:1"><b style="font-size:14px">${esc(short(x.c.n))}</b><div class="bar" style="margin-top:6px"><b style="width:${x.m}%"></b></div></div><span class="match">${x.m}%</span></a>`).join("")}
+          <a class="ui row" href="#/career/${x.c.s}" style="gap:12px">${jChip(x.c,"sm")}<div style="flex:1"><b style="font-size:14px">${esc(short(x.c.n))}</b><div class="bar" style="margin-top:6px"><b style="width:${x.m}%"></b></div></div><span class="match">${x.m}%</span></a>`).join("")}
         </div>
         <p class="muted" style="font-size:13px;margin-top:12px">${prof ? "From your Prepado Assessment." : "Example result. Take the assessment to see yours."}</p>
       </div>
@@ -221,8 +312,8 @@ async function home() {
         <div class="tag">${ic("compass")}Career library</div>
         <h3>72 careers across Science, Commerce and Arts.</h3>
         <p>Starting pay, years to qualify, difficulty and a day in the life.</p>
-        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px" class="mini3">
-          ${["Data Science", "CA (Chartered Accountant)", "UI/UX Designer"].map(pick).map(c => `<div class="ui"><span class="ccard" style="padding:0;border:0;box-shadow:none;background:none"><span class="ic" style="width:34px;height:34px">${ic(cIcon(c))}</span></span><b style="display:block;font-size:14px;margin-top:10px">${esc(short(c.n))}</b><div class="kv">Starting pay</div><b style="font-size:18px;letter-spacing:-.02em">${lpa(c.sal)}</b></div>`).join("")}
+        <div class="jmini">
+          ${["data-science", "ca-chartered-accountant", "ui-ux-designer", "doctor-mbbs-physician", "corporate-lawyer", "aviation-commercial-pilot", "photographer", "psychologist"].map(k => cs.find(c => c.s === k)).filter(Boolean).map(c => `<div class="jm" style="${jStyle(c)}">${jChip(c, "sm")}<b>${esc(short(c.n))}</b><small>${lpa(c.sal)}</small></div>`).join("")}
         </div>
       </a>
       <a class="tile s4 hov mint" href="#/colleges">
@@ -264,7 +355,7 @@ async function home() {
         <p>Real tasks, real tools, team meetings, a live client call and a deadline.</p>
         <div class="win" style="margin-top:22px;border-radius:14px 14px 0 0">
           <div class="winbar"><i></i><i></i>Your simulation: Marketing</div>
-          <div class="bd">${SIM_ROWS.map(r => `<div class="checkrow"><span class="i">${ic(r[0])}</span><div><b>${r[1]}</b><small>${r[2]}</small></div><span class="ok">${ic("check", 3)}</span></div>`).join("")}</div>
+          <div class="bd">${SIM_ROWS.map((r, j) => `<div class="checkrow"><span class="jchip sm" style="${pStyle(SIM_PAL[j % 5])}">${ic(r[0], 1.9)}</span><div><b>${r[1]}</b><small>${r[2]}</small></div><span class="ok">${ic("check", 3)}</span></div>`).join("")}</div>
         </div>
       </a>
       <a class="tile s5 hov" href="#/simulations#cases">
@@ -273,7 +364,7 @@ async function home() {
         <h3>72 one-day cases from real events.</h3>
         <p>Spend one working day as a junior in any career. Read the files, catch the trap, write the memo, get a score out of 100.</p>
         <div class="casebar" style="margin-top:16px">Solve a real business case</div>
-        <div>${["actuary", "litigation-lawyer", "data-science"].map(s => SIMS.find(x => x.s === s)).filter(Boolean).map(x => `<div class="ui" style="padding:12px 14px"><b style="font-size:13.5px;display:block">${esc(x.t)}</b><small class="muted">${esc(x.role)}</small></div>`).join("")}</div>
+        <div>${["actuary", "litigation-lawyer", "data-science"].map(s => SIMS.find(x => x.s === s)).filter(Boolean).map(x => { const c = cs.find(k => k.s === x.s); return `<div class="ui crow" style="${jStyle(c)}">${jChip(c, "sm")}<div><b>${esc(x.t)}</b><small>${esc(x.role)}</small></div></div>`; }).join("")}</div>
       </a>
       <div class="tile s4">
         <div class="tag">${ic("cal")}Saturday masterclass</div>
@@ -499,7 +590,9 @@ function assessResult(p, cs) {
 }
 
 /* ---------- careers ---------- */
-let CF = { q: "", st: "All", sort: "pay" };
+const SIM_PAL = ["biz", "tech", "people", "media", "health"];
+let CF = { q: "", st: "All", sort: "pay", cat: "" };
+const CAT_IC = { money: "coins", law: "gavel", biz: "brief", sci: "micro", health: "steth", earth: "leaf", space: "rocket", tech: "code", design: "palette", media: "camera", people: "heartH", gov: "landmark" };
 async function careersPage() {
   const cs = await careers();
   app.innerHTML = `<div class="page"><div class="wrap">
@@ -507,16 +600,18 @@ async function careersPage() {
     <div class="toolbar"><label class="search">${ic("search")}<input id="q" placeholder="Search careers, skills…" value="${esc(CF.q)}"></label>
       <div class="seg" id="st">${["All", "Science", "Commerce", "Arts"].map(s => `<button class="${CF.st === s ? "on" : ""}" data-v="${s}">${s}</button>`).join("")}</div>
       <div class="seg" id="so">${[["pay", "Highest pay"], ["fast", "Quickest"], ["az", "A to Z"]].map(s => `<button class="${CF.sort === s[0] ? "on" : ""}" data-v="${s[0]}">${s[1]}</button>`).join("")}</div></div>
-    <div class="count" id="cnt"></div><div class="grid" id="grid"></div></div></div>`;
+    <div class="jcats" id="cat">${Object.keys(JTAG).map(k => `<button class="${CF.cat === k ? "on" : ""}" data-v="${k}" style="${pStyle(k)}"><span class="jchip xs">${ic(CAT_IC[k], 2)}</span>${JTAG[k]}<i>${cs.filter(c => jobOf(c)[1] === k).length}</i></button>`).join("")}</div>
+    <div class="count" id="cnt"></div><div class="jgrid" id="grid"></div></div></div>`;
   const draw = () => {
     const q = CF.q.toLowerCase();
-    let l = cs.filter(c => (CF.st === "All" || c.st === CF.st) && (!q || (c.n + " " + c.sk + " " + c.ln).toLowerCase().includes(q)));
+    let l = cs.filter(c => (CF.st === "All" || c.st === CF.st) && (!CF.cat || jobOf(c)[1] === CF.cat) && (!q || (c.n + " " + c.sk + " " + c.ln).toLowerCase().includes(q)));
     l = l.sort(CF.sort === "pay" ? (a, b) => b.sal - a.sal : CF.sort === "fast" ? (a, b) => a.yr - b.yr : (a, b) => a.n.localeCompare(b.n));
     $("#cnt").textContent = `${l.length} career${l.length === 1 ? "" : "s"}`;
-    $("#grid").innerHTML = l.map(careerCard).join("") || `<p class="muted">No careers match that. Try another word.</p>`;
+    $("#grid").innerHTML = l.map(jTile).join("") || `<p class="muted">No careers match that. Try another word.</p>`;
   };
   $("#q").addEventListener("input", e => { CF.q = e.target.value; draw(); });
   $$("#st button").forEach(b => b.addEventListener("click", () => { CF.st = b.dataset.v; $$("#st button").forEach(x => x.classList.toggle("on", x === b)); draw(); }));
+  $$("#cat button").forEach(b => b.addEventListener("click", () => { CF.cat = CF.cat === b.dataset.v ? "" : b.dataset.v; $$("#cat button").forEach(x => x.classList.toggle("on", x.dataset.v === CF.cat)); draw(); }));
   $$("#so button").forEach(b => b.addEventListener("click", () => { CF.sort = b.dataset.v; $$("#so button").forEach(x => x.classList.toggle("on", x === b)); draw(); }));
   draw();
 }
@@ -525,11 +620,11 @@ async function careerPage(slug) {
   const c = cs.find(x => x.s === slug);
   if (!c) return notFound();
   const steps = routeSteps(c.rt);
-  const similar = cs.filter(x => x.st === c.st && x.s !== c.s).sort((a, b) => Math.abs(a.sal - c.sal) - Math.abs(b.sal - c.sal)).slice(0, 3);
+  const similar = cs.filter(x => x.st === c.st && x.s !== c.s).sort((a, b) => Math.abs(a.sal - c.sal) - Math.abs(b.sal - c.sal)).slice(0, 6);
   app.innerHTML = `<div class="page"><div class="wrap">
     <div class="crumbs" style="margin-bottom:18px"><a href="#/">Home</a>·<a href="#/careers">Careers</a>·<span>${esc(short(c.n))}</span></div>
     <div class="dhero">
-      <div class="tile" style="padding:36px"><div class="row" style="gap:12px"><span class="ccard" style="padding:0;border:0;box-shadow:none;background:none"><span class="ic" style="width:54px;height:54px;border-radius:16px">${ic(cIcon(c))}</span></span><span class="pill w">${esc(c.st)}</span></div>
+      <div class="tile" style="padding:36px"><div class="row" style="gap:12px">${jChip(c,"lg")}<span class="pill w">${esc(c.st)}</span></div>
         <h1 style="font-size:clamp(34px,4.6vw,52px);margin:20px 0 10px">${esc(c.n)}</h1><p class="lead">${esc(c.ln || c.sk)}</p>
         <div class="row" style="gap:10px;margin-top:24px;flex-wrap:wrap"><a class="btn pri" href="/sim.html?c=${c.s}">Try the job for a day ${ic("arrow")}</a><a class="btn sec" href="#/compare?a=${c.s}${similar[0] ? "&b=" + similar[0].s : ""}">Compare</a></div></div>
       <a class="tile deep hov" href="/sim.html?c=${c.s}" style="padding:30px">
@@ -559,7 +654,7 @@ async function careerPage(slug) {
       <div class="tile s12"><div class="tag">${ic("tool")}Skills you will use</div><div class="row" style="flex-wrap:wrap;gap:8px;margin-top:6px">${c.sk.replace(/\.$/, "").split(/,\s*|\sand\s/).filter(Boolean).map(s => `<span class="pill w" style="font-size:13px;padding:7px 12px">${esc(s.trim())}</span>`).join("")}</div></div>
       <div class="tile s12" id="ccols"><div class="tag">${ic("college")}Colleges that lead there</div><p class="muted">Loading NIRF 2025 data…</p></div>
     </div>
-    <h3 style="margin:40px 0 16px">Similar careers</h3><div class="grid">${similar.map(careerCard).join("")}</div>
+    <h3 style="margin:40px 0 16px">Similar careers</h3><div class="jgrid">${similar.map(jTile).join("")}</div>
   </div></div>`;
   load("colleges").then(d => {
     const el = $("#ccols"); if (!el) return;
@@ -586,7 +681,7 @@ async function comparePage(params) {
     $("#cmp").innerHTML = [0, 1, 2].map(i => {
       const c = list[i];
       return `<div class="tile cmp-card"><select class="sel" data-i="${i}">${opts(c ? c.s : "")}</select>
-        ${c ? `<div style="margin-top:20px"><div class="row" style="gap:10px"><span class="ccard" style="padding:0;border:0;box-shadow:none;background:none"><span class="ic">${ic(cIcon(c))}</span></span><span class="pill w">${esc(c.st)}</span></div><h3 style="margin-top:14px">${esc(short(c.n))}</h3><p style="font-size:14px;color:var(--ink2)">${esc(c.ln)}</p>
+        ${c ? `<div style="margin-top:20px"><div class="row" style="gap:10px">${jChip(c,"sm")}<span class="pill w">${esc(c.st)}</span></div><h3 style="margin-top:14px">${esc(short(c.n))}</h3><p style="font-size:14px;color:var(--ink2)">${esc(c.ln)}</p>
         <div class="cmp-row"><div class="between"><span>Starting pay ${c.sal === maxSal && uniq("sal") ? '<span class="win-badge">Highest</span>' : ""}</span><b>${lpa(c.sal)}</b></div><div class="bar dk"><b style="width:${Math.min(100, c.sal / 30 * 100)}%"></b></div></div>
         <div class="cmp-row"><div class="between"><span>Years to study ${c.yr === minYr && uniq("yr") ? '<span class="win-badge">Quickest</span>' : ""}</span><b>~${c.yr} yrs</b></div><div class="bar"><b style="width:${Math.min(100, c.yr / 10 * 100)}%"></b></div></div>
         <div class="cmp-row"><div class="between"><span>Difficulty ${c.dl === minDl && uniq("dl") ? '<span class="win-badge">Easiest</span>' : ""}</span><b>${DIFF_TXT[c.dl]}</b></div><div class="bar"><b style="width:${c.dl * 20}%;background:var(--gold)"></b></div></div>
@@ -651,18 +746,18 @@ async function collegePage(id) {
       <div class="tblwrap"><table class="tbl"><thead><tr><th>Course</th><th>Graduated</th><th>Placed</th><th>Higher studies</th><th style="text-align:right">Median salary</th></tr></thead><tbody>
       ${f.p.map(p => `<tr><td><b>${esc(p[0])}</b><div class="muted" style="font-size:12px">${esc(p[1])} batch</div></td><td>${p[2] ?? "–"}</td><td>${p[3] ?? "–"}${p[2] && p[3] != null ? ` <span class="muted">(${Math.round(100 * p[3] / p[2])}%)</span>` : ""}</td><td>${p[5] ?? "–"}</td><td class="r">${p[4] ? "₹" + clLpa(p[4]) + " LPA" : "–"}</td></tr>`).join("")}
       </tbody></table></div>${f.pdf ? `<p class="muted" style="font-size:12px;margin-top:10px">Source: the college's NIRF 2025 data file.</p>` : ""}</div>`).join("")}
-    ${cars.length ? `<h3 style="margin:36px 0 16px">Careers this college can lead to</h3><div class="grid">${cars.map(careerCard).join("")}</div>` : ""}
+    ${cars.length ? `<h3 style="margin:36px 0 16px">Careers this college can lead to</h3><div class="jgrid">${cars.map(jTile).join("")}</div>` : ""}
   </div></div>`;
 }
 
 /* ---------- simulations ---------- */
 const TRACKS = [
-  { k: "marketing", n: "Marketing", ic: "mega", d: "Plan and launch a product campaign", open: true },
-  { k: "hr", n: "Human Resources", ic: "users", d: "Hire for a growing team", open: true },
-  { k: "pr", n: "Public Relations", ic: "globe", d: "Handle a brand story under pressure", open: true },
-  { k: "social", n: "Social Media", ic: "video", d: "Grow a brand page in three weeks", open: true },
-  { k: "ecom", n: "E-commerce", ic: "cart", d: "Run a marketplace store launch", open: false },
-  { k: "supply", n: "Supply Chain", ic: "box", d: "Plan shipments for a festive sale", open: false }
+  { k: "marketing", pal: "biz", n: "Marketing", ic: "mega", d: "Plan and launch a product campaign", open: true },
+  { k: "hr", pal: "people", n: "Human Resources", ic: "users", d: "Hire for a growing team", open: true },
+  { k: "pr", pal: "media", n: "Public Relations", ic: "globe", d: "Handle a brand story under pressure", open: true },
+  { k: "social", pal: "design", n: "Social Media", ic: "video", d: "Grow a brand page in three weeks", open: true },
+  { k: "ecom", pal: "tech", n: "E-commerce", ic: "cart", d: "Run a marketplace store launch", open: false },
+  { k: "supply", pal: "earth", n: "Supply Chain", ic: "box", d: "Plan shipments for a festive sale", open: false }
 ];
 async function simsPage() {
   await careers();
@@ -670,19 +765,19 @@ async function simsPage() {
     <div class="page-head"><div class="crumbs"><a href="#/">Home</a>·<span>Simulations</span></div><h1>Do <span>the real job.</span></h1><p class="lead">Two ways in: a 3-week Prepado job simulation on a real team, or a one-day case study for any of 72 careers.</p></div>
     <div class="bento">
       <div class="tile s7 mint" style="padding-bottom:0"><div class="tag">${ic("brief")}3-week job simulation</div><h3>Pick a team. Work like a junior.</h3><p>Real task, real tools, team meetings, a client call and a Friday deadline. Ends in a performance report and your PrepCV.</p>
-        <div class="win" style="margin-top:22px;border-radius:14px 14px 0 0"><div class="winbar"><i></i><i></i>Your simulation: Marketing</div><div class="bd">${SIM_ROWS.map(r => `<div class="checkrow"><span class="i">${ic(r[0])}</span><div><b>${r[1]}</b><small>${r[2]}</small></div><span class="ok">${ic("check", 3)}</span></div>`).join("")}</div></div></div>
+        <div class="win" style="margin-top:22px;border-radius:14px 14px 0 0"><div class="winbar"><i></i><i></i>Your simulation: Marketing</div><div class="bd">${SIM_ROWS.map((r, j) => `<div class="checkrow"><span class="jchip sm" style="${pStyle(SIM_PAL[j % 5])}">${ic(r[0], 1.9)}</span><div><b>${r[1]}</b><small>${r[2]}</small></div><span class="ok">${ic("check", 3)}</span></div>`).join("")}</div></div></div>
       <div class="tile s5"><div class="tag">${ic("layers")}Tracks</div><h3>Open now and on the way.</h3>
-        <div style="margin-top:14px">${TRACKS.map(t => `<a class="checkrow" href="#/sim3/${t.k}" style="grid-template-columns:30px 1fr auto"><span class="i">${ic(t.ic)}</span><div><b>${t.n}</b><small>${t.d}</small></div><span class="pill ${t.open ? "dark" : "w"}">${t.open ? "Open now" : "Opens Jan"}</span></a>`).join("")}</div></div>
+        <div style="margin-top:14px">${TRACKS.map(t => `<a class="checkrow" href="#/sim3/${t.k}" style="grid-template-columns:40px 1fr auto"><span class="jchip sm" style="${pStyle(t.pal)}">${ic(t.ic, 1.9)}</span><div><b>${t.n}</b><small>${t.d}</small></div><span class="pill ${t.open ? "dark" : "w"}">${t.open ? "Open now" : "Opens Jan"}</span></a>`).join("")}</div></div>
     </div>
     <div class="sec-head" id="cases" style="margin-top:64px"><div><div class="k">${ic("file").replace("<svg", '<svg width="16" height="16"')}One-day case studies</div><h2 style="font-size:clamp(28px,3.6vw,40px)">72 cases, based on <span class="hl">real events.</span></h2></div>
       <label class="search" style="max-width:360px">${ic("search")}<input id="q" placeholder="Search cases or careers…"></label></div>
-    <div class="grid" id="grid"></div></div></div>`;
+    <div class="sgrid" id="grid"></div></div></div>`;
   const byS = Object.fromEntries(CAREERS.map(c => [c.s, c]));
   const draw = q => {
     q = (q || "").toLowerCase();
     $("#grid").innerHTML = SIMS.filter(s => !q || (s.t + s.role + (byS[s.s] ? byS[s.s].n : "")).toLowerCase().includes(q)).map(s => {
       const c = byS[s.s];
-      return `<a class="ccard" href="/sim.html?c=${s.s}"><div class="top"><span class="ic">${ic(c ? cIcon(c) : "file")}</span><span class="pill w">${c ? esc(short(c.n)) : ""}</span></div><div><h4>${esc(s.t)}</h4><p>${esc(s.role)} · ${esc(s.org)}</p></div><div class="meta"><div>Steps<b>${s.h}</b></div><div>Score<b>/100</b></div><div>Time<b>1 day</b></div></div></a>`;
+      return `<a class="scase" href="/sim.html?c=${s.s}" style="${c ? jStyle(c) : pStyle("biz")}"><div class="band"><span class="bi">${ic(c ? jobOf(c)[0] : "file", 1.9)}</span><span class="bn">${c ? esc(short(c.n)) : "Case"}</span><span class="bl">Case</span><span class="bg">${ic(c ? jobOf(c)[0] : "file", 1.2)}</span></div><div class="bd"><h4>${esc(s.t)}</h4><p>${esc(s.role)} · ${esc(s.org)}</p><div class="meta"><span>${ic("layers")}${s.h} steps</span><span>${ic("target")}Score /100</span><span>${ic("clock")}1 day</span></div></div></a>`;
     }).join("");
   };
   $("#q").addEventListener("input", e => draw(e.target.value));

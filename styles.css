@@ -464,3 +464,82 @@ h1,h2,.as-q{color:var(--ink)}
 
 .nav nav a{white-space:nowrap}
 @media (max-width:1180px){.nav nav a{padding:8px 9px;font-size:13.5px}}
+
+/* ===================== v3: colourful job icons, career bento, brighter sections ===================== */
+.jchip{--j1:#2C8D93;--j2:#5FA9AA;flex:none;width:52px;height:52px;border-radius:16px;display:inline-flex;align-items:center;justify-content:center;color:#fff;background:linear-gradient(140deg,var(--j1),var(--j2));box-shadow:0 1px 0 rgba(255,255,255,.45) inset,0 10px 22px -10px var(--j1);position:relative}
+.jchip:after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0) 55%);pointer-events:none}
+.jchip svg{width:26px;height:26px;position:relative;z-index:1}
+.jchip.lg{width:64px;height:64px;border-radius:20px}.jchip.lg svg{width:32px;height:32px}
+.jchip.sm{width:38px;height:38px;border-radius:12px}.jchip.sm svg{width:19px;height:19px}
+.jchip.xs{width:26px;height:26px;border-radius:8px;box-shadow:0 6px 12px -6px var(--j1)}.jchip.xs svg{width:14px;height:14px}
+.checkrow:has(.jchip.sm){grid-template-columns:38px 1fr 20px}
+
+.jgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:14px}
+.jtile{position:relative;overflow:hidden;aspect-ratio:1/1;display:flex;flex-direction:column;align-items:flex-start;padding:18px;border-radius:24px;background:linear-gradient(160deg,rgba(255,255,255,.92) 30%,var(--jt));-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.8);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 16px 34px -20px rgba(14,46,59,.35);transition:transform .35s var(--ease),box-shadow .35s;animation:jin .5s var(--ease) both;animation-delay:var(--d)}
+.jtile:hover{transform:translateY(-5px);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 24px 44px -20px var(--j1)}
+.jtile:hover .jchip{transform:rotate(-6deg) scale(1.06)}
+.jtile .jchip{transition:transform .35s var(--ease)}
+.jtile .jbig{position:absolute;right:-22px;bottom:-22px;color:var(--j1);opacity:.09;transform:rotate(-12deg);pointer-events:none}
+.jtile .jbig svg{width:130px;height:130px}
+.jtile h4{margin-top:14px;font-size:16.5px;line-height:1.2;letter-spacing:-.015em;color:var(--ink)}
+.jtile .jtag{margin-top:6px;font-size:11px;font-weight:650;color:var(--j1);background:#fff;border-radius:99px;padding:3px 9px;box-shadow:0 1px 2px rgba(14,46,59,.06)}
+.jtile .jfoot{margin-top:auto;width:100%;display:flex;align-items:baseline;justify-content:space-between;gap:6px;position:relative}
+.jtile .jfoot b{font-size:17px;letter-spacing:-.02em;color:var(--ink)}
+.jtile .jfoot span{font-size:11.5px;color:var(--muted);font-weight:600}
+@keyframes jin{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+
+.jcats{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 18px}
+.jcats button{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.85);background:linear-gradient(160deg,#fff,var(--jt));border-radius:99px;padding:5px 12px 5px 5px;font:inherit;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer;box-shadow:0 6px 16px -12px rgba(14,46,59,.4);transition:transform .2s,box-shadow .2s}
+.jcats button i{font-style:normal;font-size:11px;color:var(--j1);background:#fff;border-radius:99px;padding:1px 7px}
+.jcats button:hover{transform:translateY(-1px)}
+.jcats button.on{background:linear-gradient(140deg,var(--j1),var(--j2));color:#fff;box-shadow:0 10px 20px -10px var(--j1)}
+.jcats button.on .jchip{background:rgba(255,255,255,.22);box-shadow:none}
+
+/* home: career mini bento + marquee + case rows */
+.jmini{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:22px}
+.jm{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:12px;border-radius:16px;background:linear-gradient(160deg,#fff 35%,var(--jt));border:1px solid rgba(255,255,255,.9);box-shadow:0 8px 20px -14px rgba(14,46,59,.35)}
+.jm b{font-size:13px;line-height:1.2;color:var(--ink)}
+.jm small{font-size:12px;font-weight:650;color:var(--j1)}
+.mq{margin-top:18px;display:grid;gap:10px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);overflow:hidden}
+.mqrow{overflow:hidden}
+.mqtrack{display:flex;gap:10px;width:max-content;animation:mq 90s linear infinite}
+.mqrow.rev .mqtrack{animation-direction:reverse;animation-duration:100s}
+.mq:hover .mqtrack{animation-play-state:paused}
+.mqi{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;padding:6px 14px 6px 6px;border-radius:99px;font-size:13px;font-weight:600;color:var(--ink);background:linear-gradient(160deg,rgba(255,255,255,.95),var(--jt));border:1px solid rgba(255,255,255,.9);box-shadow:0 6px 16px -12px rgba(14,46,59,.4)}
+.mqi:hover{color:var(--j1)}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.mqtrack{animation:none}.jtile{animation:none}}
+.ui.crow{display:flex;align-items:center;gap:12px;padding:10px 12px;background:linear-gradient(160deg,#fff 40%,var(--jt))}
+.ui.crow b{font-size:13.5px;display:block;line-height:1.25}
+.ui.crow small{font-size:12px;color:var(--j1);font-weight:600}
+
+/* simulations: colourful case cards */
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.scase{display:flex;flex-direction:column;border-radius:22px;overflow:hidden;background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.85);box-shadow:0 16px 34px -20px rgba(14,46,59,.35);transition:transform .35s var(--ease),box-shadow .35s}
+.scase:hover{transform:translateY(-4px);box-shadow:0 24px 44px -20px var(--j1)}
+.scase .band{position:relative;overflow:hidden;display:flex;align-items:center;gap:10px;padding:14px 16px;color:#fff;background:linear-gradient(135deg,var(--j1),var(--j2))}
+.scase .bi{width:36px;height:36px;border-radius:11px;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center}
+.scase .bi svg{width:19px;height:19px}
+.scase .bn{font-size:13.5px;font-weight:650;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.scase .bl{font-size:11px;font-weight:700;background:rgba(255,255,255,.24);padding:3px 9px;border-radius:99px;position:relative;z-index:1}
+.scase .bg{position:absolute;right:-10px;top:-16px;opacity:.16;transform:rotate(-14deg)}
+.scase .bg svg{width:86px;height:86px}
+.scase .bd{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.scase h4{font-size:16.5px;line-height:1.28;color:var(--ink)}
+.scase p{font-size:13px;color:var(--ink2);line-height:1.45}
+.scase .meta{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px;padding-top:8px}
+.scase .meta span{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;color:var(--j1);background:var(--jt);border-radius:99px;padding:4px 9px}
+.scase .meta svg{width:13px;height:13px}
+
+@media (max-width:620px){
+  .jgrid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .jtile{padding:14px;border-radius:20px}
+  .jtile h4{font-size:14.5px;margin-top:10px}
+  .jtile .jchip{width:44px;height:44px;border-radius:14px}.jtile .jchip svg{width:22px;height:22px}
+  .jtile .jfoot b{font-size:15px}
+  .jtile .jtag{font-size:10.5px}
+  .jmini{grid-template-columns:repeat(2,1fr)}
+  .jcats{flex-wrap:nowrap;overflow-x:auto;margin-left:-16px;margin-right:-16px;padding:2px 16px 6px;scrollbar-width:none}
+  .jcats::-webkit-scrollbar{display:none}
+  .jcats button{flex:none}
+}
