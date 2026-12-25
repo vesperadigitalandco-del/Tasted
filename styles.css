@@ -456,7 +456,7 @@ h1,h2,.as-q{color:var(--ink)}
   .ft{min-height:190px;padding:18px;border-radius:24px}
   .ft h3{font-size:19px;margin-top:18px}
   .ft p{font-size:13px}
-  .pip2{width:104px;left:12px;bottom:12px;border-radius:16px}
+  .pip2{width:88px;left:10px;bottom:10px;border-radius:14px}
   .hstage .photo{height:280px}
 }
 @media (max-width:980px){.hstage .inner{margin-top:-70px}}
