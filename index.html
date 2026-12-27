@@ -4309,6 +4309,7 @@ function spLakh(s) {
   return [a, b];
 }
 const spShortCost = s => String(s || "").replace(/^about\s+/i, "").replace(/\s*\(.*$/, "").replace(/\s+a year\b/gi, "");
+const spCostLabel = t => { t = String(t || "").replace(/\s*\(.*$/, ""); return /\bfor (the|about|\d)|months/i.test(t) ? "whole course" : /tuition alone/i.test(t) ? "per year, tuition only" : "per year, all in"; };
 const spRank = () => String(SUPP_AB.unis.ranking || "").replace(/\.\s*$/, "");
 function spUniCard(u, i, max) {
   const L = spLakh(u.total);
@@ -4317,7 +4318,7 @@ function spUniCard(u, i, max) {
     <span class="sp-rank">#${u.rank}</span>
     <span class="sp-uflag" aria-hidden="true">${u.flag || "🎓"}</span>
     <span class="sp-uname"><b>${esc(u.short || u.name)}</b><small>${esc(u.city || "")}${u.country ? ", " + esc(u.country) : ""}</small></span>
-    <span class="sp-ucost"><b>${esc(spShortCost(u.total))}</b><small>${/\b(years?|months?|programme)\b|tuition alone/i.test(u.total||"") ? "whole course" : "per year, all in"}</small></span>
+    <span class="sp-ucost"><b>${esc(spShortCost(u.total))}</b><small>${spCostLabel(u.total)}</small></span>
   </summary>${bar}
   <div class="sp-ubody">
     <p class="sp-ufull">${esc(u.name)}${u.known ? ` · <em>${esc(u.known)}</em>` : ""}</p>
