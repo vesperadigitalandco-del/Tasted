@@ -4317,7 +4317,7 @@ function spUniCard(u, i, max) {
     <span class="sp-rank">#${u.rank}</span>
     <span class="sp-uflag" aria-hidden="true">${u.flag || "🎓"}</span>
     <span class="sp-uname"><b>${esc(u.short || u.name)}</b><small>${esc(u.city || "")}${u.country ? ", " + esc(u.country) : ""}</small></span>
-    <span class="sp-ucost"><b>${esc(spShortCost(u.total))}</b><small>per year, all in</small></span>
+    <span class="sp-ucost"><b>${esc(spShortCost(u.total))}</b><small>${/\b(years?|months?|programme)\b|tuition alone/i.test(u.total||"") ? "whole course" : "per year, all in"}</small></span>
   </summary>${bar}
   <div class="sp-ubody">
     <p class="sp-ufull">${esc(u.name)}${u.known ? ` · <em>${esc(u.known)}</em>` : ""}</p>
