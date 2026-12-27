@@ -1708,7 +1708,7 @@ a.rg-tile:hover{transform:translate(-2px,-2px) rotate(-.6deg);box-shadow:6px 6px
 .sp-dglow{position:absolute;right:-90px;top:-90px;width:300px;height:300px;border-radius:50%;background:var(--lc);opacity:.22;filter:blur(2px)}
 .sp-dglow:after{content:"";position:absolute;inset:40px;border-radius:50%;border:2px dashed var(--ink);opacity:.35;animation:spRot 30s linear infinite}
 @keyframes spRot{to{transform:rotate(360deg)}}
-.sp-dhero>*{position:relative}
+.sp-dhero>*:not(.sp-dglow){position:relative}
 .sp-dtop{display:flex;gap:8px;flex-wrap:wrap}
 .sp-pill-l,.sp-pill-d{color:var(--ink);border-color:var(--ink);background:#fff}
 .sp-soon{color:var(--ink);border-color:var(--ink);background:#fff}
@@ -1814,6 +1814,19 @@ a.rg-tile:hover{transform:translate(-2px,-2px) rotate(-.6deg);box-shadow:6px 6px
 .sp-hbx span{font-family:var(--fh);font-weight:800;font-size:15px;padding:6px 12px;border-radius:999px;background:#fff;color:var(--ink);border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink)}
 .sp-hbx span:nth-child(odd){transform:rotate(-3deg)}.sp-hbx span:nth-child(3n){transform:rotate(4deg)}
 @media(max-width:700px){.sp-homeband{grid-template-columns:1fr}.sp-hbx{justify-content:flex-start}}
+
+@media(max-width:560px){.sp-grid{grid-template-columns:1fr 1fr;gap:12px}
+  .sp-tile{padding:14px 12px 12px;min-height:0;border-radius:18px;box-shadow:3px 3px 0 var(--ink);gap:6px}
+  .sp-tile:after{width:84px;height:84px;right:-30px;top:-30px}
+  .sp-emo{width:40px;height:40px;font-size:21px;border-radius:12px}
+  .sp-lanechip{display:none}
+  .sp-tile h3{font-size:18.5px}
+  .sp-tile p{font-size:12.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .sp-tm{flex-direction:column;align-items:flex-start;gap:6px;font-size:12px}
+  .sp-tasteflag{top:16px;right:10px;bottom:auto;font-size:10px}
+  .sp-strip .sp-tile{width:200px}
+  .sp-strip .sp-lanechip{display:inline-block}}
+@media(max-width:640px){.top .logo{flex:none}.top .nav{min-width:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.top .nav::-webkit-scrollbar{display:none}.top .nav>*{flex:none}}
 </style></head>
 <body><div id="app"></div>
 <!-- career-dna-engine:start (inlined from engine/career-dna.js by tools/build-engine.mjs so the report needs no extra download) -->
@@ -2863,6 +2876,7 @@ function footer() {
 function page(cur, body) {
   app.innerHTML = topbar(cur) + `<main>${body}</main>` + footer();
   window.scrollTo(0, 0);
+  { const cn = document.querySelector(".top .nav .cur"), nv = cn && cn.parentElement; if (nv && nv.scrollWidth > nv.clientWidth) nv.scrollLeft = Math.max(0, cn.offsetLeft - nv.offsetLeft - 40); }
 }
 window.addEventListener("scroll", () => { const t = $("#top"); if (t) t.classList.toggle("scrolled", scrollY > 8); }, { passive: true });
 
@@ -3957,13 +3971,13 @@ function clCareerPanelHTML(name) {
 // Facts researched 27 Dec 2026 from official exam sites and news (see each kit's sources). Dates change: always point students to the official site.
 const SUPP_CHECKED = "27 Dec 2026";
 const SP_LANES = {
-  pcm: { n: "Engineering & science", s: "Engineering", e: "⚙️", c: "#3A6FF7", bg: "#E7EEFF" },
-  pcb: { n: "Medical & life science", s: "Medical", e: "🩺", c: "#2F9E6B", bg: "#E1F4E9" },
+  pcm: { n: "Engineering & science", s: "Science · PCM", e: "⚙️", c: "#3A6FF7", bg: "#E7EEFF" },
+  pcb: { n: "Medical & life science", s: "Science · PCB", e: "🩺", c: "#2F9E6B", bg: "#E1F4E9" },
   management: { n: "BBA · BMS · IPM", s: "BBA · IPM", e: "📊", c: "#FF8A1F", bg: "#FFEBD7" },
   commerce: { n: "Commerce & media", s: "Commerce", e: "🗞️", c: "#D9A300", bg: "#FFF3CC" },
   pro: { n: "CA · CMA · CS · ACCA", s: "CA · CMA", e: "🧾", c: "#E5484D", bg: "#FDE4E4" },
   law: { n: "Law", s: "Law", e: "⚖️", c: "#7C4DFF", bg: "#EEE7FF" },
-  design: { n: "Design & hotel", s: "Design", e: "🎨", c: "#E0479A", bg: "#FDE5F1" } };
+  design: { n: "Design & hotel", s: "Design · hotel", e: "🎨", c: "#E0479A", bg: "#FDE5F1" } };
 const SP_LANE_ORDER = ["pcm", "pcb", "management", "commerce", "pro", "law", "design"];
 const SP_SHORT = { "jee-main": "Jan & Apr 2027", "jee-advanced": "23 May 2027", "mht-cet-pcm": "Apr–May 2027", bitsat: "Apr & May", nata: "Mar–Jun", "iiser-iat": "6 Jun 2027",
   "neet-ug": "Usually May", "mht-cet-pcb": "Apr–May 2027", "nursing-cet": "May 2027", "cuet-science": "Usually May", "ipmat-indore": "24 Apr 2027", "ipmat-rohtak": "Usually May",
