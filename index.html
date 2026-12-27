@@ -1926,6 +1926,8 @@ a.rg-tile:hover{transform:translate(-2px,-2px) rotate(-.6deg);box-shadow:6px 6px
 .sp-sch h3{font-size:20px;line-height:1.12;margin-bottom:8px}
 .sp-sch p{font-size:14px;margin-top:4px;line-height:1.4}
 .sp-schnote{color:var(--muted)}
+
+#sp-abroad,#sp-all{scroll-margin-top:84px}
 </style></head>
 <body><div id="app"></div>
 <!-- career-dna-engine:start (inlined from engine/career-dna.js by tools/build-engine.mjs so the report needs no extra download) -->
@@ -4306,7 +4308,8 @@ function spLakh(s) {
   const k = /crore/i.test(m[3]) ? 100 : 1; const a = parseFloat(m[1]) * k, b = m[2] ? parseFloat(m[2]) * k : a;
   return [a, b];
 }
-const spShortCost = s => String(s || "").replace(/^about\s+/i, "").replace(/\s*\(.*$/, "");
+const spShortCost = s => String(s || "").replace(/^about\s+/i, "").replace(/\s*\(.*$/, "").replace(/\s+a year\b/gi, "");
+const spRank = () => String(SUPP_AB.unis.ranking || "").replace(/\.\s*$/, "");
 function spUniCard(u, i, max) {
   const L = spLakh(u.total);
   const bar = L ? `<div class="sp-ubar" aria-hidden="true"><i style="left:${(L[0] / max * 100).toFixed(1)}%;width:${Math.max(2, (L[1] - L[0]) / max * 100).toFixed(1)}%"></i><b style="left:${(L[0] / max * 100).toFixed(1)}%"></b></div>` : "";
@@ -4350,7 +4353,7 @@ function spAbroadSectionHTML() {
     <div class="sp-abroutes">${ab.routes.map((r, i) => `<a class="sp-abr" href="#abroad-route-${r.id}" style="--rc:${SP_ROUTE_COL[r.id] || "#1E6FD9"};--d:${i * 50}ms"><span class="sp-abre">${r.emoji}</span><b>${esc(r.title)}</b><small>${esc(r.tagline)}</small><span class="go">→</span></a>`).join("")}</div>
 
     <div class="sp-abhead"><h3 class="sp-abh">Top universities & what they cost</h3><a class="btn sm white" href="#abroad-unis">See all lists →</a></div>
-    <p class="sp-abnote">${esc(ab.unis.ranking)}. Tap a university for tuition, living costs and aid.</p>
+    <p class="sp-abnote">${esc(spRank())}. Tap a university for tuition, living costs and aid.</p>
     <div class="sp-unilist">${spUniList("top20", 5)}</div>
     <a class="sp-more" href="#abroad-unis">See all top 20, plus the best for MBA, engineering, medicine, law and business →</a>
 
@@ -4394,7 +4397,7 @@ function renderAbroadUnis(key) {
     <p class="sp-abnote">${esc(note)}</p>
     <div class="sp-unilist big">${spUniList(key)}</div>
     <p class="sp-fine" style="margin:18px 0 0">${spFxLine()}</p>
-    <details class="sp-src"><summary>Where this comes from</summary><p>Each university's own fees and cost-of-attendance pages (linked inside each card), checked on ${SUPP_CHECKED}. Rankings: ${esc(SUPP_AB.unis.ranking)}; subject lists from QS subject rankings 2026 and the FT Global MBA Ranking 2026.</p></details>
+    <details class="sp-src"><summary>Where this comes from</summary><p>Each university's own fees and cost-of-attendance pages (linked inside each card), checked on ${SUPP_CHECKED}. Rankings: ${esc(spRank())}; subject lists from QS subject rankings 2026 and the FT Global MBA Ranking 2026.</p></details>
     <div style="height:50px"></div>
   </div></div>`);
   $$("[data-f]").forEach(b => b.onclick = () => setHash("abroad-unis/" + b.dataset.f));
