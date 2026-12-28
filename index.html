@@ -1941,6 +1941,7 @@ a.rg-tile:hover{transform:translate(-2px,-2px) rotate(-.6deg);box-shadow:6px 6px
   background:radial-gradient(110% 90% at 100% 0%,#FFC53D 0%,transparent 40%),radial-gradient(90% 80% at 0% 100%,#3A6FF7 0%,transparent 55%),linear-gradient(135deg,#7C4DFF 0%,#5B2BD6 50%,#2A1A8C 100%)}
 .cp-hcard:after{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Ccircle cx='2' cy='2' r='1.1' fill='%23fff' fill-opacity='.18'/%3E%3C/svg%3E");pointer-events:none}
 .cp-hcard>*{position:relative;z-index:1}
+.cp-hcard .btn.white{color:var(--ink)}
 .cp-pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:999px;border:1.5px solid rgba(255,255,255,.55);color:#fff;background:rgba(255,255,255,.12)}
 .cp-hcard h1{font-size:clamp(40px,7.4vw,78px);margin:16px 0 14px;max-width:780px}
 .cp-hcard h1 em{font-family:var(--fn);font-style:normal;font-weight:600;color:var(--gold);letter-spacing:0;font-size:1.08em;display:inline-block;transform:rotate(-2deg)}
@@ -4783,7 +4784,7 @@ const cpFmtS = s => new Date(s + "T12:00:00+05:30").toLocaleDateString("en-IN", 
 function cpStatus(c) {
   const now = new Date();
   if (now < new Date(c.opens + "T00:00:00+05:30")) return { k: "soon", t: "Opens " + cpFmtS(c.opens), s: "Coming soon" };
-  if (now <= cpD(c.closes)) { const d = Math.ceil((cpD(c.closes) - now) / 864e5); return { k: "open", t: d <= 1 ? "Last day to join" : d + " days left to join", s: "Open now" }; }
+  if (now <= cpD(c.closes)) { const d = Math.floor((cpD(c.closes) - now) / 864e5); return { k: "open", t: d < 1 ? "Last day to join" : d === 1 ? "1 day left to join" : d + " days left to join", s: "Open now" }; }
   if (now <= cpD(c.finale)) return { k: "live", t: "Finale " + cpFmtS(c.finale), s: "Rounds on" };
   return { k: "done", t: "Ended " + cpFmtS(c.finale), s: "Results out" };
 }
