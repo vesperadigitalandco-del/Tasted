@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow">
 <title>TastED · Taste before you choose</title>
 <meta name="description" content="Try real questions from JEE, NEET, CA and more. See what you enjoy before the big decision.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -3298,7 +3297,7 @@ function renderHome() {
     </div>
     <a class="sp-homeband" href="#supplements"><div><span class="sp-pill">💊 Supplements · new</span><h3>Know the exam. Get the prep kit.</h3><p>${SUPP.tracks.length} entrance exams after 12th: how tough they are, how to prepare, the best free stuff, and a Plan B for each.</p></div>
       <div class="sp-hbx" aria-hidden="true">${["JEE","NEET","IPMAT","NPAT","CA","CLAT","NID","CUET","MHT-CET"].map(x => "<span>" + x + "</span>").join("")}</div></a>
-    <a class="cp-homeband" href="#compete"><div><span class="cp-pill">🏆 Competitions · preview</span><h3>Compete in the career before you choose it.</h3><p>Real case competitions run by colleges for 12th pass and 1st to 3rd year. Moots, hackathons, design sprints and business cases, with a certificate for every finisher.</p></div>
+    <a class="cp-homeband" href="#compete"><div><span class="cp-pill">🏆 Competitions · early look</span><h3>Compete in the career before you choose it.</h3><p>Real case competitions run by colleges for 12th pass and 1st to 3rd year. Moots, hackathons, design sprints and business cases, with a certificate for every finisher.</p></div>
       <div class="cp-hbx" aria-hidden="true">${["Case","Moot","Hackathon","Design sprint","Pitch","Audit"].map(x => "<span>" + x + "</span>").join("")}</div></a>
   </div></section>
 
@@ -4812,7 +4811,7 @@ function cpFiltered() {
     && (!q || [c.title, c.tag, c.kind, c.host, CP_FIELDS[c.f].n, ...c.careers].join(" ").toLowerCase().includes(q)))
     .sort((a, b) => { const o = { open: 0, soon: 1, live: 2, done: 3 }; const sa = o[cpStatus(a).k], sb = o[cpStatus(b).k]; return sa - sb || cpD(a.closes) - cpD(b.closes); });
 }
-const cpPreviewBar = () => `<div class="cp-prev">🧪 <b>Preview</b> · Every competition here is a sample to show the idea. No real college is listed yet, and nothing you type is sent anywhere.</div>`;
+const cpPreviewBar = () => `<div class="cp-prev">🧪 <b>Early look</b> · The competitions here are samples that show how this will work. Real college competitions are coming soon, and nothing you type is sent anywhere yet.</div>`;
 function renderCompete() {
   const regs = cpRegs(), mine = CP.filter(c => regs[c.id]);
   const open = CP.filter(c => cpStatus(c).k === "open").length;
@@ -4821,7 +4820,7 @@ function renderCompete() {
   page("compete", `<div class="cp">${cpPreviewBar()}
   <section class="cp-hero dotgrid"><div class="wrap"><div class="cp-hcard">
     <div class="cp-float" aria-hidden="true">${floaters.map(([t, r, c], i) => `<span style="--r:${r}deg;--c:${c};--i:${i}">${t}</span>`).join("")}</div>
-    <span class="cp-pill">🏆 Competitions · preview</span>
+    <span class="cp-pill">🏆 Competitions · early look</span>
     <h1>Don't just read about it. <em>Compete in it.</em></h1>
     <p class="cp-lead">Real case competitions run by colleges, made for 12th pass and 1st to 3rd year students. Solve the kind of problem a lawyer, engineer, designer or doctor solves, get judged by faculty, and walk away with a certificate.</p>
     <div class="cp-stats"><span><b>${CP.length}</b> sample competitions</span><span><b>${CP_FIELD_ORDER.length}</b> fields</span><span><b>${open}</b> open now</span><span><b>1</b> certificate for every finisher</span></div>
@@ -4860,7 +4859,7 @@ function renderCompete() {
     <div><span class="kicker">for colleges</span><h2>Run your speciality's competition on TastED.</h2><p>Meet students who are choosing your field right now, judged on real work. You bring the case and the judges; TastED runs the rest.</p></div>
     <div class="cp-hbx" aria-hidden="true">${["Engineering", "B-school", "Law", "Design", "Medical", "Commerce", "Media", "Science"].map(x => "<span>" + x + "</span>").join("")}</div></a></div></section>
 
-  <div class="wrap"><p class="cp-fine">Preview only. All competitions, hosts, dates and case details on this page are samples made to show how the section would work. No college has partnered with TastED for these yet. Registration here only saves on this device.</p></div>
+  <div class="wrap"><p class="cp-fine">Early look. All competitions, hosts, dates and case details on this page are samples made to show how the section will work. No college has partnered with TastED for these yet. Registration here only saves on this device.</p></div>
   </div>`);
   const draw = () => {
     const list = cpFiltered(), g = $("#cpgrid"); if (!g) return;
@@ -4933,11 +4932,11 @@ function renderComp(id) {
       <div class="cp-box"><h2>Warm up</h2><p style="color:var(--muted);margin-bottom:12px">Try a taste test or open the prep kits for this field before Round 1.</p><div class="cp-tags"><a href="#tests">🍽️ Taste tests</a><a href="#supplements">💊 Supplements</a></div></div>
     </div>
   </div></section>
-  <div class="wrap"><p class="cp-fine">Sample competition for the preview. The host, dates and case are made up to show how this section would work.</p></div>
+  <div class="wrap"><p class="cp-fine">Sample competition for this early look. The host, dates and case are made up to show how this section would work.</p></div>
   <div class="cp-bar"><div><b>${esc(c.title)}</b>${st.t}</div>${reg ? `<a class="btn sm leaf" href="#comp-cert-${c.id}">You're in ✓</a>` : st.k === "open" ? `<button class="btn sm" data-cpreg>Register free</button>` : st.k === "soon" ? `<button class="btn sm white" data-cpremind>🔔 Remind me</button>` : `<a class="btn sm white" href="#comp-cert-${c.id}">Certificate</a>`}</div>
   </div>`);
   $$("[data-cpreg]").forEach(b => b.onclick = () => cpRegister(c));
-  $$("[data-cpremind]").forEach(b => b.onclick = () => toast("Preview: reminders turn on at launch."));
+  $$("[data-cpremind]").forEach(b => b.onclick = () => toast("Early look: reminders turn on at launch."));
   $$("[data-cpshare]").forEach(b => b.onclick = async () => {
     const text = `${c.title} on TastED: ${c.tag}`;
     try { if (navigator.share) { await navigator.share({ title: c.title, text, url: location.href }); return; } await navigator.clipboard.writeText(text + " " + location.href); toast("Link copied"); } catch (e) {} });
@@ -4949,7 +4948,7 @@ function cpRegister(c) {
   m.innerHTML = `<div class="sheet cp" style="${cpVars(c)}" role="dialog" aria-modal="true" aria-labelledby="cprt"><button class="btn sm white x" data-x aria-label="Close">✕</button>
     <h3 id="cprt">Join ${esc(c.title)}</h3><p class="muted">${c.lv.map(l => CP_LEVELS[l][0]).join(", ")} · ${esc(c.team)} · Free</p>
     <form class="cp-form" id="cpf" novalidate>
-      <p class="cp-demo">🧪 Preview: this saves only on this device. Real registration opens at launch.</p>
+      <p class="cp-demo">🧪 Early look: this saves only on this device. Real registration opens at launch.</p>
       <label>Your name (as it should appear on the certificate)<input id="cpn" autocomplete="name" value="${esc(P.name || "")}" maxlength="40" required></label>
       <div class="row"><label>I'm in<select id="cpl">${c.lv.map(l => `<option value="${l}">${CP_LEVELS[l][1]}</option>`).join("")}</select></label>
       <label>City<input id="cpc" autocomplete="address-level2" maxlength="30" placeholder="e.g. Mumbai"></label></div>
@@ -4973,7 +4972,7 @@ function cpRegister(c) {
     cpSaveReg(c.id, { name, lv: $("#cpl", m).value, city: $("#cpc", m).value.trim(), team, optin: $("#cpo", m).checked, tid, at: Date.now() });
     $(".sheet", m).innerHTML = `<div class="cp-ok"><span class="e">🎉</span><h3>You're in, ${esc(name.split(" ")[0])}!</h3><p class="muted">${esc(c.rounds[0][0].split(" · ")[0])} is on ${cpFmt(c.rounds[0][2])}. We'd remind you the day before.</p>
       <div class="cp-ticket"><div><small>Competition</small><b>${esc(c.title)}</b><small>Ticket</small><b style="font-family:'JetBrains Mono',monospace;font-size:15px">${tid}</b></div><div>TastED · ${esc(CP_FIELDS[c.f].n)}</div></div>
-      <p class="cp-demo" style="text-align:left">🧪 Preview: saved on this device only. Nothing was sent to the college or to TastED.</p>
+      <p class="cp-demo" style="text-align:left">🧪 Early look: saved on this device only. Nothing was sent to the college or to TastED.</p>
       <div style="display:grid;gap:10px;margin-top:14px"><a class="btn" href="#comp-cert-${c.id}">See my certificate preview →</a><button class="btn white" data-x>Back to the competition</button></div></div>`;
     $$("[data-x]", m).forEach(b => b.onclick = () => { close(); renderComp(c.id); });
     $(".sheet a", m).addEventListener("click", close);
@@ -5017,10 +5016,10 @@ function renderCompCert(id) {
     <div class="cp-ctog" role="tablist">${[["participation", "📜 Participation"], ["merit", "🏅 Merit (top 10%)"], ["winner", "🏆 Winner"]].map(([k, n]) => `<button class="cp-chip dk ${cpCertType === k ? "on" : ""}" data-ct="${k}" aria-pressed="${cpCertType === k}">${n}</button>`).join("")}</div>
     <div id="cpcert">${cpCertHTML(c, cpCertType, name, reg && reg.tid)}</div>
     <div class="cp-cact"><button class="btn" data-cpcard>➕ Add to my Taste Card</button><button class="btn white" data-cpprint>⬇ Save as PDF</button>${reg ? "" : `<a class="btn white" href="#comp-${c.id}">Register for this</a>`}</div>
-    <p class="cp-fine" style="text-align:center;margin:18px auto 50px">Sample certificate for the preview. The ID and check link are placeholders.</p>
+    <p class="cp-fine" style="text-align:center;margin:18px auto 50px">Sample certificate for this early look. The ID and check link are placeholders.</p>
   </div></section></div>`);
   $$("[data-ct]").forEach(b => b.onclick = () => { cpCertType = b.dataset.ct; $$("[data-ct]").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); }); $("#cpcert").innerHTML = cpCertHTML(c, cpCertType, name, reg && reg.tid); });
-  $$("[data-cpcard]").forEach(b => b.onclick = () => toast("Preview: certificates join your Taste Card at launch."));
+  $$("[data-cpcard]").forEach(b => b.onclick = () => toast("Early look: certificates join your Taste Card at launch."));
   $$("[data-cpprint]").forEach(b => b.onclick = () => window.print());
 }
 function renderCompeteHost() {
@@ -5061,7 +5060,7 @@ function renderCompeteHost() {
   <section class="cp-sec" id="cp-hostform"><div class="wrap" style="max-width:720px"><div class="cp-box" style="${cpVars(c0)}">
     <h2>Request a host call</h2>
     <form class="cp-form" id="cph" novalidate>
-      <p class="cp-demo">🧪 Preview: this form doesn't send anything yet.</p>
+      <p class="cp-demo">🧪 Early look: this form doesn't send anything yet.</p>
       <label>College or institute name<input id="cph1" maxlength="80" required></label>
       <div class="row"><label>Speciality<select id="cph2">${CP_FIELD_ORDER.map(k => `<option>${esc(CP_FIELDS[k].n)}</option>`).join("")}<option>Other</option></select></label>
       <label>City<input id="cph3" maxlength="40"></label></div>
@@ -5070,10 +5069,10 @@ function renderCompeteHost() {
       <p class="cp-err" id="cphe" role="alert"></p>
       <button class="btn" type="submit">Request a call <span class="arrow">→</span></button>
     </form></div></div></section>
-  <div class="wrap"><p class="cp-fine">Preview page. Nothing on it is a live offer yet.</p></div>
+  <div class="wrap"><p class="cp-fine">Early look. Nothing on this page is a live offer yet.</p></div>
   </div>`);
   $$("[data-jump]").forEach(a => a.onclick = e => { e.preventDefault(); const el = $("#cp-hostform"); if (el) el.scrollIntoView({ behavior: RM ? "auto" : "smooth" }); });
-  $("#cph").onsubmit = e => { e.preventDefault(); if ($("#cph1").value.trim().length < 3) { $("#cphe").textContent = "Add the college name."; return; } $("#cphe").textContent = ""; toast("Preview: nothing was sent. This form goes live at launch."); };
+  $("#cph").onsubmit = e => { e.preventDefault(); if ($("#cph1").value.trim().length < 3) { $("#cphe").textContent = "Add the college name."; return; } $("#cphe").textContent = ""; toast("Early look: nothing was sent. This form goes live at launch."); };
 }
 
 function route() {
