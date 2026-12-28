@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
 <title>TastED · Taste before you choose</title>
 <meta name="description" content="Try real questions from JEE, NEET, CA and more. See what you enjoy before the big decision.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1928,6 +1929,255 @@ a.rg-tile:hover{transform:translate(-2px,-2px) rotate(-.6deg);box-shadow:6px 6px
 .sp-schnote{color:var(--muted)}
 
 #sp-abroad,#sp-all{scroll-margin-top:84px}
+/* ===== Competitions (preview, Dec 2026) ===== */
+.nav a.cpl{display:inline-flex;align-items:center;gap:6px;color:#5B2BD6}
+.nav a.cpl .cpic{display:none}
+@media(max-width:640px){.nav a.cpl .cplt{display:none}.nav a.cpl .cpic{display:inline}.nav a.cpl{padding-left:6px!important;padding-right:6px!important}}
+.cp{--fc:#5B2BD6;--fbg:#EEE7FF}
+.cp-prev{background:var(--ink);color:var(--paper);font-size:13.5px;font-weight:600;text-align:center;padding:9px 16px;line-height:1.35}
+.cp-prev b{color:var(--gold)}
+.cp-hero{padding:22px 0 10px}
+.cp-hcard{position:relative;overflow:hidden;border:var(--b);border-radius:28px;box-shadow:6px 6px 0 var(--ink);padding:34px 30px 28px;color:#fff;
+  background:radial-gradient(110% 90% at 100% 0%,#FFC53D 0%,transparent 40%),radial-gradient(90% 80% at 0% 100%,#3A6FF7 0%,transparent 55%),linear-gradient(135deg,#7C4DFF 0%,#5B2BD6 50%,#2A1A8C 100%)}
+.cp-hcard:after{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Ccircle cx='2' cy='2' r='1.1' fill='%23fff' fill-opacity='.18'/%3E%3C/svg%3E");pointer-events:none}
+.cp-hcard>*{position:relative;z-index:1}
+.cp-hcard .btn.white,.cp-hhero .btn.white{color:var(--ink)}
+.cp-pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:999px;border:1.5px solid rgba(255,255,255,.55);color:#fff;background:rgba(255,255,255,.12)}
+.cp-hcard h1{font-size:clamp(40px,7.4vw,78px);margin:16px 0 14px;max-width:780px}
+.cp-hcard h1 em{font-family:var(--fn);font-style:normal;font-weight:600;color:var(--gold);letter-spacing:0;font-size:1.08em;display:inline-block;transform:rotate(-2deg)}
+.cp-lead{font-size:18px;max-width:640px;opacity:.95}
+.cp-stats{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 22px}
+.cp-stats span{background:rgba(24,24,27,.28);border:1.5px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 14px;font-weight:600;font-size:14px;backdrop-filter:blur(6px)}
+.cp-stats b{font-family:var(--fh);font-size:18px;margin-right:2px}
+.cp-hbtns{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.cp-flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cp-flow a{display:flex;align-items:center;gap:10px;text-decoration:none;background:#fff;color:var(--ink);border:var(--b);border-radius:16px;padding:9px 14px 9px 10px;box-shadow:var(--sh-sm);transition:transform .15s}
+.cp-flow a:hover{transform:translateY(-2px)}
+.cp-flow a i{font-style:normal;font-size:22px;width:38px;height:38px;display:grid;place-items:center;background:var(--paper2);border:1.5px solid var(--ink);border-radius:11px}
+.cp-flow a b{display:block;font-family:var(--fh);font-size:16px;line-height:1.1}
+.cp-flow a small{display:block;font-size:12px;color:var(--muted);font-weight:600}
+.cp-flow a.on{background:var(--gold)}
+.cp-flow a.on i{background:#fff}
+.cp-arr{font-weight:800;font-size:22px}
+.cp-float{position:absolute;inset:0;z-index:0!important;pointer-events:none}
+.cp-float span{position:absolute;font-family:var(--fh);font-weight:800;font-size:15px;padding:6px 12px;border-radius:999px;background:#fff;color:var(--ink);border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);transform:rotate(var(--r));animation:cpBob 5s ease-in-out infinite;animation-delay:calc(var(--i)*-.7s);border-bottom:4px solid var(--c)}
+.cp-float span:nth-child(1){right:6%;top:9%}.cp-float span:nth-child(2){right:21%;top:18%}.cp-float span:nth-child(3){right:4%;top:34%}
+.cp-float span:nth-child(4){right:16%;top:48%}.cp-float span:nth-child(5){right:29%;top:5%}.cp-float span:nth-child(6){right:31%;top:32%}
+@keyframes cpBob{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-8px) rotate(calc(var(--r) * -1))}}
+@media(max-width:900px){.cp-float span:nth-child(n+4){display:none}.cp-float span:nth-child(1){top:4%;right:4%}.cp-float span:nth-child(2){top:4%;right:24%}.cp-float span:nth-child(3){top:11%;right:9%}}
+@media(max-width:640px){.cp-float{display:none}.cp-hcard{padding:26px 20px 22px;border-radius:24px}.cp-lead{font-size:16px}.cp-arr{display:none}.cp-flow{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cp-flow a{padding:8px 10px 8px 8px}.cp-flow a i{width:32px;height:32px;font-size:18px}}
+.cp-sec{padding:26px 0 6px}
+.cp-h2{font-size:clamp(30px,5vw,46px);margin-bottom:14px}
+.cp-sub{font-size:17px;margin:-6px 0 16px;color:var(--muted)}
+.cp-tools{display:grid;gap:4px;margin-bottom:6px}
+.cp-search{display:flex;align-items:center;gap:10px;border:var(--b);border-radius:16px;background:#fff;padding:0 16px;min-height:54px;box-shadow:var(--sh-sm);max-width:560px}
+.cp-search input{flex:1;border:0;outline:0;font:inherit;font-size:16px;background:none;min-width:0;height:50px}
+.cp-chips{display:flex;gap:8px;overflow-x:auto;padding:8px 2px 8px;scrollbar-width:none;align-items:center}
+.cp-chips::-webkit-scrollbar{display:none}
+.cp-chips>small{flex:none;font-weight:800;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-right:2px}
+.cp-chip{flex:none;min-height:42px;padding:0 14px;border:var(--b);border-radius:999px;background:#fff;font-weight:700;font-size:14.5px;white-space:nowrap;transition:transform .15s,background .15s}
+.cp-chip:hover{transform:translateY(-2px)}
+.cp-chip.on{background:var(--cbg,var(--ink));color:var(--ink);box-shadow:var(--sh-sm)}
+.cp-chip.dk.on{background:var(--ink);color:var(--paper)}
+.cp-count{font-weight:700;font-size:14px;color:var(--muted);margin:2px 0 12px}
+.cp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px;padding-bottom:10px}
+.cp-tile{position:relative;display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--ink);background:#fff;border:var(--b);border-radius:20px;padding:18px;box-shadow:var(--sh);min-height:250px;overflow:hidden;
+  transition:transform .2s cubic-bezier(.3,1.6,.6,1),box-shadow .2s;animation:cpIn .45s both;animation-delay:var(--d,0ms)}
+.cp-tile:before{content:"";position:absolute;left:0;right:0;top:0;height:7px;background:var(--fc)}
+.cp-tile:after{content:"";position:absolute;right:-40px;top:-40px;width:130px;height:130px;border-radius:50%;background:var(--fbg);z-index:0}
+.cp-tile>*{position:relative;z-index:1}
+.cp-tile:hover{transform:translate(-2px,-3px) rotate(-.4deg);box-shadow:7px 7px 0 var(--ink)}
+.cp-tile:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--ink)}
+@keyframes cpIn{from{opacity:0;transform:translateY(14px)}}
+.cp-tt{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px}
+.cp-emo{font-size:26px;width:48px;height:48px;display:grid;place-items:center;border:var(--b);border-radius:14px;background:var(--fbg);flex:none}
+.cp-st{font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;padding:4px 9px;border:2px solid var(--ink);border-radius:999px;background:#fff;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.cp-st.open{background:#DDF3E8}.cp-st.soon{background:#FFF3CC}.cp-st.done{background:var(--paper2)}
+.cp-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--leaf);box-shadow:0 0 0 0 rgba(47,158,107,.6);animation:cpPulse 1.6s infinite}
+@keyframes cpPulse{0%{box-shadow:0 0 0 0 rgba(47,158,107,.55)}70%{box-shadow:0 0 0 8px rgba(47,158,107,0)}100%{box-shadow:0 0 0 0 rgba(47,158,107,0)}}
+.cp-kind{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--fc)}
+.cp-tile h3{font-size:24px;line-height:1.05}
+.cp-tile p{font-size:14.5px;color:var(--muted);line-height:1.35}
+.cp-host{font-size:13px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:6px}
+.cp-host i{font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:var(--gold);border:1.5px solid var(--ink);border-radius:5px;padding:1px 5px}
+.cp-lv{display:flex;gap:5px;flex-wrap:wrap}
+.cp-lv span{font-size:11.5px;font-weight:700;border:1.5px solid var(--ink);border-radius:6px;padding:2px 7px;background:var(--paper)}
+.cp-tm{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:8px;border-top:1.5px dashed rgba(24,24,27,.25);font-size:13px;font-weight:700}
+.cp-cert-chip{display:inline-flex;align-items:center;gap:5px}
+.cp-reg{position:absolute!important;right:12px;top:66px;font-size:11px;font-weight:800;background:var(--leaf);color:#fff;border:1.5px solid var(--ink);border-radius:999px;padding:2px 8px;transform:rotate(3deg)}
+.cp-empty{grid-column:1/-1;border:2px dashed var(--ink);border-radius:20px;padding:26px;text-align:center}
+.cp-strip{display:flex;gap:16px;overflow-x:auto;padding:8px 4px 22px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.cp-strip::-webkit-scrollbar{display:none}
+.cp-strip .cp-tile{flex:none;width:280px;scroll-snap-align:start}
+.cp-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:cps}
+.cp-step{position:relative;background:#fff;border:var(--b);border-radius:20px;padding:20px 18px 18px;box-shadow:var(--sh)}
+.cp-step:before{counter-increment:cps;content:counter(cps);position:absolute;top:-14px;left:16px;width:32px;height:32px;display:grid;place-items:center;font-family:var(--fh);font-weight:800;background:var(--gold);border:var(--b);border-radius:50%}
+.cp-step .e{font-size:30px;display:block;margin:6px 0 4px}
+.cp-step h3{font-size:21px;margin-bottom:4px}
+.cp-step p{font-size:14.5px;color:var(--muted)}
+@media(max-width:900px){.cp-steps{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.cp-steps{grid-template-columns:1fr;gap:20px}}
+.cp-nudge{display:flex;align-items:center;gap:16px;flex-wrap:wrap;border:var(--b);border-radius:20px;background:#fff;box-shadow:var(--sh);padding:16px 18px}
+.cp-nudge>span{font-size:30px}
+.cp-nudge>div{flex:1;min-width:200px}.cp-nudge p{color:var(--muted);font-size:15px}
+.cp-nbtns{display:flex;gap:10px;flex-wrap:wrap}
+.cp-hostband{display:grid;grid-template-columns:1.3fr 1fr;gap:22px;align-items:center;text-decoration:none;color:var(--paper);background:var(--ink);border:var(--b);border-radius:26px;padding:30px;box-shadow:6px 6px 0 #7C4DFF;transition:transform .2s}
+.cp-hostband:hover{transform:translate(-2px,-3px)}
+.cp-hostband h2{font-size:clamp(28px,4.6vw,44px);margin:12px 0 8px}
+.cp-hostband p{color:rgba(250,247,240,.8);max-width:560px}
+.cp-hostband .kicker{-webkit-text-stroke:0;color:var(--gold)}
+.cp-hbx{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.cp-hbx span{font-family:var(--fh);font-weight:800;font-size:15px;padding:6px 12px;border-radius:999px;background:var(--paper);color:var(--ink);border:2px solid var(--paper)}
+.cp-hbx span:nth-child(odd){transform:rotate(-3deg)}.cp-hbx span:nth-child(3n){transform:rotate(4deg)}
+@media(max-width:700px){.cp-hostband{grid-template-columns:1fr;padding:22px}.cp-hbx{justify-content:flex-start}}
+.cp-fine{font-size:13.5px;color:var(--muted);margin:26px 0 50px;max-width:760px}
+/* detail */
+.cp-dhero{padding:20px 0 6px}
+.cp-back{display:inline-flex;align-items:center;gap:6px;font-weight:700;text-decoration:none;margin-bottom:12px}
+.cp-dcard{position:relative;overflow:hidden;border:var(--b);border-radius:28px;box-shadow:6px 6px 0 var(--ink);padding:28px 26px;background:linear-gradient(150deg,var(--fbg) 0%,#fff 70%)}
+.cp-dcard:before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;background:var(--fc)}
+.cp-dcard:after{content:attr(data-emo);position:absolute;right:-10px;bottom:-30px;font-size:180px;opacity:.13;transform:rotate(-12deg);pointer-events:none}
+.cp-dcard>*{position:relative;z-index:1}
+.cp-dtop{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.cp-dcard h1{font-size:clamp(34px,6vw,62px);max-width:760px;margin-bottom:10px}
+.cp-dcard .lead{font-size:18px;max-width:640px;color:#333}
+.cp-facts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0}
+.cp-facts div{background:#fff;border:var(--b);border-radius:14px;padding:10px 12px}
+.cp-facts small{display:block;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.cp-facts b{font-family:var(--fh);font-size:17px;line-height:1.15;display:block;margin-top:2px}
+@media(max-width:700px){.cp-facts{grid-template-columns:1fr 1fr}.cp-dcard{padding:22px 18px 22px 24px}.cp-dcard .lead{font-size:16px}}
+.cp-cd{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.cp-cd>span{font-weight:700;font-size:14px;margin-right:4px}
+.cp-cd b{font-family:var(--fh);font-size:22px;min-width:54px;text-align:center;background:var(--ink);color:var(--paper);border-radius:10px;padding:6px 8px;line-height:1}
+.cp-cd b small{display:block;font-family:var(--fb);font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.75;margin-top:3px}
+.cp-dact{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.cp-body{display:grid;grid-template-columns:1.6fr 1fr;gap:22px;padding:24px 0 10px;align-items:start}
+@media(max-width:900px){.cp-body{grid-template-columns:1fr}}
+.cp-box{background:#fff;border:var(--b);border-radius:22px;padding:22px;box-shadow:var(--sh);margin-bottom:20px}
+.cp-box h2{font-size:28px;margin-bottom:10px}
+.cp-box h2 small{font-family:var(--fn);font-weight:600;font-size:22px;color:var(--fc);margin-left:6px;letter-spacing:0}
+.cp-case{font-size:17px;line-height:1.55;border-left:5px solid var(--fc);background:var(--fbg);padding:14px 16px;border-radius:0 14px 14px 0}
+.cp-list{list-style:none;display:grid;gap:8px;margin-top:12px}
+.cp-list li{position:relative;padding-left:30px}
+.cp-list li:before{content:"→";position:absolute;left:0;top:0;width:22px;height:22px;display:grid;place-items:center;font-weight:800;font-size:13px;background:var(--fbg);border:1.5px solid var(--ink);border-radius:7px}
+.cp-tl{list-style:none;position:relative;display:grid;gap:14px;padding-left:26px}
+.cp-tl:before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:3px;background:var(--ink);border-radius:2px}
+.cp-tl li{position:relative}
+.cp-tl li:before{content:"";position:absolute;left:-25px;top:4px;width:17px;height:17px;border-radius:50%;background:var(--fc);border:var(--b)}
+.cp-tl li.past:before{background:var(--paper2)}
+.cp-tl b{display:block;font-family:var(--fh);font-size:19px}
+.cp-tl small{font-weight:700;color:var(--fc)}
+.cp-tl p{font-size:14.5px;color:var(--muted)}
+.cp-judge{display:grid;gap:10px}
+.cp-judge div{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-weight:600;font-size:14.5px}
+.cp-judge i{grid-column:1/-1;height:12px;border:1.5px solid var(--ink);border-radius:999px;background:var(--paper);overflow:hidden;position:relative}
+.cp-judge i:after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--w);background:var(--fc);border-radius:999px}
+.cp-gets{display:grid;gap:10px}
+.cp-gets div{display:flex;gap:12px;align-items:flex-start;font-size:15px}
+.cp-gets span{font-size:22px;flex:none;width:40px;height:40px;display:grid;place-items:center;background:var(--fbg);border:1.5px solid var(--ink);border-radius:11px}
+.cp-gets b{display:block}
+.cp-mini{display:block;text-decoration:none;color:var(--ink);margin-top:14px;border:var(--b);border-radius:16px;overflow:hidden;box-shadow:var(--sh-sm);transition:transform .15s}
+.cp-mini:hover{transform:translateY(-2px)}
+.cp-mini .cp-cert{border:0;border-radius:0;box-shadow:none}
+.cp-mini>span{display:block;padding:9px 12px;font-weight:700;font-size:14px;background:var(--gold);border-top:var(--b)}
+.cp-tags{display:flex;gap:8px;flex-wrap:wrap}
+.cp-tags a{text-decoration:none;font-weight:700;font-size:14px;border:var(--b);border-radius:999px;padding:6px 12px;background:#fff;box-shadow:var(--sh-sm)}
+.cp-tags a:hover{background:var(--fbg)}
+.cp-faq details{border-top:1.5px dashed rgba(24,24,27,.25);padding:12px 0}
+.cp-faq details:first-of-type{border-top:0}
+.cp-faq summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.cp-faq summary:after{content:"+";font-family:var(--fh);font-size:22px;line-height:1}
+.cp-faq details[open] summary:after{content:"–"}
+.cp-faq p{color:var(--muted);margin-top:6px;font-size:15px}
+.cp-bar{position:sticky;bottom:0;z-index:40;background:var(--paper);border-top:var(--b);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:none;align-items:center;gap:10px}
+.cp-bar div{flex:1;min-width:0;font-size:13px;font-weight:700;line-height:1.25}
+.cp-bar div b{display:block;font-family:var(--fh);font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:700px){.cp-bar{display:flex}}
+/* forms */
+.cp-form{display:grid;gap:12px;margin-top:12px}
+.cp-form label{display:grid;gap:5px;font-weight:700;font-size:14px}
+.cp-form input,.cp-form select,.cp-form textarea{font:inherit;font-size:16px;border:var(--b);border-radius:12px;padding:11px 12px;background:#fff;min-height:48px;width:100%}
+.cp-form textarea{min-height:90px;resize:vertical}
+.cp-form .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:480px){.cp-form .row{grid-template-columns:1fr}}
+.cp-seg{display:flex;gap:8px;flex-wrap:wrap}
+.cp-seg button{min-height:42px;padding:0 14px;border:var(--b);border-radius:999px;background:#fff;font-weight:700;font-size:14.5px}
+.cp-seg button.on{background:var(--ink);color:var(--paper)}
+.cp-check{display:flex!important;grid-template-columns:none!important;gap:10px!important;align-items:flex-start;font-weight:500!important}
+.cp-check input{width:22px;height:22px;min-height:0;flex:none;margin-top:1px;accent-color:var(--ink)}
+.cp-err{color:var(--tomato);font-weight:700;font-size:14px;min-height:1px}
+.cp-demo{font-size:13px;font-weight:600;background:var(--paper2);border:1.5px dashed var(--ink);border-radius:12px;padding:8px 12px}
+.cp-ok{text-align:center;padding:8px 0}
+.cp-ok .e{font-size:54px;display:block;animation:cpPop .5s cubic-bezier(.3,1.6,.6,1)}
+@keyframes cpPop{from{transform:scale(.3) rotate(-20deg);opacity:0}}
+.cp-ticket{margin:14px 0;border:var(--b);border-radius:16px;background:#fff;display:grid;grid-template-columns:1fr auto;text-align:left;overflow:hidden}
+.cp-ticket>div{padding:12px 14px}
+.cp-ticket>div+div{border-left:2px dashed var(--ink);background:var(--gold);display:grid;place-items:center;font-family:var(--fh);font-weight:800;font-size:13px;writing-mode:vertical-rl;transform:rotate(180deg);padding:10px 8px}
+.cp-ticket small{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.cp-ticket b{display:block;font-family:var(--fh);font-size:18px;line-height:1.15}
+/* certificate */
+.cp-cwrap{padding:20px 0 10px}
+.cp-ctog{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 18px}
+.cp-certbox{container-type:inline-size;max-width:900px;margin:0 auto}
+.cp-cert{position:relative;overflow:hidden;background:#FFFDF7;border:var(--b);border-radius:18px;box-shadow:6px 6px 0 var(--ink);aspect-ratio:1.414/1;font-size:clamp(5px,1.4vw,13px);font-size:min(13px,1.444cqw);color:var(--ink)}
+.cp-cert .in{position:absolute;inset:3.2%;border:.25em solid var(--fc);border-radius:.9em;padding:4% 6%;display:flex;flex-direction:column;align-items:center;text-align:center;background:
+  radial-gradient(60% 50% at 100% 0%,var(--fbg) 0%,transparent 70%),radial-gradient(60% 50% at 0% 100%,var(--fbg) 0%,transparent 70%)}
+.cp-cert .in:before{content:"";position:absolute;inset:1.2%;border:.1em dashed rgba(24,24,27,.35);border-radius:.6em;pointer-events:none}
+.cp-ctop{width:100%;display:flex;justify-content:space-between;align-items:center}
+.cp-clogo{font-family:var(--fh);font-weight:800;font-size:2.4em;letter-spacing:-.03em}
+.cp-clogo b{color:var(--mango)}
+.cp-chost{border:.12em dashed var(--ink);border-radius:.6em;padding:.5em .9em;font-weight:700;font-size:1.05em;color:var(--muted);max-width:42%}
+.cp-ctype{margin-top:3.5%;font-weight:800;letter-spacing:.32em;text-transform:uppercase;font-size:1.15em;color:var(--fc)}
+.cp-ct{font-family:var(--fh);font-weight:800;font-size:3.3em;line-height:1;margin-top:.3em;letter-spacing:-.03em}
+.cp-cto{margin-top:3%;font-size:1.25em;color:var(--muted)}
+.cp-cname{font-family:var(--fn);font-weight:600;font-size:4.6em;line-height:1;margin:.12em 0 .05em;border-bottom:.08em solid var(--ink);padding:0 .6em .05em;min-width:50%}
+.cp-cfor{font-size:1.25em;max-width:78%;line-height:1.4}
+.cp-cfor b{font-family:var(--fh)}
+.cp-cfoot{margin-top:auto;width:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:4%}
+.cp-sig{display:grid;gap:.2em;font-size:1em}
+.cp-sig i{font-family:var(--fn);font-style:normal;font-size:2em;line-height:1;color:#2A3A8C}
+.cp-sig span{border-top:.1em solid var(--ink);padding-top:.3em;font-weight:700}
+.cp-seal{width:7.4em;height:7.4em;border-radius:50%;background:var(--fc);color:#fff;border:.2em solid var(--ink);display:grid;place-items:center;font-family:var(--fh);font-weight:800;font-size:1em;line-height:1.05;box-shadow:0 0 0 .35em var(--fbg),0 0 0 .5em var(--ink);transform:rotate(-8deg);text-align:center}
+.cp-seal em{font-style:normal;font-size:2.2em;display:block}
+.cp-cid{position:absolute;left:5%;bottom:5.2%;font-family:"JetBrains Mono",monospace;font-size:.85em;color:var(--muted)}
+.cp-qr{position:absolute;right:5%;bottom:5%;width:4.6em;height:4.6em;display:grid;grid-template-columns:repeat(7,1fr);gap:.08em}
+.cp-qr i{background:var(--ink)}.cp-qr i.o{background:transparent}
+.cp-wm{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:3}
+.cp-wm span{font-family:var(--fh);font-weight:800;font-size:9em;letter-spacing:.12em;color:rgba(229,72,77,.13);transform:rotate(-18deg);border:.06em solid rgba(229,72,77,.18);padding:0 .25em;border-radius:.1em}
+.cp-cact{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:22px 0 4px}
+@media print{body *{visibility:hidden!important}.cp-cert,.cp-cert *{visibility:visible!important}.cp-cert{position:fixed;left:0;top:0;width:100%;box-shadow:none}}
+/* host page */
+.cp-hhero{background:var(--ink);color:var(--paper);padding:40px 0 44px;position:relative;overflow:hidden}
+.cp-hhero:after{content:"";position:absolute;right:-120px;top:-120px;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,#7C4DFF 0%,transparent 70%);opacity:.7}
+.cp-hhero .wrap{position:relative;z-index:1}
+.cp-hhero .kicker{-webkit-text-stroke:0;color:var(--gold)}
+.cp-hhero h1{font-size:clamp(38px,6.6vw,70px);max-width:820px;margin:8px 0 14px}
+.cp-hhero h1 em{font-family:var(--fn);font-style:normal;font-weight:600;color:var(--gold);letter-spacing:0}
+.cp-hhero p{font-size:18px;max-width:640px;color:rgba(250,247,240,.82)}
+.cp-why{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media(max-width:700px){.cp-why{grid-template-columns:1fr}}
+.cp-why div{background:#fff;border:var(--b);border-radius:20px;padding:20px;box-shadow:var(--sh)}
+.cp-why span{font-size:30px}
+.cp-why h3{font-size:22px;margin:6px 0 4px}
+.cp-why p{color:var(--muted);font-size:15px}
+.cp-split{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:700px){.cp-split{grid-template-columns:1fr}}
+.cp-split>div{border:var(--b);border-radius:20px;padding:20px;box-shadow:var(--sh)}
+.cp-split>div:first-child{background:var(--fbg)}
+.cp-split>div:last-child{background:#FFF3CC}
+.cp-split h3{font-size:22px;margin-bottom:6px}
+.cp-fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.cp-fields div{border:var(--b);border-radius:16px;padding:14px;background:#fff;box-shadow:var(--sh-sm);border-top:7px solid var(--fc)}
+.cp-fields b{display:block;font-family:var(--fh);font-size:18px;margin:2px 0}
+.cp-fields p{font-size:13.5px;color:var(--muted)}
+.cp-homeband{position:relative;overflow:hidden;display:grid;grid-template-columns:1.3fr 1fr;gap:20px;align-items:center;text-decoration:none;color:#fff;border:var(--b);border-radius:24px;padding:28px;box-shadow:6px 6px 0 var(--ink);margin-top:22px;
+  background:radial-gradient(110% 90% at 100% 0%,#FFC53D 0%,transparent 40%),linear-gradient(135deg,#7C4DFF 0%,#5B2BD6 50%,#2A1A8C 100%);transition:transform .2s}
+.cp-homeband:hover{transform:translate(-2px,-3px)}
+.cp-homeband h3{font-size:clamp(26px,4vw,38px);margin:10px 0 6px}
+.cp-homeband p{opacity:.92;max-width:520px}
+.cp-homeband .cp-hbx span{background:#fff;color:var(--ink);border-color:var(--ink);box-shadow:2px 2px 0 var(--ink)}
+@media(max-width:700px){.cp-homeband{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.cp-float span,.cp-tile,.cp-dot,.cp-ok .e{animation:none}}
 </style></head>
 <body><div id="app"></div>
 <!-- career-dna-engine:start (inlined from engine/career-dna.js by tools/build-engine.mjs so the report needs no extra download) -->
@@ -2964,6 +3214,7 @@ function topbar(cur) {
       <a class="navl cll ${cur === "colleges" ? "cur" : ""}" href="#colleges">Colleges</a>
       <a class="navl dnal ${cur === "dna" ? "cur" : ""}" href="#dna">Career DNA <span class="dnew">NEW</span></a>
       <a class="navl spl ${cur === "supplements" ? "cur" : ""}" href="#supplements" aria-label="Supplements" title="Supplements"><span class="spic" aria-hidden="true">💊</span><span class="splt">Supplements</span></a>
+      <a class="navl cpl ${cur === "compete" ? "cur" : ""}" href="#compete" aria-label="Competitions" title="Competitions"><span class="cpic" aria-hidden="true">🏆</span><span class="cplt">Compete <span class="dnew" style="background:#7C4DFF">NEW</span></span></a>
       <a class="navl stl ${cur === "study" ? "cur" : ""}" href="#study">Study</a>
       <a class="navl aurl hide-m" href="#aura">My Aura</a>
       <a class="btn sm" href="#tests">Start a taste test</a>
@@ -2972,7 +3223,7 @@ function topbar(cur) {
 }
 function footer() {
   return `<footer><div class="wrap"><a class="logo" href="#home">Tast<b>ED</b><i></i></a>
-    <nav><a href="#privacy">Privacy</a><a href="#contact">Contact</a><a href="#supplements">Supplements</a><a href="#careers">Careers</a><a href="#colleges">Colleges</a><a href="#studio">Question Studio</a></nav>
+    <nav><a href="#privacy">Privacy</a><a href="#contact">Contact</a><a href="#supplements">Supplements</a><a href="#compete">Competitions</a><a href="#careers">Careers</a><a href="#colleges">Colleges</a><a href="#studio">Question Studio</a></nav>
     <span class="note">Made in India</span></div></footer>`;
 }
 function page(cur, body) {
@@ -3047,6 +3298,8 @@ function renderHome() {
     </div>
     <a class="sp-homeband" href="#supplements"><div><span class="sp-pill">💊 Supplements · new</span><h3>Know the exam. Get the prep kit.</h3><p>${SUPP.tracks.length} entrance exams after 12th: how tough they are, how to prepare, the best free stuff, and a Plan B for each.</p></div>
       <div class="sp-hbx" aria-hidden="true">${["JEE","NEET","IPMAT","NPAT","CA","CLAT","NID","CUET","MHT-CET"].map(x => "<span>" + x + "</span>").join("")}</div></a>
+    <a class="cp-homeband" href="#compete"><div><span class="cp-pill">🏆 Competitions · preview</span><h3>Compete in the career before you choose it.</h3><p>Real case competitions run by colleges for 12th pass and 1st to 3rd year. Moots, hackathons, design sprints and business cases, with a certificate for every finisher.</p></div>
+      <div class="cp-hbx" aria-hidden="true">${["Case","Moot","Hackathon","Design sprint","Pitch","Audit"].map(x => "<span>" + x + "</span>").join("")}</div></a>
   </div></section>
 
   <section class="au-band"><div class="glow"></div><div class="wrap" style="position:relative">
@@ -4439,6 +4692,390 @@ function renderAbroadScholarships() {
   $$("[data-s]").forEach(b => b.onclick = () => { spSchF = b.dataset.s; renderAbroadScholarships(); });
 }
 
+// ================= Competitions (PREVIEW, Dec 2026) =================
+// Trial section. Every competition below is a SAMPLE to show the idea; no real college is listed.
+// Registration and host forms only save to this browser. Nothing is sent anywhere.
+const CP_FIELDS = {
+  eng: { n: "Engineering & tech", e: "⚙️", c: "#3A6FF7", bg: "#E3EAFF", who: "Engineering colleges, IIT/NIT-type institutes" },
+  biz: { n: "Business & management", e: "📈", c: "#E2700B", bg: "#FFEBD7", who: "B-schools, BBA/BMS colleges, IIM-type institutes" },
+  law: { n: "Law", e: "⚖️", c: "#7C4DFF", bg: "#EEE7FF", who: "Law schools, NLU-type universities" },
+  design: { n: "Design", e: "🎨", c: "#D6337F", bg: "#FFE3F0", who: "Design schools, B.Des and architecture colleges" },
+  health: { n: "Medicine & health", e: "🩺", c: "#2F9E6B", bg: "#DDF3E8", who: "Medical, nursing and pharmacy colleges" },
+  fin: { n: "Commerce & finance", e: "🧾", c: "#B07A00", bg: "#FFF3CC", who: "Commerce colleges, CA/CMA coaching institutes" },
+  media: { n: "Media & marketing", e: "🎬", c: "#E5484D", bg: "#FFE1E1", who: "Mass media (BMM), journalism and film schools" },
+  sci: { n: "Science & research", e: "🔬", c: "#0E8C99", bg: "#D9F6F8", who: "Science colleges, research institutes" } };
+const CP_FIELD_ORDER = ["eng", "biz", "law", "design", "health", "fin", "media", "sci"];
+const CP_LEVELS = { "12p": ["12th pass", "12th pass"], y1: ["1st year", "1st yr (13th)"], y2: ["2nd year", "2nd yr (14th)"], y3: ["3rd year", "3rd yr (15th)"] };
+const CP = [
+  { id: "save-the-chai-startup", f: "biz", kind: "Business case", title: "Save the Chai Startup", tag: "A café chain is losing ₹6 lakh a month. You have 90 days to turn it around.",
+    host: "A B-school in Mumbai", mode: "Online, finale on campus", team: "Solo or team of 2–3", lv: ["12p", "y1", "y2"], opens: "2026-12-15", closes: "2027-01-24", finale: "2027-02-14",
+    brief: "Kadak Co. runs 40 small chai cafés across Pune. Footfall is fine, but every café makes a loss after rent, staff and delivery-app commissions. The founders have money for just one more quarter. Your job: find out where the money leaks and give them a 90-day plan they can actually run.",
+    tasks: ["Read the case pack: café-wise sales, costs and customer reviews (sample data)", "Find the 3 biggest money leaks and back each with numbers", "Build a 90-day plan: what to cut, what to change, what to try", "Show the plan in 6 slides and a 2-minute video pitch"],
+    rounds: [["Round 1 · Business sense quiz", "20 quick questions on margins, pricing and customers. 25 minutes, online.", "2027-01-26"], ["Round 2 · Case submission", "Submit your 6-slide deck and 2-minute pitch video.", "2027-02-04"], ["Finale · Pitch to the panel", "Top 10 teams pitch live to faculty and a real café founder.", "2027-02-14"]],
+    judge: [["Diagnosis backed by numbers", 35], ["Is the plan practical?", 30], ["Creativity", 15], ["Pitch and clarity", 20]],
+    careers: ["Business Management", "Marketing", "E-commerce Manager"], seats: 600 },
+  { id: "flood-proof-footbridge", f: "eng", kind: "Design-build challenge", title: "Flood-Proof Footbridge", tag: "A village gets cut off every monsoon. Design a bridge that stays open.",
+    host: "An engineering institute (IIT/NIT-type)", mode: "Online", team: "Team of 2–4", lv: ["12p", "y1"], opens: "2026-12-20", closes: "2027-01-31", finale: "2027-02-21",
+    brief: "Every July the river near a Konkan village rises 3 metres and the only crossing goes under water. 600 people, including 140 school kids, lose access to the market and the clinic for weeks. You have a budget of ₹40 lakh and local materials. Design a footbridge that stays usable in a 1-in-25-year flood.",
+    tasks: ["Pick a bridge type and explain why it suits this river", "Estimate loads and a rough cost sheet (template given)", "Sketch or model it: paper, CAD or a simple 3D model", "Explain how the village will maintain it"],
+    rounds: [["Round 1 · Physics & materials quiz", "25 questions from Class 11–12 physics, used in real design. 30 minutes.", "2027-02-02"], ["Round 2 · Design file", "Upload your drawings, cost sheet and a 1-page note.", "2027-02-12"], ["Finale · Defend your design", "Top 8 teams answer questions from faculty on a video call.", "2027-02-21"]],
+    judge: [["Safety and engineering logic", 40], ["Cost within budget", 25], ["Build and upkeep by locals", 20], ["Presentation", 15]],
+    careers: ["Urban Planner", "Architecture", "Robotics Engineer"], seats: 400 },
+  { id: "junior-moot-deepfake", f: "law", kind: "Moot court", title: "Junior Moot: The Deepfake Ad", tag: "A student's face shows up in an ad she never shot. Who is liable?",
+    host: "A law school in Maharashtra", mode: "Online rounds, finale on campus", team: "Team of 2 (speakers)", lv: ["12p", "y1", "y2"], opens: "2026-12-10", closes: "2027-01-18", finale: "2027-02-08",
+    brief: "Riya, 19, finds her face in a viral ad for a loan app. The ad was made with an AI face-swap tool by a marketing agency. The agency says the app company approved it; the app company says it never checked. Riya wants the ad taken down and compensation. You argue one side: for Riya, or for the app company.",
+    tasks: ["Read the moot problem and the simplified law extracts given", "Write a 2-page memorial (your written argument)", "Prepare a 10-minute oral argument", "Answer the judges' questions on the spot"],
+    rounds: [["Round 1 · Memorial submission", "Upload your 2-page written argument.", "2027-01-22"], ["Round 2 · Online oral rounds", "Argue against another team on a video call.", "2027-01-31"], ["Finale · Courtroom round", "Top 4 teams argue in the college's moot court hall.", "2027-02-08"]],
+    judge: [["Legal reasoning", 40], ["Use of facts", 20], ["Speaking and answering", 30], ["Written memorial", 10]],
+    careers: ["Corporate Lawyer", "Litigation Lawyer", "Policy Analyst"], seats: 300 },
+  { id: "rethink-the-bus-stop", f: "design", kind: "Design sprint", title: "Rethink the Bus Stop", tag: "Redesign a city bus stop for a 70-year-old and a wheelchair user.",
+    host: "A design school in Pune", mode: "Online", team: "Solo or team of 2", lv: ["12p", "y1", "y2", "y3"], opens: "2026-12-18", closes: "2027-02-07", finale: "2027-02-28",
+    brief: "Watch a busy city bus stop for 20 minutes and you'll see the problems: no shade, no seat, a high kerb, no idea when the next bus comes. Pick one real bus stop near you. Redesign it so that a 70-year-old, a wheelchair user and a student in a hurry all have a better time, on a budget a city could afford.",
+    tasks: ["Visit a real bus stop and note 5 problems (photos welcome)", "Talk to 3 people who use it", "Sketch your redesign: layout, seating, signs, shade", "Make one poster that explains your idea"],
+    rounds: [["Round 1 · Observation diary", "Upload your notes, photos and 3 short interviews.", "2027-02-09"], ["Round 2 · Concept poster", "One A3 poster or 3 screens showing your redesign.", "2027-02-19"], ["Finale · Studio crit", "Top 12 present to design faculty for feedback and ranking.", "2027-02-28"]],
+    judge: [["Understanding real users", 35], ["Idea and originality", 30], ["Can a city build it?", 15], ["Visual communication", 20]],
+    careers: ["UI/UX Designer", "Graphic Designer", "Urban Planner"], seats: 500 },
+  { id: "outbreak-detective", f: "health", kind: "Clinical case", title: "Outbreak Detective", tag: "32 students fall sick after a hostel dinner. Find the cause before it spreads.",
+    host: "A medical college (sample)", mode: "Online", team: "Solo", lv: ["12p", "y1"], opens: "2027-01-20", closes: "2027-02-25", finale: "2027-03-14",
+    brief: "On Saturday night, 32 of 180 hostel students get stomach pain and fever within 12 hours of dinner. You get the menu, who ate what, symptoms and timings, and three lab reports arriving one by one. Like a real outbreak team, find the likely cause, stop more cases and tell the hostel what to change.",
+    tasks: ["Build a simple table of who ate what and who fell sick", "Spot the food most linked to illness", "Use the lab clues to name the likely germ", "Write a 1-page action note for the hostel warden"],
+    rounds: [["Round 1 · Biology & health quiz", "20 questions from Class 11–12 biology. 25 minutes.", "2027-02-27"], ["Round 2 · Case file", "Solve the outbreak case online as clues unlock.", "2027-03-07"], ["Finale · Viva", "Top 15 explain their reasoning to doctors on a video call.", "2027-03-14"]],
+    judge: [["Correct diagnosis", 35], ["Reasoning from evidence", 35], ["Clear action plan", 20], ["Communication", 10]],
+    careers: ["Doctor (MBBS / Physician)", "Pharmacy", "Registered Nurse"], seats: 800 },
+  { id: "audit-the-canteen", f: "fin", kind: "Audit case", title: "Audit the Canteen", tag: "The college canteen's books don't add up. Find where ₹1.8 lakh went.",
+    host: "A commerce college in Mumbai", mode: "Online", team: "Solo or team of 2", lv: ["12p", "y1", "y2"], opens: "2026-11-15", closes: "2026-12-07", finale: "2026-12-20",
+    brief: "The canteen sold more than ever this term, but the bank balance is ₹1.8 lakh lower than it should be. You get 3 months of bills, the cash register summary, supplier invoices and the stock register. Like a real auditor, find the gaps, say what most likely happened and how to stop it.",
+    tasks: ["Match sales to cash deposited, month by month", "Check supplier bills against stock received", "List each gap with the evidence for it", "Suggest 3 controls to stop it happening again"],
+    rounds: [["Round 1 · Accounts basics quiz", "20 questions on journal entries, cash and stock. 25 minutes.", "2026-12-09"], ["Round 2 · Audit report", "Submit your findings in the report template.", "2026-12-15"], ["Finale · Results", "Top 3 announced with feedback from a practising CA.", "2026-12-20"]],
+    judge: [["Gaps found", 40], ["Evidence for each gap", 30], ["Useful controls", 20], ["Report clarity", 10]],
+    careers: ["CA (Chartered Accountant)", "Auditor", "Taxation Expert"], seats: 500 },
+  { id: "monsoon-sales-hackathon", f: "eng", kind: "48-hour hackathon", title: "Monsoon Sales Hackathon", tag: "Predict umbrella sales from the weather. 48 hours, real-looking data.",
+    host: "A tech institute in Bengaluru", mode: "Online", team: "Team of 2–4", lv: ["y1", "y2", "y3"], opens: "2026-12-22", closes: "2027-02-14", finale: "2027-03-01",
+    brief: "A retail chain stocks umbrellas and raincoats in 60 stores. Too few and they lose sales; too many and they're stuck with stock. You get 3 years of daily sales and rainfall data (sample). Build something that tells each store how many to stock next week, and explain it so a store manager trusts it.",
+    tasks: ["Clean and explore the data (any tool: Excel, Python, anything)", "Build a forecast for each store for the next week", "Show how wrong it would have been last year", "Make a simple dashboard or sheet a manager can use"],
+    rounds: [["Kick-off · Data drop", "Data and problem go live for all teams at once.", "2027-02-20"], ["48-hour build", "Submit your forecast, code or sheet, and a 3-minute demo.", "2027-02-22"], ["Finale · Demo day", "Top 10 teams demo to faculty and a retail manager.", "2027-03-01"]],
+    judge: [["Forecast accuracy", 35], ["Approach and logic", 25], ["Usefulness to a store", 25], ["Demo", 15]],
+    careers: ["Data Science", "Meteorologist", "FinTech Specialist"], seats: 400 },
+  { id: "thirty-second-ad-sprint", f: "media", kind: "Creative sprint", title: "30-Second Ad Sprint", tag: "Make teens care about a library app in 30 seconds. Phone camera only.",
+    host: "A mass media college in Mumbai", mode: "Online", team: "Solo or team of 3", lv: ["12p", "y1", "y2", "y3"], opens: "2026-12-26", closes: "2027-02-10", finale: "2027-02-27",
+    brief: "A city library has launched an app: free e-books, quiet study rooms you can book, and late hours in exam season. Nobody under 20 has downloaded it. Make one 30-second vertical ad, shot on a phone, that a 17-year-old would actually stop scrolling for.",
+    tasks: ["Write a one-line idea and a 6-frame storyboard", "Shoot and edit a 30-second vertical video (phone only)", "Write the caption and 3 hashtags", "Explain in 100 words why it will work"],
+    rounds: [["Round 1 · Idea and storyboard", "Upload your one-liner and storyboard.", "2027-02-12"], ["Round 2 · The ad", "Upload your finished 30-second video.", "2027-02-20"], ["Finale · Screening", "Top 10 ads screened and ranked by faculty and a student jury.", "2027-02-27"]],
+    judge: [["Stops the scroll?", 30], ["Clear message", 30], ["Craft: shots, sound, edit", 25], ["Fits the audience", 15]],
+    careers: ["Filmmaker / Director", "Social Media Manager", "Content Writer / Copywriter"], seats: 700 },
+  { id: "clean-the-lake", f: "sci", kind: "Research case", title: "Clean the Lake", tag: "A city lake is turning green. Find out why and fix it on a small budget.",
+    host: "A science college (sample)", mode: "Online", team: "Solo or team of 2–3", lv: ["12p", "y1", "y2"], opens: "2027-01-25", closes: "2027-03-07", finale: "2027-03-28",
+    brief: "Every summer a city lake turns bright green, the fish die and it starts to smell. You get two years of water test results (oxygen, nitrates, phosphates, temperature), a map of drains flowing in and a budget of ₹15 lakh. Find the main cause and propose a fix the city can start this year.",
+    tasks: ["Read the water data and spot what changes before each bloom", "Match it to the drains and land around the lake", "Propose a low-cost fix and how to measure if it works", "Write a 2-page research note with one clear chart"],
+    rounds: [["Round 1 · Science quiz", "20 questions from Class 11–12 chemistry and biology.", "2027-03-09"], ["Round 2 · Research note", "Upload your 2-page note and chart.", "2027-03-18"], ["Finale · Poster round", "Top 12 present a poster to researchers online.", "2027-03-28"]],
+    judge: [["Reading the data right", 35], ["Cause and evidence", 30], ["Fix and how to test it", 25], ["Clarity", 10]],
+    careers: ["Environmental Scientist", "Ecologist", "Biotech (Biotechnology)"], seats: 400 },
+  { id: "fest-on-five-lakh", f: "biz", kind: "Event-planning case", title: "Run a Fest on ₹5 Lakh", tag: "3,000 guests, one weekend, a tight budget. Plan it so nothing breaks.",
+    host: "A hospitality institute (sample)", mode: "Online", team: "Team of 2–4", lv: ["12p", "y1", "y2", "y3"], opens: "2027-01-10", closes: "2027-02-20", finale: "2027-03-08",
+    brief: "Your college fest is in 8 weeks. Last year it went ₹2 lakh over budget, food ran out on day 2 and the main show started 90 minutes late. This year you have ₹5 lakh, 3,000 expected guests and 40 volunteers. Plan a fest that comes in on budget and on time.",
+    tasks: ["Build a budget sheet that adds up to ₹5 lakh or less", "Make a run-of-show for both days, minute by minute for the main event", "Plan food, safety and volunteers", "Find 2 sponsors' worth of value to offer brands"],
+    rounds: [["Round 1 · Planning quiz", "15 questions on budgets, timelines and safety.", "2027-02-22"], ["Round 2 · Event plan", "Submit your budget sheet, run-of-show and a 5-slide plan.", "2027-03-01"], ["Finale · Pitch", "Top 8 teams pitch to faculty and an event manager.", "2027-03-08"]],
+    judge: [["Budget that adds up", 30], ["Run-of-show and safety", 30], ["Sponsor ideas", 20], ["Pitch", 20]],
+    careers: ["Event Manager", "Hotel Management / Hospitality", "Marketing"], seats: 500 } ];
+const cpBy = id => CP.find(c => c.id === id);
+const cpD = s => new Date(s + "T23:59:59+05:30");
+const cpFmt = s => new Date(s + "T12:00:00+05:30").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+const cpFmtS = s => new Date(s + "T12:00:00+05:30").toLocaleDateString("en-IN", { day: "numeric", month: "short" });
+function cpStatus(c) {
+  const now = new Date();
+  if (now < new Date(c.opens + "T00:00:00+05:30")) return { k: "soon", t: "Opens " + cpFmtS(c.opens), s: "Coming soon" };
+  if (now <= cpD(c.closes)) { const d = Math.floor((cpD(c.closes) - now) / 864e5); return { k: "open", t: d < 1 ? "Last day to join" : d === 1 ? "1 day left to join" : d + " days left to join", s: "Open now" }; }
+  if (now <= cpD(c.finale)) return { k: "live", t: "Finale " + cpFmtS(c.finale), s: "Rounds on" };
+  return { k: "done", t: "Ended " + cpFmtS(c.finale), s: "Results out" };
+}
+const CP_KEY = "tasted_cp_regs";
+const cpRegs = () => { try { return JSON.parse(localStorage.getItem(CP_KEY) || "{}"); } catch (e) { return {}; } };
+const cpSaveReg = (id, r) => { const a = cpRegs(); a[id] = r; try { localStorage.setItem(CP_KEY, JSON.stringify(a)); } catch (e) {} };
+const cpVars = c => { const F = CP_FIELDS[c.f]; return `--fc:${F.c};--fbg:${F.bg}`; };
+const cpf = { q: "", f: "all", lv: "all", st: "all" };
+function cpTile(c, i) {
+  const F = CP_FIELDS[c.f], st = cpStatus(c), reg = cpRegs()[c.id];
+  return `<a class="cp-tile" href="#comp-${c.id}" style="${cpVars(c)};--d:${Math.min(i, 10) * 45}ms">
+    <div class="cp-tt"><span class="cp-emo" aria-hidden="true">${F.e}</span><span class="cp-st ${st.k === "live" ? "soon" : st.k}">${st.k === "open" ? '<i class="cp-dot"></i>' : ""}${st.s}</span></div>
+    ${reg ? '<span class="cp-reg">✓ You\'re in</span>' : ""}
+    <span class="cp-kind">${esc(c.kind)}</span>
+    <h3>${esc(c.title)}</h3>
+    <p>${esc(c.tag)}</p>
+    <span class="cp-host">🏛️ ${esc(c.host)} <i>Sample</i></span>
+    <div class="cp-lv">${c.lv.map(l => `<span>${CP_LEVELS[l][0]}</span>`).join("")}</div>
+    <div class="cp-tm"><span>${st.k === "open" ? "⏳ " : st.k === "soon" ? "🗓️ " : st.k === "live" ? "🏁 " : "🏆 "}${st.t}</span><span class="cp-cert-chip">📜 Certificate</span></div></a>`;
+}
+function cpFiltered() {
+  const q = cpf.q.trim().toLowerCase();
+  return CP.filter(c => (cpf.f === "all" || c.f === cpf.f) && (cpf.lv === "all" || c.lv.includes(cpf.lv))
+    && (cpf.st === "all" || (cpf.st === "open" ? ["open"].includes(cpStatus(c).k) : cpf.st === "soon" ? cpStatus(c).k === "soon" : ["live", "done"].includes(cpStatus(c).k)))
+    && (!q || [c.title, c.tag, c.kind, c.host, CP_FIELDS[c.f].n, ...c.careers].join(" ").toLowerCase().includes(q)))
+    .sort((a, b) => { const o = { open: 0, soon: 1, live: 2, done: 3 }; const sa = o[cpStatus(a).k], sb = o[cpStatus(b).k]; return sa - sb || cpD(a.closes) - cpD(b.closes); });
+}
+const cpPreviewBar = () => `<div class="cp-prev">🧪 <b>Preview</b> · Every competition here is a sample to show the idea. No real college is listed yet, and nothing you type is sent anywhere.</div>`;
+function renderCompete() {
+  const regs = cpRegs(), mine = CP.filter(c => regs[c.id]);
+  const open = CP.filter(c => cpStatus(c).k === "open").length;
+  const floaters = [["Case", -8, "#E2700B"], ["Moot", 6, "#7C4DFF"], ["Hackathon", -4, "#3A6FF7"], ["Design sprint", 9, "#D6337F"], ["Pitch", -10, "#2F9E6B"], ["Quiz", 5, "#FFC53D"]];
+  const flow = [["🧬", "Career DNA", "#dna", "find your fit"], ["🍽️", "Taste test", "#tests", "try the exam"], ["🏆", "Compete", "#compete", "do the real work"], ["📜", "Certificate", "#comp-cert-" + (mine[0] || CP[0]).id, "proof you did it"]];
+  page("compete", `<div class="cp">${cpPreviewBar()}
+  <section class="cp-hero dotgrid"><div class="wrap"><div class="cp-hcard">
+    <div class="cp-float" aria-hidden="true">${floaters.map(([t, r, c], i) => `<span style="--r:${r}deg;--c:${c};--i:${i}">${t}</span>`).join("")}</div>
+    <span class="cp-pill">🏆 Competitions · preview</span>
+    <h1>Don't just read about it. <em>Compete in it.</em></h1>
+    <p class="cp-lead">Real case competitions run by colleges, made for 12th pass and 1st to 3rd year students. Solve the kind of problem a lawyer, engineer, designer or doctor solves, get judged by faculty, and walk away with a certificate.</p>
+    <div class="cp-stats"><span><b>${CP.length}</b> sample competitions</span><span><b>${CP_FIELD_ORDER.length}</b> fields</span><span><b>${open}</b> open now</span><span><b>1</b> certificate for every finisher</span></div>
+    <div class="cp-hbtns"><a class="btn" href="#cp-all">Find a competition <span class="arrow">→</span></a><a class="btn white" href="#compete-host">For colleges: host one</a></div>
+    <div class="cp-flow">${flow.map(([e, n, h, s], i) => `<a href="${h}" class="${i === 2 ? "on" : ""}"><i>${e}</i><span><b>${n}</b><small>${s}</small></span></a>${i < flow.length - 1 ? '<span class="cp-arr" aria-hidden="true">→</span>' : ""}`).join("")}</div>
+  </div></div></section>
+
+  ${mine.length ? `<section class="cp-sec"><div class="wrap"><span class="kicker">you're registered</span><h2 class="cp-h2">My competitions</h2>
+    <div class="cp-strip">${mine.map((c, i) => cpTile(c, i)).join("")}</div></div></section>` : ""}
+
+  <section class="cp-sec" id="cp-all"><div class="wrap">
+    <span class="kicker">pick your arena</span><h2 class="cp-h2">Find a competition</h2>
+    <div class="cp-tools">
+      <label class="cp-search"><span aria-hidden="true">🔎</span><input id="cpq" type="search" placeholder="Search… moot, hackathon, design, CA" value="${esc(cpf.q)}" aria-label="Search competitions"></label>
+      <div class="cp-chips" data-g="f">${[["all", "✨", "All fields"], ...CP_FIELD_ORDER.map(k => [k, CP_FIELDS[k].e, CP_FIELDS[k].n])].map(([k, e, n]) => `<button class="cp-chip ${k === "all" ? "dk" : ""} ${cpf.f === k ? "on" : ""}" data-v="${k}" aria-pressed="${cpf.f === k}" style="${k === "all" ? "" : "--cbg:" + CP_FIELDS[k].bg}">${e} ${n}</button>`).join("")}</div>
+      <div class="cp-chips" data-g="lv"><small>I'm in</small>${[["all", "Any year"], ...Object.entries(CP_LEVELS).map(([k, v]) => [k, v[1]])].map(([k, n]) => `<button class="cp-chip dk ${cpf.lv === k ? "on" : ""}" data-v="${k}" aria-pressed="${cpf.lv === k}">${n}</button>`).join("")}</div>
+      <div class="cp-chips" data-g="st"><small>Show</small>${[["all", "Everything"], ["open", "🟢 Open now"], ["soon", "🗓️ Coming soon"], ["done", "🏆 Rounds on / ended"]].map(([k, n]) => `<button class="cp-chip dk ${cpf.st === k ? "on" : ""}" data-v="${k}" aria-pressed="${cpf.st === k}">${n}</button>`).join("")}</div>
+    </div>
+    <p class="cp-count" id="cpcount" aria-live="polite"></p>
+    <div class="cp-grid" id="cpgrid"></div>
+  </div></section>
+
+  <section class="cp-sec"><div class="wrap">
+    <span class="kicker">how it works</span><h2 class="cp-h2">From "maybe" to a certificate</h2>
+    <div class="cp-steps">
+      <div class="cp-step"><span class="e">🎯</span><h3>Pick one</h3><p>Filter by the field you're curious about and your year. Most are free and online.</p></div>
+      <div class="cp-step"><span class="e">⚡</span><h3>Round 1 online</h3><p>A short quiz or task to warm up. You see your score right away.</p></div>
+      <div class="cp-step"><span class="e">🛠️</span><h3>Solve the real case</h3><p>Do the work a professional would: a deck, a design, an argument, a fix.</p></div>
+      <div class="cp-step"><span class="e">📜</span><h3>Get your certificate</h3><p>Every finisher gets one, plus feedback. Top scorers get a merit certificate and a finale spot.</p></div>
+    </div>
+  </div></section>
+
+  <section class="cp-sec"><div class="wrap"><div class="cp-nudge"><span>🧭</span><div><b>Not sure which field to try?</b><p>Take Career DNA first. It shows your top careers, and each one points to a competition in that field.</p></div><div class="cp-nbtns"><a class="btn sm white" href="#dna">Career DNA 🧬</a><a class="btn sm" href="#careers">Browse careers</a></div></div></div></section>
+
+  <section class="cp-sec"><div class="wrap"><a class="cp-hostband" href="#compete-host">
+    <div><span class="kicker">for colleges</span><h2>Run your speciality's competition on TastED.</h2><p>Meet students who are choosing your field right now, judged on real work. You bring the case and the judges; TastED runs the rest.</p></div>
+    <div class="cp-hbx" aria-hidden="true">${["Engineering", "B-school", "Law", "Design", "Medical", "Commerce", "Media", "Science"].map(x => "<span>" + x + "</span>").join("")}</div></a></div></section>
+
+  <div class="wrap"><p class="cp-fine">Preview only. All competitions, hosts, dates and case details on this page are samples made to show how the section would work. No college has partnered with TastED for these yet. Registration here only saves on this device.</p></div>
+  </div>`);
+  const draw = () => {
+    const list = cpFiltered(), g = $("#cpgrid"); if (!g) return;
+    g.innerHTML = list.length ? list.map((c, i) => cpTile(c, i)).join("") : `<div class="cp-empty"><b>Nothing matches that yet.</b><p>Try another field or year, or clear the search.</p></div>`;
+    const n = $("#cpcount"); if (n) n.textContent = list.length + (list.length === 1 ? " competition" : " competitions");
+  };
+  draw();
+  $$(".cp-chips").forEach(grp => grp.addEventListener("click", e => {
+    const b = e.target.closest(".cp-chip"); if (!b) return; cpf[grp.dataset.g] = b.dataset.v;
+    $$(".cp-chip", grp).forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); }); draw(); }));
+  const q = $("#cpq"); if (q) q.oninput = () => { cpf.q = q.value; draw(); };
+  const jump = $('.cp-hbtns a[href="#cp-all"]'); if (jump) jump.onclick = e => { e.preventDefault(); const el = $("#cp-all"); if (el) el.scrollIntoView({ behavior: RM ? "auto" : "smooth" }); };
+}
+function cpCountdown(c) {
+  const st = cpStatus(c); const target = st.k === "soon" ? new Date(c.opens + "T00:00:00+05:30") : st.k === "open" ? cpD(c.closes) : null;
+  if (!target) return "";
+  const ms = Math.max(0, target - new Date()), d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60;
+  return `<div class="cp-cd"><span>${st.k === "soon" ? "Registration opens in" : "Registration closes in"}</span><b>${d}<small>days</small></b><b>${h}<small>hrs</small></b><b>${m}<small>min</small></b></div>`;
+}
+function renderComp(id) {
+  const c = cpBy(id); if (!c) { setHash("compete"); return; }
+  const F = CP_FIELDS[c.f], st = cpStatus(c), reg = cpRegs()[c.id], now = new Date();
+  const cta = reg ? `<a class="btn leaf" href="#comp-cert-${c.id}">✓ You're in · See your certificate</a>`
+    : st.k === "open" ? `<button class="btn" data-cpreg>Register free <span class="arrow">→</span></button>`
+    : st.k === "soon" ? `<button class="btn white" data-cpremind>🔔 Remind me when it opens</button>`
+    : `<a class="btn white" href="#comp-cert-${c.id}">📜 See a sample certificate</a>`;
+  const careers = c.careers.map(n => careerByName(n)).filter(Boolean);
+  page("compete", `<div class="cp" style="${cpVars(c)}">${cpPreviewBar()}
+  <section class="cp-dhero"><div class="wrap">
+    <a class="cp-back" href="#compete">← All competitions</a>
+    <div class="cp-dcard" data-emo="${F.e}">
+      <div class="cp-dtop"><span class="cp-st ${st.k === "live" ? "soon" : st.k}">${st.k === "open" ? '<i class="cp-dot"></i>' : ""}${st.s}</span><span class="sticker" style="background:${F.bg}">${F.e} ${esc(F.n)}</span><span class="sticker">${esc(c.kind)}</span></div>
+      <h1>${esc(c.title)}</h1>
+      <p class="lead">${esc(c.tag)}</p>
+      <div class="cp-facts">
+        <div><small>Hosted by</small><b>${esc(c.host)}</b><span class="cp-host"><i>Sample</i></span></div>
+        <div><small>Who can join</small><b>${c.lv.map(l => CP_LEVELS[l][0]).join(", ")}</b></div>
+        <div><small>Team</small><b>${esc(c.team)}</b></div>
+        <div><small>Where · fee</small><b>${esc(c.mode)} · Free</b></div>
+      </div>
+      ${cpCountdown(c)}
+      <div class="cp-dact">${cta}<button class="btn white" data-cpshare>↗ Share</button></div>
+    </div>
+  </div></section>
+  <section><div class="wrap cp-body">
+    <div>
+      <div class="cp-box"><h2>The case <small>read this first</small></h2><p class="cp-case">${esc(c.brief)}</p></div>
+      <div class="cp-box"><h2>What you'll do</h2><ul class="cp-list">${c.tasks.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div>
+      <div class="cp-box"><h2>Rounds</h2><ol class="cp-tl">
+        <li class="${now > cpD(c.closes) ? "past" : ""}"><small>${cpFmt(c.opens)} – ${cpFmt(c.closes)}</small><b>Registration</b><p>Sign up free on TastED. Teams can add members until the last day.</p></li>
+        ${c.rounds.map(([n, w, d]) => `<li class="${now > cpD(d) ? "past" : ""}"><small>${cpFmt(d)}</small><b>${esc(n)}</b><p>${esc(w)}</p></li>`).join("")}
+      </ol></div>
+      <div class="cp-box cp-faq"><h2>Questions</h2>
+        <details><summary>Do I need to know the subject already?</summary><p>No. The case pack explains what you need. Round 1 uses Class 11–12 level ideas, and the case rewards clear thinking more than jargon.</p></details>
+        <details><summary>Is it really free?</summary><p>Yes. Competitions on TastED are free for students. The host college covers the case and the judges.</p></details>
+        <details><summary>Will the college contact me?</summary><p>Only if you tick "Let this college tell me about its courses" when you register. You can join without ticking it.</p></details>
+        <details><summary>What if I don't make the finale?</summary><p>You still get a participation certificate and written feedback on your Round 2 work, so you know what to get better at.</p></details>
+      </div>
+    </div>
+    <div>
+      <div class="cp-box"><h2>How you're judged</h2><div class="cp-judge">${c.judge.map(([n, p]) => `<div><span>${esc(n)}</span><b>${p}%</b><i style="--w:${p}%"></i></div>`).join("")}</div></div>
+      <div class="cp-box"><h2>What you get</h2><div class="cp-gets">
+        <div><span>📜</span><p><b>Certificate for every finisher</b>Participation for everyone who submits; merit for the top 10%.</p></div>
+        <div><span>🏅</span><p><b>Winner's certificate</b>For the top 3, signed by the host college and TastED.</p></div>
+        <div><span>💬</span><p><b>Feedback from faculty</b>Short written notes on your Round 2 work.</p></div>
+        <div><span>🔗</span><p><b>Proof you can share</b>Each certificate has a TastED ID anyone can check.</p></div>
+      </div>
+      <a class="cp-mini" href="#comp-cert-${c.id}" aria-label="See the certificate">${cpCertHTML(c, "participation", (reg && reg.name) || "Your name")}<span>See the certificate →</span></a></div>
+      ${careers.length ? `<div class="cp-box"><h2>Careers this tastes</h2><div class="cp-tags">${careers.map(k => `<a href="#career-${k.slug}">${esc(shortName(k.name))} →</a>`).join("")}</div></div>` : ""}
+      <div class="cp-box"><h2>Warm up</h2><p style="color:var(--muted);margin-bottom:12px">Try a taste test or open the prep kits for this field before Round 1.</p><div class="cp-tags"><a href="#tests">🍽️ Taste tests</a><a href="#supplements">💊 Supplements</a></div></div>
+    </div>
+  </div></section>
+  <div class="wrap"><p class="cp-fine">Sample competition for the preview. The host, dates and case are made up to show how this section would work.</p></div>
+  <div class="cp-bar"><div><b>${esc(c.title)}</b>${st.t}</div>${reg ? `<a class="btn sm leaf" href="#comp-cert-${c.id}">You're in ✓</a>` : st.k === "open" ? `<button class="btn sm" data-cpreg>Register free</button>` : st.k === "soon" ? `<button class="btn sm white" data-cpremind>🔔 Remind me</button>` : `<a class="btn sm white" href="#comp-cert-${c.id}">Certificate</a>`}</div>
+  </div>`);
+  $$("[data-cpreg]").forEach(b => b.onclick = () => cpRegister(c));
+  $$("[data-cpremind]").forEach(b => b.onclick = () => toast("Preview: reminders turn on at launch."));
+  $$("[data-cpshare]").forEach(b => b.onclick = async () => {
+    const text = `${c.title} on TastED: ${c.tag}`;
+    try { if (navigator.share) { await navigator.share({ title: c.title, text, url: location.href }); return; } await navigator.clipboard.writeText(text + " " + location.href); toast("Link copied"); } catch (e) {} });
+}
+function cpRegister(c) {
+  const P = (typeof getProfile === "function" && getProfile()) || {};
+  const m = document.createElement("div"); m.className = "modal";
+  let team = c.team.startsWith("Solo") ? "solo" : "team";
+  m.innerHTML = `<div class="sheet cp" style="${cpVars(c)}" role="dialog" aria-modal="true" aria-labelledby="cprt"><button class="btn sm white x" data-x aria-label="Close">✕</button>
+    <h3 id="cprt">Join ${esc(c.title)}</h3><p class="muted">${c.lv.map(l => CP_LEVELS[l][0]).join(", ")} · ${esc(c.team)} · Free</p>
+    <form class="cp-form" id="cpf" novalidate>
+      <p class="cp-demo">🧪 Preview: this saves only on this device. Real registration opens at launch.</p>
+      <label>Your name (as it should appear on the certificate)<input id="cpn" autocomplete="name" value="${esc(P.name || "")}" maxlength="40" required></label>
+      <div class="row"><label>I'm in<select id="cpl">${c.lv.map(l => `<option value="${l}">${CP_LEVELS[l][1]}</option>`).join("")}</select></label>
+      <label>City<input id="cpc" autocomplete="address-level2" maxlength="30" placeholder="e.g. Mumbai"></label></div>
+      <div><b style="font-size:14px">Joining as</b><div class="cp-seg" style="margin-top:6px">${c.team.startsWith("Team") ? "" : `<button type="button" data-t="solo" class="${team === "solo" ? "on" : ""}">Solo</button>`}${c.team.includes("team") || c.team.startsWith("Team") ? `<button type="button" data-t="team" class="${team === "team" ? "on" : ""}">With a team</button>` : ""}</div></div>
+      <label class="cp-check"><input type="checkbox" id="cpo"><span>Let this college tell me about its courses (optional)</span></label>
+      <label class="cp-check"><input type="checkbox" id="cpg"><span>If I'm under 18, my parent or guardian knows I'm joining.</span></label>
+      <p class="cp-err" id="cpe" role="alert"></p>
+      <button class="btn" type="submit">Register free <span class="arrow">→</span></button>
+    </form></div>`;
+  document.body.appendChild(m);
+  const close = () => m.remove();
+  m.addEventListener("click", e => { if (e.target === m || e.target.closest("[data-x]")) close(); });
+  $$(".cp-seg button", m).forEach(b => b.onclick = () => { team = b.dataset.t; $$(".cp-seg button", m).forEach(x => x.classList.toggle("on", x === b)); });
+  setTimeout(() => { const n = $("#cpn", m); if (n && !n.value) n.focus(); }, 50);
+  $("#cpf", m).onsubmit = e => {
+    e.preventDefault();
+    const name = $("#cpn", m).value.trim(), err = $("#cpe", m);
+    if (name.length < 2) { err.textContent = "Add your name so it can go on your certificate."; return; }
+    if (!$("#cpg", m).checked) { err.textContent = "Tick the parent or guardian box to continue."; return; }
+    const tid = "TE-" + c.f.toUpperCase().slice(0, 3) + "-" + Math.random().toString(36).slice(2, 7).toUpperCase();
+    cpSaveReg(c.id, { name, lv: $("#cpl", m).value, city: $("#cpc", m).value.trim(), team, optin: $("#cpo", m).checked, tid, at: Date.now() });
+    $(".sheet", m).innerHTML = `<div class="cp-ok"><span class="e">🎉</span><h3>You're in, ${esc(name.split(" ")[0])}!</h3><p class="muted">${esc(c.rounds[0][0].split(" · ")[0])} is on ${cpFmt(c.rounds[0][2])}. We'd remind you the day before.</p>
+      <div class="cp-ticket"><div><small>Competition</small><b>${esc(c.title)}</b><small>Ticket</small><b style="font-family:'JetBrains Mono',monospace;font-size:15px">${tid}</b></div><div>TastED · ${esc(CP_FIELDS[c.f].n)}</div></div>
+      <p class="cp-demo" style="text-align:left">🧪 Preview: saved on this device only. Nothing was sent to the college or to TastED.</p>
+      <div style="display:grid;gap:10px;margin-top:14px"><a class="btn" href="#comp-cert-${c.id}">See my certificate preview →</a><button class="btn white" data-x>Back to the competition</button></div></div>`;
+    $$("[data-x]", m).forEach(b => b.onclick = () => { close(); renderComp(c.id); });
+    $(".sheet a", m).addEventListener("click", close);
+  };
+}
+function cpQR(seed) {
+  let h = 0; for (const ch of seed) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  let out = ""; for (let i = 0; i < 49; i++) { const r = Math.floor(i / 7), col = i % 7; const corner = (r < 2 && col < 2) || (r < 2 && col > 4) || (r > 4 && col < 2);
+    h = (h * 1103515245 + 12345) >>> 0; out += `<i class="${corner || (h >> 16) % 3 ? "" : "o"}"></i>`; }
+  return out;
+}
+function cpCertHTML(c, type, name, tid) {
+  const F = CP_FIELDS[c.f];
+  const T = { participation: ["Certificate of participation", "took part and submitted their solution in"], merit: ["Certificate of merit", "placed in the top 10% of all teams in"], winner: ["Winner's certificate", "won first place in"] }[type];
+  const id = tid || "TE-" + c.f.toUpperCase().slice(0, 3) + "-SAMPLE";
+  return `<div class="cp-certbox"><div class="cp-cert" style="${cpVars(c)}" role="img" aria-label="${esc(T[0])} for ${esc(name)}, ${esc(c.title)}. Sample.">
+    <div class="in">
+      <div class="cp-ctop"><span class="cp-clogo">Tast<b>ED</b></span><span class="cp-chost">Host college name and logo</span></div>
+      <span class="cp-ctype">${F.e} ${esc(F.n)}</span>
+      <div class="cp-ct">${esc(T[0])}</div>
+      <div class="cp-cto">This is to certify that</div>
+      <div class="cp-cname">${esc(name)}</div>
+      <p class="cp-cfor">${esc(T[1])} <b>${esc(c.title)}</b>, a ${esc(c.kind.toLowerCase())} judged by faculty, ${cpFmt(c.finale)}.</p>
+      <div class="cp-cfoot"><div class="cp-sig"><i>Faculty</i><span>Competition head, host college</span></div><div class="cp-seal"><span><em>${type === "winner" ? "🏆" : type === "merit" ? "🏅" : "✓"}</em>TastED<br>verified</span></div><div class="cp-sig"><i>TastED</i><span>TastED Competitions</span></div></div>
+    </div>
+    <span class="cp-cid">ID ${esc(id)} · check at tasted/verify</span>
+    <div class="cp-qr" aria-hidden="true">${cpQR(id)}</div>
+    <div class="cp-wm" aria-hidden="true"><span>SAMPLE</span></div>
+  </div></div>`;
+}
+let cpCertType = "participation";
+function renderCompCert(id) {
+  const c = cpBy(id); if (!c) { setHash("compete"); return; }
+  const reg = cpRegs()[c.id], P = (typeof getProfile === "function" && getProfile()) || {};
+  const name = (reg && reg.name) || P.name || "Your name";
+  page("compete", `<div class="cp" style="${cpVars(c)}">${cpPreviewBar()}
+  <section class="cp-cwrap"><div class="wrap">
+    <a class="cp-back" href="#comp-${c.id}">← ${esc(c.title)}</a>
+    <span class="kicker">what you walk away with</span><h2 class="cp-h2">Your certificate${reg ? "" : " (preview)"}</h2>
+    <p class="cp-sub">${reg ? "This is how yours would look once you finish." : "Register to see it with your name. Here's how it looks."} Real ones carry the host college's name, logo and signature.</p>
+    <div class="cp-ctog" role="tablist">${[["participation", "📜 Participation"], ["merit", "🏅 Merit (top 10%)"], ["winner", "🏆 Winner"]].map(([k, n]) => `<button class="cp-chip dk ${cpCertType === k ? "on" : ""}" data-ct="${k}" aria-pressed="${cpCertType === k}">${n}</button>`).join("")}</div>
+    <div id="cpcert">${cpCertHTML(c, cpCertType, name, reg && reg.tid)}</div>
+    <div class="cp-cact"><button class="btn" data-cpcard>➕ Add to my Taste Card</button><button class="btn white" data-cpprint>⬇ Save as PDF</button>${reg ? "" : `<a class="btn white" href="#comp-${c.id}">Register for this</a>`}</div>
+    <p class="cp-fine" style="text-align:center;margin:18px auto 50px">Sample certificate for the preview. The ID and check link are placeholders.</p>
+  </div></section></div>`);
+  $$("[data-ct]").forEach(b => b.onclick = () => { cpCertType = b.dataset.ct; $$("[data-ct]").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); }); $("#cpcert").innerHTML = cpCertHTML(c, cpCertType, name, reg && reg.tid); });
+  $$("[data-cpcard]").forEach(b => b.onclick = () => toast("Preview: certificates join your Taste Card at launch."));
+  $$("[data-cpprint]").forEach(b => b.onclick = () => window.print());
+}
+function renderCompeteHost() {
+  const c0 = { f: "biz" };
+  page("compete", `<div class="cp">${cpPreviewBar()}
+  <section class="cp-hhero"><div class="wrap">
+    <a class="cp-back" href="#compete" style="color:var(--paper)">← Competitions</a><br>
+    <span class="kicker">for colleges and institutes</span>
+    <h1>Host your speciality's competition. <em>Meet the students choosing it.</em></h1>
+    <p>12th-pass and early-college students come to TastED to work out what to study. A competition puts your faculty, your case and your campus in front of the ones who are serious about your field, and shows you who can actually do the work.</p>
+    <div class="cp-hbtns" style="margin-top:22px"><a class="btn" href="#cp-hostform" data-jump>Request a host call <span class="arrow">→</span></a><a class="btn white" href="#compete">See how students see it</a></div>
+  </div></section>
+
+  <section class="cp-sec"><div class="wrap"><span class="kicker">why host on TastED</span><h2 class="cp-h2">What your college gets</h2>
+    <div class="cp-why">
+      <div><span>🎯</span><h3>The right students, early</h3><p>Students find your competition while exploring the careers your courses lead to, months before admissions.</p></div>
+      <div><span>📊</span><h3>Ranked on real work</h3><p>See how students think, not just their marks. Every entry is scored on your rubric.</p></div>
+      <div><span>🤝</span><h3>Only students who say yes</h3><p>You hear from students who tick "tell me about your courses". No bought lists, no cold calls.</p></div>
+      <div><span>🏛️</span><h3>Your brand on every certificate</h3><p>Your name, logo and faculty signature go on every certificate students share.</p></div>
+    </div></div></section>
+
+  <section class="cp-sec"><div class="wrap"><span class="kicker">who does what</span><h2 class="cp-h2">You bring the case. We run the rest.</h2>
+    <div class="cp-split" style="--fbg:#EEE7FF">
+      <div><h3>🏛️ Your college</h3><ul class="cp-list" style="--fbg:#fff"><li>One case problem from your faculty (we can help shape it)</li><li>2–4 faculty judges for the final rounds</li><li>Optional: a campus finale and a campus tour</li></ul></div>
+      <div><h3>🍽️ TastED</h3><ul class="cp-list" style="--fbg:#fff"><li>Listing, promotion and registration</li><li>Round 1 online quiz, scored automatically</li><li>Submissions, judge scoring sheets and results</li><li>Verified certificates for every finisher</li><li>A report on who joined, from where and how they did</li></ul></div>
+    </div></div></section>
+
+  <section class="cp-sec"><div class="wrap"><span class="kicker">any speciality</span><h2 class="cp-h2">Fields we're starting with</h2>
+    <div class="cp-fields">${CP_FIELD_ORDER.map(k => { const F = CP_FIELDS[k]; return `<div style="--fc:${F.c}"><span style="font-size:24px">${F.e}</span><b>${esc(F.n)}</b><p>${esc(F.who)}</p></div>`; }).join("")}</div></div></section>
+
+  <section class="cp-sec"><div class="wrap"><div class="cp-steps">
+    <div class="cp-step"><span class="e">📞</span><h3>20-minute call</h3><p>We pick a field, a level and dates that suit your calendar.</p></div>
+    <div class="cp-step"><span class="e">📝</span><h3>Shape the case</h3><p>Your faculty writes the problem; we turn it into a student-friendly case pack.</p></div>
+    <div class="cp-step"><span class="e">🚀</span><h3>Go live</h3><p>We list and promote it to matching students for 4–6 weeks.</p></div>
+    <div class="cp-step"><span class="e">🏁</span><h3>Judge and award</h3><p>Your panel judges the finalists. Certificates go out the same week.</p></div>
+  </div></div></section>
+
+  <section class="cp-sec" id="cp-hostform"><div class="wrap" style="max-width:720px"><div class="cp-box" style="${cpVars(c0)}">
+    <h2>Request a host call</h2>
+    <form class="cp-form" id="cph" novalidate>
+      <p class="cp-demo">🧪 Preview: this form doesn't send anything yet.</p>
+      <label>College or institute name<input id="cph1" maxlength="80" required></label>
+      <div class="row"><label>Speciality<select id="cph2">${CP_FIELD_ORDER.map(k => `<option>${esc(CP_FIELDS[k].n)}</option>`).join("")}<option>Other</option></select></label>
+      <label>City<input id="cph3" maxlength="40"></label></div>
+      <div class="row"><label>Your name and role<input id="cph4" maxlength="60" placeholder="e.g. Admissions head"></label>
+      <label>Work email<input id="cph5" type="email" maxlength="80"></label></div>
+      <p class="cp-err" id="cphe" role="alert"></p>
+      <button class="btn" type="submit">Request a call <span class="arrow">→</span></button>
+    </form></div></div></section>
+  <div class="wrap"><p class="cp-fine">Preview page. Nothing on it is a live offer yet.</p></div>
+  </div>`);
+  $$("[data-jump]").forEach(a => a.onclick = e => { e.preventDefault(); const el = $("#cp-hostform"); if (el) el.scrollIntoView({ behavior: RM ? "auto" : "smooth" }); });
+  $("#cph").onsubmit = e => { e.preventDefault(); if ($("#cph1").value.trim().length < 3) { $("#cphe").textContent = "Add the college name."; return; } $("#cphe").textContent = ""; toast("Preview: nothing was sent. This form goes live at launch."); };
+}
+
 function route() {
   const hsh = decodeURIComponent(location.hash.slice(1));
   if (silentHash !== null && hsh === silentHash) { silentHash = null; return; }
@@ -4451,6 +5088,10 @@ function route() {
   if (hsh === "dna") return renderDNA();
   if (hsh === "dna-report") return renderDNA("report");
   if (hsh === "supplements") return renderSupplements();
+  if (hsh === "compete") return renderCompete();
+  if (hsh === "compete-host") return renderCompeteHost();
+  if (hsh.startsWith("comp-cert-")) return renderCompCert(hsh.slice(10));
+  if (hsh.startsWith("comp-")) return renderComp(hsh.slice(5));
   if (hsh.startsWith("supp-")) return renderSuppTrack(hsh.slice(5));
   if (hsh.startsWith("planb-")) return renderPlanB(hsh.slice(6));
   if (hsh === "abroad") return renderSupplements("sp-abroad");
